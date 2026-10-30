@@ -6,66 +6,43 @@
     import {goto} from '$app/navigation';
     import {page} from '$app/state';
     import {onMount} from 'svelte';
-    import {currentUser} from '$lib/userStore';
+    import {currentUser, type CurrentUser} from '$lib/userStore';
     import {apiFetch} from '$lib/api';
-    import type {CurrentUser} from '$lib/userStore';
-    import {routes} from '../routes';
-    import {selectedCity, setCity, type City} from '$lib/cityStore';
-    import {createOdysejaQuery} from '$lib/queries';
+    import {canAccess} from '../navigation/trail';
+    import {DASHBOARD_HOME, sectionRootLanding} from '../navigation/sections';
+    import {createCitiesQuery, resolveCity, selectCity, selectedCity} from '$lib/cityStore';
 
     let {children}: {children: Snippet} = $props();
 
-    function checkRouteAccess(user: CurrentUser) {
-        const currentPath = page.url.pathname;
-        const allProtectedRoutes = [
-            ...routes.navMain
-                .filter((r) => r.requiredRole || r.requiredRoles)
-                .map((r) => ({
-                    url: r.url,
-                    requiredRoles: r.requiredRoles ?? (r.requiredRole ? [r.requiredRole] : []),
-                })),
-            ...routes.adminRoutes.map((r) => ({url: r.url, requiredRoles: [r.requiredRole]})),
-        ];
-        const matchedRoute = allProtectedRoutes.find((r) => currentPath.startsWith(r.url));
-        if (matchedRoute && !matchedRoute.requiredRoles.some((role) => user.roles.includes(role))) {
-            goto('/dashboard/competitions');
-        }
-    }
+    let citiesQuery = createCitiesQuery();
 
-    async function fetchCurrentUser() {
+    $effect(() => {
+        const cities = citiesQuery.data;
+        if (!cities) return;
+        const city = resolveCity(cities, page.params.cityId, $selectedCity);
+        selectCity(city);
+        const landing = city && sectionRootLanding(page.route.id, city.id);
+        if (landing) goto(landing, {replaceState: true});
+    });
+
+    onMount(loadCurrentUser);
+
+    async function loadCurrentUser() {
         try {
             const user = await apiFetch<CurrentUser>('/api/v1/users/me');
             currentUser.set(user);
-            checkRouteAccess(user);
+            leaveIfForbidden(user);
         } catch {
             currentUser.set(null);
             goto('/');
         }
     }
 
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
-
-    $effect(() => {
-        const path = page.url.pathname;
-        const match = path.match(/^\/dashboard\/(?:competitions|lappka|zwierzyniec)\/(\d+)/);
-        if (match) {
-            const cityId = Number(match[1]);
-            const current = $selectedCity;
-            if (current?.id !== cityId) {
-                const city = citiesQuery.data?.find((c) => c.id === cityId);
-                if (city) {
-                    setCity(city);
-                }
-            }
+    function leaveIfForbidden(user: CurrentUser) {
+        if (!canAccess(page.route.id, user.roles)) {
+            goto(DASHBOARD_HOME);
         }
-    });
-
-    onMount(() => {
-        fetchCurrentUser();
-    });
+    }
 </script>
 
 <Sidebar.Provider

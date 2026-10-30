@@ -1,36 +1,14 @@
 <script lang="ts">
     import {page} from "$app/state";
     import {onMount, onDestroy} from "svelte";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
-    import {createOdysejaQuery} from "$lib/queries";
     import {Button} from "$lib/components/ui/button/index.js";
     import {Spinner} from "$lib/components/ui/spinner";
     import DownloadIcon from "@lucide/svelte/icons/download";
     import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
     import FileTextIcon from "@lucide/svelte/icons/file-text";
 
-    type City = {
-        id: number;
-        name: string;
-    };
-
-    let cityId = $derived(Number(page.params.cityId));
-    let stageParam = $derived(page.params.stage);
     let performanceId = $derived(Number(page.params.performanceId));
     let performanceIdParam = $derived(page.params.performanceId);
-
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
-
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return '...';
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? '...';
-    });
-
-    let stageUrl = $derived(`/dashboard/competitions/${cityId}/dt/${stageParam}`);
-    let teamUrl = $derived(`${stageUrl}/${performanceIdParam}`);
 
     let activeTab = $state<'polish' | 'english'>('polish');
     let pdfUrl = $state<string | null>(null);
@@ -75,16 +53,6 @@
         activeTab = tab;
         loadPdf(tab);
     }
-
-    $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: cityName, href: `/dashboard/competitions/${cityId}/dt`},
-            {name: `Scena ${stageParam}`, href: stageUrl},
-            {name: `Drużyna ${performanceId}`, href: teamUrl},
-            {name: 'Podgląd', href: `${teamUrl}/preview`}
-        ]);
-    });
 
     onMount(() => {
         loadPdf('polish');

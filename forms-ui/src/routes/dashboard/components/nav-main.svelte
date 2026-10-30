@@ -4,87 +4,77 @@
     import {currentUser} from "$lib/userStore";
     import {selectedCity} from "$lib/cityStore";
     import {page} from "$app/state";
-    import type {NavItem} from "../routes";
+    import {activeTabId, cityTabUrl, type NavItem} from "../navigation/sections";
+    import {hasAnyRole} from "../navigation/trail";
     import IconChevronRight from "@tabler/icons-svelte/icons/chevron-right";
+    import type {Snippet} from "svelte";
 
-    let {items}: { items: NavItem[] } = $props();
+    let {items, label, header}: { items: NavItem[]; label: string; header?: Snippet } = $props();
 
-    let user = $derived($currentUser);
     let city = $derived($selectedCity);
-
-    let visibleItems = $derived(
-        items.filter((item: NavItem) => {
-            if (!item.requiredRole && !item.requiredRoles) return true;
-            if (item.requiredRoles) {
-                return item.requiredRoles.some(role => user?.roles.includes(role)) ?? false;
-            }
-            return user?.roles.includes(item.requiredRole!) ?? false;
-        })
-    );
+    let visibleItems = $derived(items.filter((item) => hasAnyRole(item.requiredRoles, $currentUser?.roles)));
 
     function isItemActive(item: NavItem): boolean {
         return page.url.pathname.startsWith(item.url);
     }
 
-    function childUrl(item: NavItem, childId: string): string {
-        if (!city) return item.url;
-        return `${item.url}/${city.id}/${childId}`;
-    }
-
-    function isChildActive(item: NavItem, childId: string): boolean {
-        if (!city) return false;
-        return page.url.pathname.startsWith(`${item.url}/${city.id}/${childId}`);
+    function isTabActive(item: NavItem, tabId: string): boolean {
+        return isItemActive(item) && activeTabId(page.route.id) === tabId;
     }
 </script>
 
-<Sidebar.Group>
-    <Sidebar.GroupContent>
-        <Sidebar.Menu>
-            {#each visibleItems as item (item.title)}
-                {#if item.needsCity && item.children && city}
-                    <Collapsible.Root open={isItemActive(item)} class="group/collapsible">
+{#if visibleItems.length > 0}
+    <Sidebar.Group>
+        <Sidebar.GroupLabel>{label}</Sidebar.GroupLabel>
+        <Sidebar.GroupContent>
+            {@render header?.()}
+            <Sidebar.Menu>
+                {#each visibleItems as item (item.title)}
+                    {#if item.needsCity && city}
+                        <Collapsible.Root open={isItemActive(item)} class="group/collapsible">
+                            <Sidebar.MenuItem>
+                                <Collapsible.Trigger>
+                                    {#snippet child({props})}
+                                        <Sidebar.MenuButton tooltipContent={item.title} {...props}>
+                                            <item.icon/>
+                                            <span>{item.title}</span>
+                                            <IconChevronRight
+                                                class="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                                            />
+                                        </Sidebar.MenuButton>
+                                    {/snippet}
+                                </Collapsible.Trigger>
+                                <Collapsible.Content>
+                                    <Sidebar.MenuSub>
+                                        {#each item.tabs as tab (tab.id)}
+                                            <Sidebar.MenuSubItem>
+                                                <Sidebar.MenuSubButton isActive={isTabActive(item, tab.id)}>
+                                                    {#snippet child({props})}
+                                                        <a href={cityTabUrl(item, city.id, tab.id)} {...props}>
+                                                            <span>{tab.label}</span>
+                                                        </a>
+                                                    {/snippet}
+                                                </Sidebar.MenuSubButton>
+                                            </Sidebar.MenuSubItem>
+                                        {/each}
+                                    </Sidebar.MenuSub>
+                                </Collapsible.Content>
+                            </Sidebar.MenuItem>
+                        </Collapsible.Root>
+                    {:else}
                         <Sidebar.MenuItem>
-                            <Collapsible.Trigger>
+                            <Sidebar.MenuButton tooltipContent={item.title} isActive={isItemActive(item)}>
                                 {#snippet child({props})}
-                                    <Sidebar.MenuButton tooltipContent={item.title} {...props}>
+                                    <a href={item.url} {...props}>
                                         <item.icon/>
                                         <span>{item.title}</span>
-                                        <IconChevronRight
-                                            class="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
-                                        />
-                                    </Sidebar.MenuButton>
+                                    </a>
                                 {/snippet}
-                            </Collapsible.Trigger>
-                            <Collapsible.Content>
-                                <Sidebar.MenuSub>
-                                    {#each item.children as navChild (navChild.id)}
-                                        <Sidebar.MenuSubItem>
-                                            <Sidebar.MenuSubButton isActive={isChildActive(item, navChild.id)}>
-                                                {#snippet child({props})}
-                                                    <a href={childUrl(item, navChild.id)} {...props}>
-                                                        <span>{navChild.label}</span>
-                                                    </a>
-                                                {/snippet}
-                                            </Sidebar.MenuSubButton>
-                                        </Sidebar.MenuSubItem>
-                                    {/each}
-                                </Sidebar.MenuSub>
-                            </Collapsible.Content>
+                            </Sidebar.MenuButton>
                         </Sidebar.MenuItem>
-                    </Collapsible.Root>
-                {:else}
-                    <Sidebar.MenuItem>
-                        <Sidebar.MenuButton tooltipContent={item.title} isActive={isItemActive(item)}>
-                            {#snippet child({props})}
-                                <a href={item.url} {...props}>
-                                    <item.icon/>
-                                    <span>{item.title}</span>
-                                </a>
-                            {/snippet}
-                        </Sidebar.MenuButton>
-                    </Sidebar.MenuItem>
-                {/if}
-            {/each}
-        </Sidebar.Menu>
-    </Sidebar.GroupContent>
-</Sidebar.Group>
+                    {/if}
+                {/each}
+            </Sidebar.Menu>
+        </Sidebar.GroupContent>
+    </Sidebar.Group>
+{/if}

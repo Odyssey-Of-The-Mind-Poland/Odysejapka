@@ -2,7 +2,6 @@
     import {Spinner} from "$lib/components/ui/spinner";
     import {Button} from "$lib/components/ui/button/index.js";
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
     import {page} from "$app/state";
     import {toast} from "svelte-sonner";
     import {buildResults, type TeamForm, type PerformanceResultsRequest, type Anomaly, PERFORMANCE_AT_ENTRY_ID, PERFORMANCE_TIME_ENTRY_ID} from "$lib/utils/form-results";
@@ -22,27 +21,12 @@
     import ChatBubble from "./ChatBubble.svelte";
     import ChatPanel from "./ChatPanel.svelte";
 
-    type City = {
-        id: number;
-        name: string;
-    };
-
     let cityId = $derived(Number(page.params.cityId));
     let stageParam = $derived(page.params.stage);
     let performanceId = $derived(Number(page.params.performanceId));
     let performanceIdParam = $derived(String(page.params.performanceId));
 
     let isChatOpen = $state(false);
-
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
-
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return '...';
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? '...';
-    });
 
     let stageUrl = $derived(`/dashboard/competitions/${cityId}/dt/${stageParam}`);
     let teamUrl = $derived(`${stageUrl}/${performanceIdParam}`);
@@ -122,15 +106,6 @@
     function handleToggleRanatra() {
         ranatraMutation.mutate(null);
     }
-
-    $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: cityName, href: `/dashboard/competitions/${cityId}/dt`},
-            {name: `Scena ${stageParam}`, href: stageUrl},
-            {name: `Drużyna ${performanceId}`, href: teamUrl}
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-8 pb-20 sm:pb-0">

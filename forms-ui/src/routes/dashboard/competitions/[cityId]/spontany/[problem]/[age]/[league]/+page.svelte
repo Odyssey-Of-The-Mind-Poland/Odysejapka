@@ -1,7 +1,6 @@
 <script lang="ts">
     import {Spinner} from "$lib/components/ui/spinner";
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
     import {Button} from "$lib/components/ui/button/index.js";
     import {Badge} from "$lib/components/ui/badge/index.js";
     import {page} from "$app/state";
@@ -79,25 +78,10 @@
         manualEntries: Record<string, number>;
     };
 
-    type City = {
-        id: number;
-        name: string;
-    };
-
     let cityId = $derived(Number(page.params.cityId));
     let problem = $derived(Number(page.params.problem));
     let age = $derived(Number(page.params.age));
     let league = $derived(page.params.league === '_' ? '' : (page.params.league || ''));
-
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
-
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return '...';
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? '...';
-    });
 
     let groupTeamsQuery = $derived(createOdysejaQuery<SpontanGroupTeams>({
         queryKey: ['spontanGroupTeams', String(cityId), String(problem), String(age), league],
@@ -239,14 +223,6 @@
             }
         }
     }
-
-    $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: cityName, href: `/dashboard/competitions/${cityId}/spontany`},
-            {name: `P${problem} G${age}${league ? ` ${league}` : ''}`, href: ''},
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-6">

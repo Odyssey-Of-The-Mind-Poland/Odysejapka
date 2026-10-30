@@ -2,9 +2,17 @@
     import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
     import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
     import {Separator} from "$lib/components/ui/separator/index.js";
-    import {breadcrumbs} from '$lib/breadcrumbs';
+    import {page} from "$app/state";
+    import {createCitiesQuery, findCity} from "$lib/cityStore";
+    import {breadcrumbs} from "../navigation/trail";
 
-    $: list = $breadcrumbs;
+    let citiesQuery = createCitiesQuery();
+
+    let list = $derived(breadcrumbs(page.route.id, {
+        params: page.params,
+        city: findCity(citiesQuery.data, page.params.cityId),
+        data: page.data,
+    }));
 </script>
 
 <header
@@ -48,8 +56,5 @@
                 </Breadcrumb.List>
             </Breadcrumb.Root>
         </div>
-    </div>
-    <div class="shrink-0 pr-3 sm:pr-4">
-        <slot/>
     </div>
 </header>

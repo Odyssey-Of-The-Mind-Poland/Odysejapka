@@ -1,9 +1,9 @@
 <script lang="ts">
-
     import {onMount} from "svelte";
     import {goto} from "$app/navigation";
+    import {DASHBOARD_HOME} from "./navigation/sections";
 
     onMount(() => {
-        goto("/dashboard/competitions");
+        goto(DASHBOARD_HOME);
     })
 </script>

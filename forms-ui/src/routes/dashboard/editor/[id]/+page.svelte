@@ -1,7 +1,6 @@
 <script lang="ts">
     import {Spinner} from "$lib/components/ui/spinner";
     import {page} from "$app/state";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
     import {Button} from "$lib/components/ui/button";
     import {toast} from "svelte-sonner";
@@ -24,11 +23,6 @@
     let form = $state<FormData>()
 
     $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: 'Edytor Formularzy', href: '/dashboard/editor'},
-            {name: `Problem ${problem}`, href: `/dashboard/editor/${problem}`}
-        ]);
         form = formQuery.data;
     })
     let openJudgeTeamsDialog = $state(false);

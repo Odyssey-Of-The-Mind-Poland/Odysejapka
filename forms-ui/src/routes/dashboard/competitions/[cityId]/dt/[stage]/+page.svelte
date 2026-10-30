@@ -1,7 +1,7 @@
 <script lang="ts">
     import {Spinner} from "$lib/components/ui/spinner";
     import {createOdysejaQuery} from "$lib/queries";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
+    import {createCitiesQuery, findCity} from "$lib/cityStore";
     import * as Table from "$lib/components/ui/table/index.js";
     import {goto} from "$app/navigation";
     import * as Input from "$lib/components/ui/input/index.js";
@@ -17,10 +17,6 @@
     import FormStateBadge from "./FormStateBadge.svelte";
     import TeamCard from "./TeamCard.svelte";
 
-    type City = {
-        id: number;
-        name: string;
-    };
 
     type TeamListGroup = {
         group: {
@@ -91,15 +87,9 @@
     let cityId = $derived(Number(page.params.cityId));
     let activeStage = $derived(Number(page.params.stage));
 
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
+    let citiesQuery = createCitiesQuery();
 
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return null;
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? null;
-    });
+    let cityName = $derived(findCity(citiesQuery.data, cityId)?.name ?? null);
 
     let performanceGroupsQuery = createOdysejaQuery<TeamListGroup[]>({
         queryKey: ['dashboardTeams'],
@@ -204,13 +194,6 @@
     function stageUrl(stage: number) {
         return `/dashboard/competitions/${cityId}/dt/${stage}`;
     }
-
-    $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: cityName ?? '...', href: `/dashboard/competitions/${cityId}/dt`},
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-6">

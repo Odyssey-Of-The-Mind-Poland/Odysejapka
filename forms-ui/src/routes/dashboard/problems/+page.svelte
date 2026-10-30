@@ -1,8 +1,6 @@
 <script lang="ts">
     import {Spinner} from "$lib/components/ui/spinner";
     import * as Table from '$lib/components/ui/table';
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
-    import {onMount} from "svelte";
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
     import {Button} from "$lib/components/ui/button";
     import {Input} from "$lib/components/ui/input";
@@ -47,12 +45,6 @@
     function saveProblems() {
         saveProblemsMutation.mutate(draftProblems);
     }
-
-    onMount(() => {
-        setBreadcrumbs([
-            {name: 'Problemy', href: '/problems'},
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-6">

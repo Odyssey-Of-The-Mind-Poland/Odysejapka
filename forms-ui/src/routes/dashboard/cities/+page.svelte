@@ -1,8 +1,7 @@
 <script lang="ts">
+    import {CITIES_QUERY_KEY} from "$lib/cityStore";
     import {Spinner} from "$lib/components/ui/spinner";
     import {createOdysejaQuery, createPostMutation, createDelMutation, createPutMutation} from "$lib/queries";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
-    import {onMount} from "svelte";
     import * as Card from "$lib/components/ui/card/index.js";
     import {Button} from "$lib/components/ui/button/index.js";
     import {Input} from "$lib/components/ui/input/index.js";
@@ -27,7 +26,7 @@
     let updatedLevel = $state('');
 
     let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
+        queryKey: CITIES_QUERY_KEY,
         path: '/api/v1/dashboard/cities',
     });
 
@@ -38,7 +37,7 @@
 
     let addCityMutation = createPostMutation<City, { name: string, level: string }>({
         path: '/api/v1/city',
-        queryKey: ['dashboardCities'],
+        queryKey: CITIES_QUERY_KEY,
         onSuccess: () => {
             newCityName = '';
             newCityLevel = 'REGIONAL';
@@ -48,7 +47,7 @@
 
     let deleteCityMutation = createDelMutation<void, { cityId: number }>({
         path: (vars) => `/api/v1/city/${vars.cityId}`,
-        queryKey: ['dashboardCities'],
+        queryKey: CITIES_QUERY_KEY,
         onSuccess: () => {
             toast.success('Miasto zostało usunięte');
         },
@@ -56,7 +55,7 @@
 
     let updateCityMutation = createPutMutation<City, { id: number, name: string, level: string }>({
         path: '/api/v1/city',
-        queryKey: ['dashboardCities'],
+        queryKey: CITIES_QUERY_KEY,
         onSuccess: () => {
             toast.success('Miasto zostało zaktualizowane');
         },
@@ -104,12 +103,6 @@
         updatedLevel = city.level;
         currentEditingId = city.id;
     }
-
-    onMount(() => {
-        setBreadcrumbs([
-            {name: 'Miasta', href: '/dashboard/cities'},
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-6">

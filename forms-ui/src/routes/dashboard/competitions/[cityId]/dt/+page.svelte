@@ -1,16 +1,13 @@
 <script lang="ts">
     import {Spinner} from "$lib/components/ui/spinner";
     import {createOdysejaQuery} from "$lib/queries";
+    import {createCitiesQuery, findCity} from "$lib/cityStore";
     import {goto} from "$app/navigation";
     import {page} from "$app/state";
     import UsersIcon from "@lucide/svelte/icons/users";
     import RequirePermission from "$lib/components/RequirePermission.svelte";
     import CsvUploadDialog from "../CsvUploadDialog.svelte";
 
-    type City = {
-        id: number;
-        name: string;
-    };
 
     type PerformanceGroup = {
         group: {
@@ -25,15 +22,9 @@
 
     let cityId = $derived(Number(page.params.cityId));
 
-    let citiesQuery = $derived(createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    }));
+    let citiesQuery = createCitiesQuery();
 
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return null;
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? null;
-    });
+    let cityName = $derived(findCity(citiesQuery.data, cityId)?.name ?? null);
 
     let performanceGroupsQuery = createOdysejaQuery<PerformanceGroup[]>({
         queryKey: ['dashboardTeams'],

@@ -6,9 +6,14 @@
     import NavUser from "./nav-user.svelte";
     import CitySelector from "./city-selector.svelte";
     import type {ComponentProps} from "svelte";
-    import {routes} from "../routes";
+    import {navItems} from "../navigation/sections";
 
     let {...restProps}: ComponentProps<typeof Sidebar.Root> = $props();
+
+    // Split by whether a page depends on the selected city, so the selector sits
+    // visibly above exactly the sections it affects.
+    const cityItems = navItems.filter((item) => item.needsCity);
+    const globalItems = navItems.filter((item) => !item.needsCity);
 
     // Below `md` the sidebar renders as an overlay sheet. Closing it after each
     // navigation stops it from covering the page it just linked to; doing it
@@ -34,9 +39,13 @@
             </Sidebar.MenuItem>
         </Sidebar.Menu>
     </Sidebar.Header>
-    <CitySelector/>
     <Sidebar.Content>
-        <NavMain items={routes.navMain}/>
+        <NavMain label="Miasto" items={cityItems}>
+            {#snippet header()}
+                <CitySelector/>
+            {/snippet}
+        </NavMain>
+        <NavMain label="Administracja" items={globalItems}/>
     </Sidebar.Content>
     <Sidebar.Footer>
         <NavUser/>

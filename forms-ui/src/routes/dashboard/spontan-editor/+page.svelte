@@ -9,16 +9,8 @@
     import IconEdit from '@tabler/icons-svelte/icons/edit';
     import IconBulb from '@tabler/icons-svelte/icons/bulb';
     import {toast} from 'svelte-sonner';
-    import {setBreadcrumbs} from '$lib/breadcrumbs';
-    import {onMount} from 'svelte';
     import {slide} from 'svelte/transition';
 
-    onMount(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: 'Edytor spontanów', href: '/dashboard/spontan-editor'},
-        ]);
-    });
 
     type SpontanField = {
         id?: number;

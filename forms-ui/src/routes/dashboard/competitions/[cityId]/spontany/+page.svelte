@@ -1,14 +1,11 @@
 <script lang="ts">
     import {createOdysejaQuery, createPostMutation, createPutMutation, createDelMutation} from "$lib/queries";
-    import {setBreadcrumbs} from "$lib/breadcrumbs";
     import {page} from "$app/state";
     import {toast} from "svelte-sonner";
     import {goto} from "$app/navigation";
     import {currentUser} from "$lib/userStore";
     import SpontanUserManagement from "./SpontanUserManagement.svelte";
     import SpontanGroupsTable from "./SpontanGroupsTable.svelte";
-
-    type City = { id: number; name: string; };
 
     type SpontanDefinition = {
         id: number;
@@ -48,16 +45,6 @@
 
     let cityId = $derived(Number(page.params.cityId));
     let isAdmin = $derived($currentUser?.roles.includes('ADMINISTRATOR') ?? false);
-
-    let citiesQuery = createOdysejaQuery<City[]>({
-        queryKey: ['dashboardCities'],
-        path: '/api/v1/dashboard/cities',
-    });
-
-    let cityName = $derived.by(() => {
-        if (!citiesQuery.data) return '...';
-        return citiesQuery.data.find((c: City) => c.id === cityId)?.name ?? '...';
-    });
 
     let spontansQuery = $derived(createOdysejaQuery<SpontanDefinition[]>({
         queryKey: ['spontans'],
@@ -160,13 +147,6 @@
             goto(`/dashboard/competitions/${cityId}/spontany/${g.problem}/${g.age}/${g.league || '_'}`);
         }
     }
-
-    $effect(() => {
-        setBreadcrumbs([
-            {name: 'Konkursy', href: '/dashboard/competitions'},
-            {name: cityName, href: `/dashboard/competitions/${cityId}/dt`},
-        ]);
-    });
 </script>
 
 <div class="flex flex-col gap-6">
