@@ -10,7 +10,6 @@ class FormService(
     private val teamResultService: TeamResultService,
     private val formValidationService: FormValidationService,
     private val formAnomalyService: FormAnomalyService,
-    private val judgeTeamService: JudgeTeamService,
 ) {
 
     @Transactional
