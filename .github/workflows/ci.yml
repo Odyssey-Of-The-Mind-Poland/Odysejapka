@@ -59,22 +59,14 @@ jobs:
           cache-from: type=gha,scope=backend
           cache-to: type=gha,scope=backend,mode=max
 
-  frontend-images:
-    name: Image ${{ matrix.name }}
+  forms-ui-image:
+    name: Forms UI image
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: forms-ui
-            context: forms-ui
-          - name: ui
-            context: odyseja-ui
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
@@ -85,17 +77,17 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
-          context: ${{ matrix.context }}
+          context: forms-ui
           push: true
           tags: |
-            ${{ env.IMAGE_PREFIX }}-${{ matrix.name }}:latest
-            ${{ env.IMAGE_PREFIX }}-${{ matrix.name }}:${{ github.sha }}
-          cache-from: type=gha,scope=${{ matrix.name }}
-          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+            ${{ env.IMAGE_PREFIX }}-forms-ui:latest
+            ${{ env.IMAGE_PREFIX }}-forms-ui:${{ github.sha }}
+          cache-from: type=gha,scope=forms-ui
+          cache-to: type=gha,scope=forms-ui,mode=max
 
   deploy:
     name: Deploy to Dokploy
-    needs: [ backend-image, frontend-images ]
+    needs: [ backend-image, forms-ui-image ]
     # Stays off until the repository variable DOKPLOY_DEPLOY_ENABLED is set to "true".
     if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.DOKPLOY_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest

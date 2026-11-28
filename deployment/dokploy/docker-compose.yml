@@ -65,18 +65,5 @@ services:
     expose:
       - "3001"
 
-  frontend:
-    image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-ui:${IMAGE_TAG:-latest}
-    pull_policy: always
-    restart: unless-stopped
-    depends_on:
-      backend:
-        condition: service_healthy
-    environment:
-      PUBLIC_BASE_URL: ${BACKEND_URL:-https://app.odyseja.org}
-      PUBLIC_FRONTEND_URL: ${FRONTEND_URL:-https://app.odyseja.org}
-    expose:
-      - "4173"
-
 volumes:
   postgres-data:
