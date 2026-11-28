@@ -41,6 +41,15 @@ server:
   error:
     include-message: always
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
 # Google Drive / Sheets. Set GOOGLE_API_ENABLED=false to swap in no-op adapters (no credentials needed).
 google:
   enabled: ${GOOGLE_API_ENABLED:true}
