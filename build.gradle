@@ -32,6 +32,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-websocket'
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
+    implementation("io.sentry:sentry-spring-boot-starter-jakarta:8.66.0")
 
     implementation 'com.fasterxml.jackson.module:jackson-module-kotlin'
     implementation 'org.jetbrains.kotlin:kotlin-reflect'

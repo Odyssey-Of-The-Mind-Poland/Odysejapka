@@ -2,6 +2,7 @@ package odyseja.odysejapka.exceptions
 
 import jakarta.persistence.EntityNotFoundException
 import jakarta.servlet.http.HttpServletRequest
+import io.sentry.Sentry
 import org.apache.http.auth.InvalidCredentialsException
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
@@ -27,6 +28,8 @@ class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalStateException::class)
     fun handleIllegalState(e: IllegalStateException, request: HttpServletRequest): ProblemDetail {
+        // Mapped to a 500 response here, so Sentry's resolver never sees it; report it explicitly.
+        Sentry.captureException(e)
         return createProblemDetail(
             e.message, request,
             HttpStatus.INTERNAL_SERVER_ERROR,
