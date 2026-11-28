@@ -22,6 +22,7 @@ services:
 
   backend:
     image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-backend:${IMAGE_TAG:-latest}
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       postgres:
@@ -46,6 +47,7 @@ services:
 
   forms-ui:
     image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-forms-ui:${IMAGE_TAG:-latest}
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       backend:
@@ -65,6 +67,7 @@ services:
 
   frontend:
     image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-ui:${IMAGE_TAG:-latest}
+    pull_policy: always
     restart: unless-stopped
     depends_on:
       backend:
