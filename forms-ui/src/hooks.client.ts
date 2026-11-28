@@ -7,7 +7,7 @@ Sentry.init({
 	environment: env.PUBLIC_SENTRY_ENVIRONMENT || 'production',
 	tracesSampleRate: import.meta.env.DEV ? 1.0 : 0.1,
 	integrations: [Sentry.replayIntegration()],
-	replaysSessionSampleRate: 0.1,
+	replaysSessionSampleRate: 0,
 	replaysOnErrorSampleRate: 1.0
 });
 
