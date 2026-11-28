@@ -84,6 +84,9 @@ jobs:
             ${{ env.IMAGE_PREFIX }}-forms-ui:${{ github.sha }}
           cache-from: type=gha,scope=forms-ui
           cache-to: type=gha,scope=forms-ui,mode=max
+          # Optional: repository secret SENTRY_AUTH_TOKEN enables source map upload.
+          secrets: |
+            sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}
 
   deploy:
     name: Deploy to Dokploy
