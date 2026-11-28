@@ -1,5 +1,6 @@
 package odyseja.odysejapka.rak
 
+import odyseja.odysejapka.drive.SheetAdapter
 import odyseja.odysejapka.drive.ZspSheetsAdapter
 import org.springframework.stereotype.Service
 import java.io.ByteArrayOutputStream
@@ -8,10 +9,10 @@ import java.nio.charset.Charset
 
 
 @Service
-class CsvService {
+class CsvService(private val sheetAdapter: SheetAdapter) {
 
     fun generateCsv(zspId: String): ByteArray {
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val byteArrayOutputStream = ByteArrayOutputStream()
 
         byteArrayOutputStream.use { it.writeCsv(RakCalculator().calculateScores(sheetsAdapter.getAllTeams())) }

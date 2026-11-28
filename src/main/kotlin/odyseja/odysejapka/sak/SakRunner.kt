@@ -28,7 +28,7 @@ internal class SakRunner(
 
 
     override fun run() {
-        val teams = ZspSheetsAdapter.getZspSheetsAdapter(zspId).getAllTeams()
+        val teams = ZspSheetsAdapter(sheetsAdapter, zspId).getAllTeams()
         totalTeamsCount = teams.size
         val groups = teams.groupBy { SpontanGroups.Group.fromTeam(it) }.map { (group, performances) ->
             SpontanGroups(group, performances)

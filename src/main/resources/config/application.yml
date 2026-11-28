@@ -41,6 +41,10 @@ server:
   error:
     include-message: always
 
+# Google Drive / Sheets. Set GOOGLE_API_ENABLED=false to swap in no-op adapters (no credentials needed).
+google:
+  enabled: ${GOOGLE_API_ENABLED:true}
+
 # Texapi – LaTeX to PDF compilation (https://texapi.ovh/docs)
 texapi:
   base-url: https://texapi.ovh

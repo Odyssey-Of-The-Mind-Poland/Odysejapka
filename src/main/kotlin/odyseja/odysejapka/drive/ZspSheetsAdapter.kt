@@ -9,12 +9,6 @@ class ZspSheetsAdapter(
     private val zspId: String
 ) {
 
-    companion object {
-        fun getZspSheetsAdapter(zspId: String): ZspSheetsAdapter {
-            return ZspSheetsAdapter(SheetAdapter.getSheetAdapter(), zspId)
-        }
-    }
-
     fun writeZsp(cell: String, value: List<String>, sheetName: String) {
         sheetAdapter.writeValues(zspId, sheetName, cell, value)
     }
@@ -48,8 +42,7 @@ class ZspSheetsAdapter(
     }
 
     fun getAllTeams(): List<Team> {
-        val sheetsAdapter = getZspSheetsAdapter(zspId)
-        val sheets = sheetsAdapter.getSheets()
+        val sheets = getSheets()
         val allTeams: MutableList<Team> = mutableListOf()
         for (sheet in sheets!!) {
             val title = sheet.properties.title

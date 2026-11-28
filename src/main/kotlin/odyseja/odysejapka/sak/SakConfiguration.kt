@@ -4,13 +4,13 @@ import odyseja.odysejapka.sak.SakRunner
 import odyseja.odysejapka.timetable.TimeTableService
 
 internal class SakConfiguration(
+    private val driveAdapter: DriveAdapter,
+    private val sheetsAdapter: SheetAdapter,
     private val templatesFolderId: String,
     private val zspId: String
 ) {
 
     fun sakRunner(): SakRunner {
-        val driveAdapter = DriveAdapter.getDriveAdapter()
-        val sheetsAdapter = SheetAdapter.getSheetAdapter()
         return SakRunner(driveAdapter, sheetsAdapter, zspId, templatesFolderId)
     }
 }

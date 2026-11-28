@@ -2,12 +2,16 @@ package odyseja.odysejapka.fixer
 
 import odyseja.odysejapka.Progress
 import odyseja.odysejapka.async.BackgroundJobService
+import odyseja.odysejapka.drive.DriveAdapter
+import odyseja.odysejapka.drive.SheetAdapter
 import odyseja.odysejapka.util.GoogleIdExtractor
 import org.springframework.stereotype.Service
 
 @Service
 class FixerService(
-    private val backgroundJobService: BackgroundJobService
+    private val backgroundJobService: BackgroundJobService,
+    private val driveAdapter: DriveAdapter,
+    private val sheetAdapter: SheetAdapter
 ) {
 
     private val jobType = "fixer"
@@ -17,6 +21,8 @@ class FixerService(
         backgroundJobService.start(
             jobType,
             FixerConfiguration(
+                driveAdapter,
+                sheetAdapter,
                 folderId,
                 fixSheetsCommand.pattern,
                 fixSheetsCommand.cells

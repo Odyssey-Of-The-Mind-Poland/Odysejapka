@@ -1,5 +1,6 @@
 package odyseja.odysejapka.rak
 
+import odyseja.odysejapka.drive.SheetAdapter
 import odyseja.odysejapka.drive.ZspSheetsAdapter
 import odyseja.odysejapka.util.GoogleIdExtractor
 import org.springframework.http.HttpHeaders
@@ -22,7 +23,8 @@ class RakController(
     private val pdfGeneratorService: PdfGeneratorService,
     private val latexGeneratorService: LatexGeneratorService,
     private val mockedPdfService: MockedPdfService,
-    private val rakCommandService: RakCommandService
+    private val rakCommandService: RakCommandService,
+    private val sheetAdapter: SheetAdapter
 ) {
     @PostMapping("/generate")
     fun generateCsv(
@@ -60,7 +62,7 @@ class RakController(
     ): ResponseEntity<String> {
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val renderedHtml = htmlGeneratorService.generateHtmlResults(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
 
         return ResponseEntity.ok()
@@ -76,7 +78,7 @@ class RakController(
     ): ResponseEntity<ByteArray> {
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val pdfBytes = pdfGeneratorService.generatePdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results.pdf\"")
@@ -92,7 +94,7 @@ class RakController(
     ): ResponseEntity<ByteArray> {
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val pdfBytes = pdfGeneratorService.generateShortPdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results-short.pdf\"")
@@ -108,7 +110,7 @@ class RakController(
     ): ResponseEntity<ByteArray> {
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val pdfBytes = latexGeneratorService.generatePdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results-latex.pdf\"")
@@ -124,7 +126,7 @@ class RakController(
     ): ResponseEntity<ByteArray> {
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
-        val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+        val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
         val pdfBytes = latexGeneratorService.generateShortPdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results-latex.pdf\"")
