@@ -1,0 +1,79 @@
+# Stack for Dokploy (service type: Docker Compose).
+# Images are built and pushed to GHCR by GitHub Actions; Dokploy only pulls and runs them.
+# Secrets and per-environment values are set in Dokploy's Environment tab, not here.
+# Public domains are attached to services in Dokploy's Domains tab, so no `ports:` are published.
+
+services:
+  postgres:
+    image: postgres:12
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: odyseja
+      POSTGRES_USER: odyseja
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odyseja -d odyseja"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8082
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/odyseja
+      SPRING_DATASOURCE_USERNAME: odyseja
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      TEXAPI_API_KEY: ${TEXAPI_API_KEY:-}
+      GOOGLE_API_ENABLED: "false"
+      SENTRY_DSN: ${BACKEND_SENTRY_DSN:-}
+    expose:
+      - "8082"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  forms-ui:
+    image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-forms-ui:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      HOST: 0.0.0.0
+      ORIGIN: ${FORMS_UI_URL:-https://panel.odyseja.org}
+      BACKEND_URL: http://backend:8082
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET}
+      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:?set AUTH0_CLIENT_ID}
+      AUTH0_CLIENT_SECRET: ${AUTH0_CLIENT_SECRET:?set AUTH0_CLIENT_SECRET}
+      AUTH0_ISSUER: ${AUTH0_ISSUER:-https://odyseja.eu.auth0.com}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-https://odyseja.eu.auth0.com/api/v2/}
+    expose:
+      - "3001"
+
+  frontend:
+    image: ghcr.io/odyssey-of-the-mind-poland/odysejapka-ui:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PUBLIC_BASE_URL: ${BACKEND_URL:-https://app.odyseja.org}
+      PUBLIC_FRONTEND_URL: ${FRONTEND_URL:-https://app.odyseja.org}
+    expose:
+      - "4173"
+
+volumes:
+  postgres-data:
