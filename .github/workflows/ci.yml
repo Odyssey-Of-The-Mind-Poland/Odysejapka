@@ -53,6 +53,7 @@ jobs:
         with:
           context: .
           push: true
+          build-args: GIT_SHA=${{ github.sha }}
           tags: |
             ${{ env.IMAGE_PREFIX }}-backend:latest
             ${{ env.IMAGE_PREFIX }}-backend:${{ github.sha }}
@@ -79,6 +80,7 @@ jobs:
         with:
           context: forms-ui
           push: true
+          build-args: GIT_SHA=${{ github.sha }}
           tags: |
             ${{ env.IMAGE_PREFIX }}-forms-ui:latest
             ${{ env.IMAGE_PREFIX }}-forms-ui:${{ github.sha }}
