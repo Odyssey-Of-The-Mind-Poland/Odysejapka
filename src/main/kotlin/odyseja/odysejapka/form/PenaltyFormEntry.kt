@@ -16,7 +16,7 @@ data class PenaltyFormEntry(
     init {
         when (type) {
             EntryType.PENALTY -> {
-                val typesSet = listOfNotNull(penaltyRange, penaltyDiscrete, penaltySingle).size
+                val typesSet = listOfNotNull(penaltyRange, penaltyDiscrete, penaltySingle, penaltyOvertime).size
                 require(typesSet <= 1) { "Only one penalty type can be set at a time" }
                 if (penaltyType != null) {
                     when (penaltyType) {
@@ -67,7 +67,7 @@ data class PenaltyFormEntry(
      */
     data class OvertimeData(
         val value: Int = 1,
-        val seconds: Int = 2,
+        val seconds: Double = 2.0,
     )
 }
 

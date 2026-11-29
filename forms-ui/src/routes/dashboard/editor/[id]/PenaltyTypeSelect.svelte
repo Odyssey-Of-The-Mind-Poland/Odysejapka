@@ -13,7 +13,7 @@
         SINGLE: 'Pojedyncza wartość',
         RANGE: 'Zakres',
         DISCRETE: 'Dyskretne wartości',
-        ZERO_BALSA: 'Zero punktów za balse'
+        ZERO_BALSA: 'Zero punktów za balsę'
     };
 </script>
 

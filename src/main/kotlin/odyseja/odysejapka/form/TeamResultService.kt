@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException
 import odyseja.odysejapka.change.ChangeService
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import kotlin.math.ceil
 
 @Service
 class TeamResultService(
@@ -29,6 +30,8 @@ class TeamResultService(
         } catch (_: EntityNotFoundException) {
             TeamResultEntity().apply { this.performanceId = performanceId }
         }
+
+        request.results
 
         entity.results = request
         entity.approved = false
@@ -89,5 +92,15 @@ class TeamResultService(
         entity.ranatra = !entity.ranatra
         teamResultRepository.save(entity)
         return entity.ranatra
+    }
+
+    private fun getOvertimePenalty(performanceDuration: String, overtimeData: PenaltyFormEntry.OvertimeData): Long {
+        val durationInSeconds = performanceDuration.split(":").map { it.toInt() }.reduce { acc, i -> acc * 60 + i }
+        val maxDurationInSeconds = 480
+
+        if (durationInSeconds > maxDurationInSeconds) {
+            val penalty = overtimeData.value * ceil(((durationInSeconds - maxDurationInSeconds) / overtimeData.seconds))
+            return penalty.toLong()
+        } else return 0
     }
 }
