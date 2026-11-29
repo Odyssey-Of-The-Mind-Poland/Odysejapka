@@ -11,8 +11,11 @@ Future<void> main() async {
       options.dsn = _sentryDsn;
       options.environment = kReleaseMode ? 'production' : 'local';
       options.tracesSampleRate = kReleaseMode ? 0.1 : 1.0;
+      // Session Replay: record only sessions that hit an error (same policy as the web UI).
+      options.replay.sessionSampleRate = 0;
+      options.replay.onErrorSampleRate = 1.0;
     },
-    appRunner: () => runApp(const MyApp()),
+    appRunner: () => runApp(SentryWidget(child: const MyApp())),
   );
 }
 
