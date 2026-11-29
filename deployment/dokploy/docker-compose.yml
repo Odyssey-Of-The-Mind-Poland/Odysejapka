@@ -70,5 +70,13 @@ services:
     expose:
       - "3001"
 
+  # Flutter web app (repository OdysejaMobile). Its CI pushes the image and triggers a deploy of this stack.
+  pwa:
+    image: ghcr.io/odyssey-of-the-mind-poland/odysejamobile-pwa:${PWA_IMAGE_TAG:-latest}
+    pull_policy: always
+    restart: unless-stopped
+    expose:
+      - "9080"
+
 volumes:
   postgres-data:
