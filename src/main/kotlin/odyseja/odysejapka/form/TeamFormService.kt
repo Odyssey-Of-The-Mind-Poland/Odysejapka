@@ -37,8 +37,6 @@ class TeamFormService(
             problem = problem,
             age = performance.ageEntity.id,
             isFo = isFo,
-            performanceAt = "",
-            performanceTime = "",
             dtEntries = emptyList(),
             styleEntries = emptyList(),
             penaltyEntries = emptyList(),
@@ -56,7 +54,11 @@ class TeamFormService(
         val weightHeldEntries = if (problem == 4) getWeightHeldResults(weightHeldResults) else emptyList()
 
         val performanceAt = resultEntity.performanceAt ?: ""
-        val performanceTime = resultEntity.performanceTime ?: ""
+        val performanceTime = resultEntity.performanceTime
+            .let {
+                val splitTime = it?.split(":")?.map { it.toInt() } ?: listOf(0, 0)
+                TeamForm.PerformanceTime(splitTime[0], splitTime[1])
+            }
 
         return TeamForm(
             performanceId = performanceId,

@@ -8,7 +8,7 @@ data class TeamForm(
     val age: Int,
     val isFo: Boolean,
     val performanceAt: String = "",
-    val performanceTime: String = "",
+    val performanceTime: PerformanceTime = PerformanceTime(0, 0),
     val dtEntries: List<DtTeamFormEntry>,
     val styleEntries: List<StyleTeamFormEntry>,
     val penaltyEntries: List<PenaltyTeamFormEntry>,
@@ -45,4 +45,12 @@ data class TeamForm(
         val entry: WeightHeldFormEntry,
         val weights: List<Double> = emptyList()
     )
+
+    data class PerformanceTime(
+        val minutes: Int,
+        val seconds: Int
+    ) {
+        fun toSeconds(): Int = minutes * 60 + seconds
+        fun toTimeString(): String = minutes.toString() + ":" + seconds.toString().padStart(2, '0')
+    }
 }

@@ -9,7 +9,6 @@
 		buildResults,
 		type TeamForm,
 		type PerformanceResultsRequest,
-		type Anomaly,
 		PERFORMANCE_AT_ENTRY_ID,
 		PERFORMANCE_TIME_ENTRY_ID
 	} from '$lib/utils/form-results';
@@ -73,9 +72,6 @@
 	let performanceTimeError = $derived(
 		validationErrors.find((e) => e.entryId === PERFORMANCE_TIME_ENTRY_ID)
 	);
-	let performanceSecondsInputError = $state(false);
-	let performanceMinutesInputError = $state(false);
-	let hasInputErrors = $derived(performanceSecondsInputError || performanceMinutesInputError);
 
 	let currentResultsSnapshot = $derived(formData ? JSON.stringify(buildResults(formData)) : '');
 	let isDirty = $derived(currentResultsSnapshot !== savedResultsSnapshot);
@@ -148,49 +144,6 @@
 		ranatraMutation.mutate(null);
 	}
 
-	function getPerformanceMinutes() {
-		if (!formData?.performanceTime) return '';
-
-		const [minutes, ] = formData.performanceTime.split(':');
-		if (!minutes || !Number(minutes)) return '';
-		return String(Number(minutes));
-	}
-
-	function getPerformanceSeconds() {
-		if (!formData?.performanceTime) return '';
-
-		const [, seconds] = formData.performanceTime.split(':');
-		if (!seconds || !Number(seconds)) return '';
-		return String(Number(seconds));
-	}
-
-	function updatePerformanceTime(part: 'minutes' | 'seconds', value: string) {
-		if (!formData) return;
-
-		if (part === 'seconds') {
-			const secondsPattern = /^[0-5]?[0-9]$/;
-			if (secondsPattern.test(value)) {
-				performanceSecondsInputError = false;
-				const currentMinutes = Number(getPerformanceMinutes()) || '';
-				formData.performanceTime = `${currentMinutes}:${String(value).padStart(2, '0')}`
-
-			} else {
-				performanceSecondsInputError = true;
-				return
-			}
-		} else if (part === 'minutes') {
-			const minutesPattern = /^0?[0-9]$/;
-			if (minutesPattern.test(value)) {
-				performanceMinutesInputError = false;
-				const currentSeconds = Number(getPerformanceSeconds()) || '';
-				formData.performanceTime = `${value}:${String(currentSeconds).padStart(2, '0')}`
-		} else {
-			performanceMinutesInputError = true;
-				return
-			}
-		}
-	}
-
 	$effect(() => {
 		setBreadcrumbs([
 			{ name: 'Konkursy', href: '/dashboard/competitions' },
@@ -256,7 +209,7 @@
 						{approveMutation.isPending ? 'Zatwierdzanie...' : 'Zatwierdź arkusz'}
 					</Button>
 				{/if}
-				<Button onclick={handleSave} disabled={saveMutation.isPending || !formData || !isDirty || hasValidationErrors || hasInputErrors}>
+				<Button onclick={handleSave} disabled={saveMutation.isPending || !formData || !isDirty}>
 					<SaveIcon class="size-4" />
 					{saveMutation.isPending ? 'Zapisywanie...' : 'Zapisz'}
 				</Button>
@@ -310,24 +263,20 @@
 					</div>
 					<div class="flex flex-col gap-2">
 						<Label.Root for="performanceTime">Czas trwania</Label.Root>
-						<div class="grid grid-cols-11 gap-3">
-							<div class="flex flex-col col-span-5">
+						<div class="grid grid-cols-4 gap-3">
+							<div class="flex flex-col">
 								<Input.Input
 										id="performanceTimeMinutes"
 										type="number"
 										min="0"
 										inputmode="numeric"
 										placeholder="8"
-										class={performanceTimeError || performanceMinutesInputError
-							? 'border-destructive focus-visible:ring-destructive'
-							: ''}
-										value={getPerformanceMinutes()}
-										oninput={(event) =>
-							updatePerformanceTime('minutes', event.currentTarget.value)}
+										class={performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}
+										bind:value={formData.performanceTime.minutes}
 								/>
 							</div>
-							<div class="flex flex-col gap-1">:</div>
-							<div class="flex flex-col col-span-5">
+							<div class="flex flex-col gap-1"> min</div>
+							<div class="flex flex-col">
 								<Input.Input
 										id="performanceTimeSeconds"
 										type="number"
@@ -335,14 +284,11 @@
 										max="59"
 										inputmode="numeric"
 										placeholder="00"
-										class={performanceTimeError || performanceSecondsInputError
-							? 'border-destructive focus-visible:ring-destructive'
-							: ''}
-										value={getPerformanceSeconds()}
-										oninput={(event) =>
-							updatePerformanceTime('seconds', event.currentTarget.value)}
+										class={performanceTimeError	? 'border-destructive focus-visible:ring-destructive' : ''}
+										bind:value={formData.performanceTime.seconds}
 								/>
 							</div>
+							<div class="flex flex-col gap-1"> s</div>
 						</div>
 						{#if performanceTimeError}
 							<p class="text-destructive text-sm">{performanceTimeError.message}</p>

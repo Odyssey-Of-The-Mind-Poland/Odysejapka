@@ -77,7 +77,7 @@ export type TeamForm = {
     age: number;
     isFo: boolean;
     performanceAt?: string;
-    performanceTime?: string;
+    performanceTime: PerformanceTime;
     dtEntries: DtTeamFormEntry[];
     styleEntries: Array<{
         entry: StyleFormEntry;
@@ -114,8 +114,13 @@ export type PerformanceResultsRequest = {
     results: PerformanceResult[];
     weightHeldResults?: Record<number, number[]>;
     performanceAt?: string;
-    performanceTime?: string;
+    performanceTime?: PerformanceTime;
 };
+
+export type PerformanceTime = {
+    minutes: number;
+    seconds: number
+}
 
 /**
  * Converts a value to a number or returns null if invalid
@@ -286,7 +291,7 @@ export function buildResults(formData: TeamForm | null): PerformanceResultsReque
         results: [...dtResults, ...styleResults, ...penaltyResults],
         ...(weightHeldResults ? { weightHeldResults } : {}),
         performanceAt: String(formData.performanceAt ?? "").trim() || "",
-        performanceTime: String(formData.performanceTime ?? "").trim() || ""
+        performanceTime: formData.performanceTime
     };
 }
 

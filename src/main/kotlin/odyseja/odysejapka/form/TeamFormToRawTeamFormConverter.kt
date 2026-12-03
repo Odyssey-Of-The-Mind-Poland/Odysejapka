@@ -53,7 +53,7 @@ object TeamFormToRawTeamFormConverter {
             problem = teamForm.problem,
             age = teamForm.age,
             performanceAt = teamForm.performanceAt,
-            performanceTime = teamForm.performanceTime,
+            performanceTime = teamForm.performanceTime.toTimeString(),
             dtEntries = dtEntries,
             dtSum = dtSum,
             styleEntries = styleEntries,

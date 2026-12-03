@@ -24,7 +24,7 @@ class FormValidationService {
     }
 
     private fun hasAnyValues(teamForm: TeamForm): Boolean {
-        if (teamForm.performanceAt.isNotBlank() || teamForm.performanceTime.isNotBlank()) return true
+        if (teamForm.performanceAt.isNotBlank() || teamForm.performanceTime.toSeconds() != 0) return true
         if (hasAnyDtValues(teamForm.dtEntries)) return true
         if (teamForm.styleEntries.any { entry -> entry.results.values.any { judgeMap -> judgeMap.values.any { it != null } } }) return true
         if (teamForm.penaltyEntries.any { it.result != null || it.zeroBalsa == true }) return true
@@ -52,7 +52,7 @@ class FormValidationService {
                 )
             )
         }
-        if (teamForm.performanceTime.isBlank()) {
+        if (teamForm.performanceTime.toSeconds() == 0) {
             failures.add(
                 ValidationFailure(
                     entryId = PERFORMANCE_TIME_ENTRY_ID,
@@ -60,6 +60,26 @@ class FormValidationService {
                     message = "Czas trwania występu jest wymagany"
                 )
             )
+        } else if (teamForm.performanceTime.seconds !in 0..59) {
+            failures.add(
+                ValidationFailure(
+                    entryId = PERFORMANCE_TIME_ENTRY_ID,
+                    rule = "performance-seconds-invalid",
+                    message = "Należy wpisać poprawną liczbę sekund"
+                )
+            )
+        } else if (teamForm.problem in intArrayOf(1, 2, 4) && teamForm.performanceTime.toSeconds() > 480) {
+            failures.add(ValidationFailure(
+                entryId = PERFORMANCE_TIME_ENTRY_ID,
+                rule = "performance-duration-too-long",
+                message = "Problemy techniczne mogą trwać maksymalnie 8:00"
+            ))
+        } else if (teamForm.problem in intArrayOf(3, 5) && teamForm.performanceTime.toSeconds() > 540) {
+            failures.add(ValidationFailure(
+                entryId = PERFORMANCE_TIME_ENTRY_ID,
+                rule = "performance-duration-too-long",
+                message = "Problemy humanistyczne mogą trwać maksymalnie 9:00"
+            ))
         }
         return failures
     }
