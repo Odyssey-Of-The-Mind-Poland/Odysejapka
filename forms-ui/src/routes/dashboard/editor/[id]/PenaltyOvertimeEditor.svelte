@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { OvertimeData } from "./types";
     import { Input } from "$lib/components/ui/input";
+    import { declineWord } from "$lib/utils/polish-declension";
 
     interface Props {
         value: OvertimeData | null | undefined;
@@ -20,8 +21,8 @@
     });
 
     function updateValue() {
-        const numValue = parseFloat(overtimeValue) || 1;
-        const numSeconds = parseFloat(overtimeSeconds) || 2;
+        const numValue = parseInt(overtimeValue) || 0;
+        const numSeconds = parseInt(overtimeSeconds) || 1;
         onValueChange({
             value: numValue,
             seconds: numSeconds
@@ -43,7 +44,10 @@
         max="10"
     />
 
-    <span>punktów za każde</span>
+    <span>{declineWord("punkt", parseInt(overtimeValue))} za
+        {declineWord("każda", parseInt(overtimeSeconds), "ACCUSATIVE")}
+        {declineWord("napoczęta", parseInt(overtimeSeconds), "ACCUSATIVE")}
+    </span>
 
     <Input
         value={overtimeSeconds}
@@ -54,9 +58,9 @@
         class="h-8 w-16 px-2 text-center"
         type="number"
         step="1"
-        min="0"
+        min="1"
         max="10"
     />
 
-    <span>sekund</span>
+    <span>{declineWord("sekunda", parseInt(overtimeSeconds), "ACCUSATIVE")}</span>
 </span>
