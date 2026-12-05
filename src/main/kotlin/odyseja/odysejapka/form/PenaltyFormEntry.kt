@@ -68,6 +68,10 @@ data class PenaltyFormEntry(
     data class OvertimeData(
         val value: Int = 1,
         val seconds: Double = 2.0,
-    )
+    ) {
+        init {
+            require(seconds > 0) { "Nie można dzielić przez 0" }
+        }
+    }
 }
 
