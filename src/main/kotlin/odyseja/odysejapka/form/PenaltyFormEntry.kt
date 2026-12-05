@@ -9,13 +9,14 @@ data class PenaltyFormEntry(
     val penaltyRange: RangeData? = null,
     val penaltyDiscrete: DiscreteData? = null,
     val penaltySingle: SingleData? = null,
+    val penaltyOvertime: OvertimeData? = null,
     val entries: List<PenaltyFormEntry> = emptyList(),
     val sortIndex: Int = 0
 ) {
     init {
         when (type) {
             EntryType.PENALTY -> {
-                val typesSet = listOfNotNull(penaltyRange, penaltyDiscrete, penaltySingle).size
+                val typesSet = listOfNotNull(penaltyRange, penaltyDiscrete, penaltySingle, penaltyOvertime).size
                 require(typesSet <= 1) { "Only one penalty type can be set at a time" }
                 if (penaltyType != null) {
                     when (penaltyType) {
@@ -23,10 +24,11 @@ data class PenaltyFormEntry(
                         PenaltyType.DISCRETE -> require(penaltyDiscrete != null) { "Discrete data must be set for DISCRETE type" }
                         PenaltyType.SINGLE -> require(penaltySingle != null) { "Single data must be set for SINGLE type" }
                         PenaltyType.ZERO_BALSA -> {
-                            require(penaltyRange == null && penaltyDiscrete == null && penaltySingle == null) {
+                            require(penaltyRange == null && penaltyDiscrete == null && penaltySingle == null && penaltyOvertime == null) {
                                 "No penalty data should be set for ZERO_BALSA type"
                             }
                         }
+                        PenaltyType.OVERTIME -> require(penaltyOvertime != null) { "Overtime data must be set for OVERTIME type" }
                     }
                 }
             }
@@ -41,7 +43,7 @@ data class PenaltyFormEntry(
     }
 
     enum class PenaltyType {
-        RANGE, DISCRETE, SINGLE, ZERO_BALSA
+        RANGE, DISCRETE, SINGLE, ZERO_BALSA, OVERTIME
     }
 
     data class RangeData(val min: Double, val max: Double) {
@@ -57,5 +59,19 @@ data class PenaltyFormEntry(
     }
     
     data class SingleData(val value: Double)
+
+    /**
+     * Karne za przekroczenie czasu. Drużyna traci określoną liczbę punktów za każdą rozpoczętą liczbę sekund.
+     *
+     * Na przykład dla [value] = 1 i [seconds] = 2, przekroczenie występu o 27 sekund skutkuje 14 punktami karnymi.
+     */
+    data class OvertimeData(
+        val value: Int = 1,
+        val seconds: Double = 2.0,
+    ) {
+        init {
+            require(seconds > 0) { "Nie można dzielić przez 0" }
+        }
+    }
 }
 

@@ -7,6 +7,7 @@
     import ZeroBalsaPenaltyInput from "./ZeroBalsaPenaltyInput.svelte";
     import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
     import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
+    import OvertimePenaltyInput from "./OvertimePenaltyInput.svelte";
 
     let {
         penaltyEntry = $bindable(),
@@ -91,6 +92,10 @@
             {:else if penaltyEntry.entry.penaltyType === 'ZERO_BALSA'}
                 <ZeroBalsaPenaltyInput
                     bind:checked={penaltyEntry.zeroBalsa}
+                />
+            {:else if penaltyEntry.entry.penaltyType === 'OVERTIME'}
+                <OvertimePenaltyInput
+                    bind:value={penaltyEntry.result}
                 />
             {/if}
         </div>
