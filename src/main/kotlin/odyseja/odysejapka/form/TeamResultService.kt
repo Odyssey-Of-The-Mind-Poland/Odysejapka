@@ -9,7 +9,8 @@ import kotlin.math.ceil
 @Service
 class TeamResultService(
     private val teamResultRepository: TeamResultRepository,
-    private val changeService: ChangeService
+    private val changeService: ChangeService,
+    private val problemFormService: ProblemFormService
 ) {
 
     fun getTeamResult(performanceId: Int): TeamResultEntity {
@@ -31,12 +32,13 @@ class TeamResultService(
             TeamResultEntity().apply { this.performanceId = performanceId }
         }
 
-        request.results
+        val requestWithOvertimePenalty = setOvertimePenalty(request)
 
-        entity.results = request
-        entity.approved = false
+        entity.results = requestWithOvertimePenalty
         entity.performanceAt = request.performanceAt.ifBlank { null }
         entity.performanceTime = request.performanceTime?.toTimeString()
+
+        entity.approved = false
         teamResultRepository.save(entity)
         changeService.updateVersion()
     }
@@ -94,13 +96,48 @@ class TeamResultService(
         return entity.ranatra
     }
 
-    private fun getOvertimePenalty(performanceDuration: String, overtimeData: PenaltyFormEntry.OvertimeData): Long {
-        val durationInSeconds = performanceDuration.split(":").map { it.toInt() }.reduce { acc, i -> acc * 60 + i }
+    private fun calculateOvertimePenalty(performanceTime: Int, overtimeData: PenaltyFormEntry.OvertimeData): Long {
         val maxDurationInSeconds = 480
-
-        if (durationInSeconds > maxDurationInSeconds) {
-            val penalty = overtimeData.value * ceil(((durationInSeconds - maxDurationInSeconds) / overtimeData.seconds))
+        if (performanceTime > maxDurationInSeconds) {
+            val penalty = overtimeData.value * ceil(((performanceTime - maxDurationInSeconds) / overtimeData.seconds))
             return penalty.toLong()
         } else return 0
+    }
+
+    private fun setOvertimePenalty(request: PerformanceResultsRequest): PerformanceResultsRequest {
+        val problemForm = problemFormService.findByProblem(request.problem)
+        if (problemForm.problem in arrayOf(3, 5)) {
+            val overtimePenaltyEntry = problemForm.form?.penaltyEntries?.find {
+                it.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME
+            } ?: throw IllegalStateException("Brak karnych za przekroczenie czasu")
+
+            val overtimePenaltyValue = calculateOvertimePenalty(
+                request.performanceTime?.toSeconds() ?: 0,
+                overtimePenaltyEntry.penaltyOvertime!!
+            )
+
+            val overtimePenaltyResult = request.results.find {
+                it.entryId == overtimePenaltyEntry.id
+            } ?: PerformanceResultsRequest.PerformanceResult(
+                entryId = overtimePenaltyEntry.id!!,
+                judgeType = JudgeType.STYLE,
+                judge = 1,
+                result = overtimePenaltyValue
+                )
+
+            val resultsWithOvertimePenalty = request.results.filter{
+                it.entryId != overtimePenaltyEntry.id
+            } + overtimePenaltyResult.copy(
+                result = overtimePenaltyValue
+            )
+            return PerformanceResultsRequest(
+                request.problem,
+                resultsWithOvertimePenalty,
+                request.weightHeldResults,
+                request.performanceAt,
+                request.performanceTime
+            )
+        }
+        return request
     }
 }

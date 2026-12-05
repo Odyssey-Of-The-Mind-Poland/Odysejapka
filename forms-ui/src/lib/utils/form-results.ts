@@ -111,6 +111,7 @@ export type PerformanceResult = {
 };
 
 export type PerformanceResultsRequest = {
+    problem?: number;
     results: PerformanceResult[];
     weightHeldResults?: Record<number, number[]>;
     performanceAt?: string;
@@ -288,6 +289,7 @@ export function buildResults(formData: TeamForm | null): PerformanceResultsReque
     const weightHeldResults = processWeightHeldEntries(formData.weightHeldEntries);
 
     return {
+        problem: formData.problem,
         results: [...dtResults, ...styleResults, ...penaltyResults],
         ...(weightHeldResults ? { weightHeldResults } : {}),
         performanceAt: String(formData.performanceAt ?? "").trim() || "",

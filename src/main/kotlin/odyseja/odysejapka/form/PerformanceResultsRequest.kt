@@ -1,11 +1,11 @@
 package odyseja.odysejapka.form
 
 data class PerformanceResultsRequest(
+    val problem: Int,
     val results: List<PerformanceResult>,
     val weightHeldResults: Map<Long, List<Double>>? = null,
     val performanceAt: String = "",
-    val performanceTime: TeamForm.PerformanceTime? = null,
-    val overtimePenalty: Pair<Int, Int>? = null
+    val performanceTime: TeamForm.PerformanceTime? = null
 ) {
     data class PerformanceResult(
         val entryId: Long,

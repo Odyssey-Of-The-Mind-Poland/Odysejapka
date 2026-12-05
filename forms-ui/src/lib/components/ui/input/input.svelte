@@ -1,6 +1,7 @@
 <script lang="ts">
     import type {HTMLInputAttributes, HTMLInputTypeAttribute} from "svelte/elements";
     import {cn, type WithElementRef} from "$lib/utils.js";
+    import {Input} from "$lib/registry/ui/input";
 
     type InputType = Exclude<HTMLInputTypeAttribute, "file">;
 
@@ -21,7 +22,7 @@
 </script>
 
 {#if type === "file"}
-    <input
+    <Input
             bind:this={ref}
             data-slot={dataSlot}
             class={cn(
@@ -39,7 +40,7 @@
             {...restProps}
     />
 {:else}
-    <input
+    <Input
             bind:this={ref}
             data-slot={dataSlot}
             class={cn(

@@ -173,8 +173,8 @@ class OdysejaDsl {
 
     fun getTeamResults(performanceId: Int) = formClient.getTeamResults(performanceId, null)
 
-    fun setTeamResults(performanceId: Int, results: List<PerformanceResultsRequest.PerformanceResult>) {
-        formClient.setTeamResults(performanceId, PerformanceResultsRequest(results), null)
+    fun setTeamResults(problem: Int = PROBLEM_ID, performanceId: Int, results: List<PerformanceResultsRequest.PerformanceResult>) {
+        formClient.setTeamResults(performanceId, PerformanceResultsRequest(problem, results), null)
     }
 
     fun performanceResult(entryId: Long, result: Long, judge: Int = 1, judgeType: JudgeType = JudgeType.DT_A) =
