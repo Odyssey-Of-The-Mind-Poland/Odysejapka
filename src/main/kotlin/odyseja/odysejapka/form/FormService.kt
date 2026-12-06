@@ -80,6 +80,12 @@ class FormService(
         return teamResultService.toggleRanatra(performanceId)
     }
 
+    /**
+     * Zwraca kopię formularza ([form]) z polem na punkty karne za przekroczenie czasu, jeśli takiego pola brakuje.
+     * Nie zapisuje go jednak w bazie danych!
+     *
+     * Tylko dla problemów humanistycznych (3 i 5).
+     */
     private fun ensureOvertimePenaltyEntryExists(problem: Int, form: FormData): FormData {
         val overtimeEntry = form.penaltyEntries.filter {
             it.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME

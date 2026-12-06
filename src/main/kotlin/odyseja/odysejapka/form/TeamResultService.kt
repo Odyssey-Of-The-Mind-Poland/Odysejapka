@@ -109,7 +109,7 @@ class TeamResultService(
         if (problemForm.problem in arrayOf(3, 5)) {
             val overtimePenaltyEntry = problemForm.form?.penaltyEntries?.find {
                 it.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME
-            } ?: throw IllegalStateException("Brak karnych za przekroczenie czasu")
+            } ?: throw IllegalStateException("Brak informacji o punktach karnych za przekroczenie czasu")
 
             val overtimePenaltyValue = calculateOvertimePenalty(
                 request.performanceTime?.toSeconds() ?: 0,
