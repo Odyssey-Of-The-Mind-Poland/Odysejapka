@@ -4,6 +4,9 @@
     import IconPlus from "@tabler/icons-svelte/icons/plus";
     import IconTrash from "@tabler/icons-svelte/icons/trash";
     import IconGripVertical from "@tabler/icons-svelte/icons/grip-vertical";
+    import CategoryIcon from "$lib/components/CategoryIcon.svelte";
+    import {DEFAULT_CATEGORY_ICON} from "$lib/categoryStyle";
+    import {categoryColor} from "$lib/categoryStyle";
     import {dndzone} from "svelte-dnd-action";
     import type {Info, InfoCategory} from "./types";
 
@@ -27,6 +30,8 @@
         onfinalize: (e: CustomEvent) => void;
     } = $props();
 
+    let accent = $derived(categoryColor(category.color));
+
     function handleDelete(e: Event, info: Info) {
         e.stopPropagation();
         ondelete(info);
@@ -36,11 +41,21 @@
 <Card.Root>
     <Card.Header>
         <div class="flex items-center justify-between">
-            <Card.Title>{category.name}</Card.Title>
-            <Button variant="outline" size="sm" onclick={oncreate}>
-                <IconPlus class="size-4 mr-1"/>
-                Dodaj
-            </Button>
+            <div class="flex items-center gap-3 min-w-0">
+                <div
+                        class="flex size-9 shrink-0 items-center justify-center rounded-full"
+                        style="background:{accent.background};color:{accent.foreground}"
+                >
+                    <CategoryIcon name={DEFAULT_CATEGORY_ICON} class="size-5"/>
+                </div>
+                <Card.Title class="truncate">{category.name}</Card.Title>
+            </div>
+            <div class="flex gap-2">
+                <Button variant="outline" size="sm" onclick={oncreate}>
+                    <IconPlus class="size-4 mr-1"/>
+                    Dodaj
+                </Button>
+            </div>
         </div>
         <Card.Description>{items.length} {items.length === 1 ? 'wpis' : 'wpisów'}</Card.Description>
     </Card.Header>
@@ -61,6 +76,12 @@
                     >
                         <div class="flex items-center text-muted-foreground/40 cursor-grab active:cursor-grabbing">
                             <IconGripVertical class="size-4"/>
+                        </div>
+                        <div
+                                class="flex size-7 shrink-0 items-center justify-center rounded-full"
+                                style="background:{categoryColor(info.color ?? category.color).background};color:{categoryColor(info.color ?? category.color).foreground}"
+                        >
+                            <CategoryIcon name={info.icon} class="size-4"/>
                         </div>
                         <div class="flex-1 min-w-0">
                             <p class="font-medium text-sm truncate">{info.infoName}</p>

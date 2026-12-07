@@ -1,13 +1,16 @@
 package odyseja.odysejapka.zsp
 
 import odyseja.odysejapka.gad.Team
+import odyseja.odysejapka.drive.SheetAdapter
 import odyseja.odysejapka.drive.ZspSheetsAdapter
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import java.time.LocalDateTime
 
 @Service
-class ZspService {
+class ZspService(
+    private val sheetAdapter: SheetAdapter
+) {
     @Value("\${zsp.sheet.id}")
     private lateinit var zspId: String
     
@@ -17,7 +20,7 @@ class ZspService {
     
     fun refreshTeams() {
         try {
-            val sheetsAdapter = ZspSheetsAdapter.getZspSheetsAdapter(zspId)
+            val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
             teams = sheetsAdapter.getAllTeams()
             lastFetchTime = LocalDateTime.now()
             groupTeams()

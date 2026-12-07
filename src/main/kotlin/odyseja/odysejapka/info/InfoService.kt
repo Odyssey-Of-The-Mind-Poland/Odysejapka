@@ -3,6 +3,8 @@ package odyseja.odysejapka.info
 import jakarta.persistence.EntityNotFoundException
 import odyseja.odysejapka.change.ChangeService
 import odyseja.odysejapka.city.CityService
+import odyseja.odysejapka.city.KonkursLevel
+import odyseja.odysejapka.info.content.InfoContentSanitizer
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
@@ -27,12 +29,17 @@ class InfoService(
 
     @Transactional
     fun addInfo(info: Info): Info {
+        val city = cityService.getCity(info.city)
+        // A regional city is described by one info, shown right away without a category choice.
+        require(city.level == KonkursLevel.FINAL || infoRepository.findByCity(city).none()) {
+            "Miasto regionalne ${city.name} może mieć tylko jedną informację"
+        }
         val savedInfo = infoRepository.save(
             InfoEntity(
                 info.id,
                 info.infoName,
-                info.infoText,
-                cityService.getCity(info.city),
+                InfoContentSanitizer.sanitize(info.infoText),
+                city,
                 infoCategoryRepository.findFirstById(info.category)
                     ?: addInfoCategory(InfoCategoryEntity(0, info.categoryName)),
                 info.sortNumber,
@@ -52,17 +59,28 @@ class InfoService(
     }
 
     @Transactional
+    fun updateInfoCategory(category: InfoCategory): InfoCategory {
+        val entity = infoCategoryRepository.findFirstById(category.id)
+            ?: throw EntityNotFoundException("Nie znaleziono kategorii o ID ${category.id}")
+        entity.name = category.name
+        entity.color = category.color
+        val saved = infoCategoryRepository.save(entity)
+        changeService.updateVersion()
+        return saved.toInfoCategory()
+    }
+
+    @Transactional
     fun updateInfo(info: Info): Info {
         val infoEntity = getInfoEntityById(info.id)
         infoEntity.infoName = info.infoName
-        infoEntity.infoText = info.infoText
+        infoEntity.infoText = InfoContentSanitizer.sanitize(info.infoText)
         infoEntity.sortNumber = info.sortNumber
         infoEntity.icon = info.icon
         infoEntity.color = info.color
         infoRepository.save(infoEntity)
 
         changeService.updateVersion()
-        return info
+        return info.copy(infoText = infoEntity.infoText)
     }
 
     @Transactional

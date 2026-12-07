@@ -2,11 +2,14 @@ package odyseja.odysejapka.exceptions
 
 import jakarta.persistence.EntityNotFoundException
 import jakarta.servlet.http.HttpServletRequest
+import io.sentry.Sentry
 import org.apache.http.auth.InvalidCredentialsException
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.web.bind.MethodArgumentNotValidException
+import org.springframework.web.method.annotation.HandlerMethodValidationException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import java.net.URI
@@ -25,6 +28,8 @@ class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalStateException::class)
     fun handleIllegalState(e: IllegalStateException, request: HttpServletRequest): ProblemDetail {
+        // Mapped to a 500 response here, so Sentry's resolver never sees it; report it explicitly.
+        Sentry.captureException(e)
         return createProblemDetail(
             e.message, request,
             HttpStatus.INTERNAL_SERVER_ERROR,
@@ -65,6 +70,31 @@ class GlobalExceptionHandler {
             e.message, request,
             HttpStatus.CONFLICT,
             "DATA INTEGRITY VIOLATION"
+        )
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException::class)
+    fun handleMethodArgumentNotValid(e: MethodArgumentNotValidException, request: HttpServletRequest): ProblemDetail {
+        return createProblemDetail(
+            e.bindingResult.fieldErrors.joinToString("; ") { it.defaultMessage ?: "${it.field}: nieprawidłowa wartość" },
+            request,
+            HttpStatus.BAD_REQUEST,
+            "VALIDATION FAILED"
+        )
+    }
+
+    /** Validation of a list body (`@Valid @RequestBody List<...>`) is reported per element by Spring's method validation. */
+    @ExceptionHandler(HandlerMethodValidationException::class)
+    fun handleHandlerMethodValidation(e: HandlerMethodValidationException, request: HttpServletRequest): ProblemDetail {
+        val messages = e.parameterValidationResults
+            .flatMap { it.resolvableErrors }
+            .map { it.defaultMessage ?: "Nieprawidłowa wartość" }
+            .distinct()
+        return createProblemDetail(
+            messages.joinToString("; "),
+            request,
+            HttpStatus.BAD_REQUEST,
+            "VALIDATION FAILED"
         )
     }
 

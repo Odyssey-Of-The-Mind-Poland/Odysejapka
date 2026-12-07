@@ -4,6 +4,7 @@ import IconPaw from "@tabler/icons-svelte/icons/paw";
 import IconTrees from "@tabler/icons-svelte/icons/trees";
 import IconBuilding from "@tabler/icons-svelte/icons/building";
 import IconListNumbers from "@tabler/icons-svelte/icons/list-numbers";
+import IconFriends from "@tabler/icons-svelte/icons/friends";
 import IconForms from "@tabler/icons-svelte/icons/forms";
 import IconBulb from "@tabler/icons-svelte/icons/bulb";
 import IconInfoCircle from "@tabler/icons-svelte/icons/info-circle";
@@ -148,6 +149,11 @@ export const nav: Record<string, SectionNode> = {
     problems: {
         label: "Problemy",
         icon: IconListNumbers,
+        requiredRoles: ['ADMINISTRATOR'],
+    },
+    ages: {
+        label: "Grupy wiekowe",
+        icon: IconFriends,
         requiredRoles: ['ADMINISTRATOR'],
     },
     editor: {

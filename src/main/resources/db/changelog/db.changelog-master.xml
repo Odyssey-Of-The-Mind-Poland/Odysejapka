@@ -16,5 +16,10 @@
     <include file="db/changelog/013-fix-change-id-sequence.xml"/>
     <include file="db/changelog/015-drop-legacy-team-result-entries.xml"/>
     <include file="db/changelog/017-rename-problem-form.xml"/>
+    <include file="db/changelog/019-info-category-icon-color.xml"/>
+    <include file="db/changelog/020-style-info-tiles-after-figma.xml"/>
+    <include file="db/changelog/021-normalize-city-level.xml"/>
+    <include file="db/changelog/022-sanitize-info-text.xml"/>
+    <include file="db/changelog/023-schedule-tile-style.xml"/>
 
 </databaseChangeLog>

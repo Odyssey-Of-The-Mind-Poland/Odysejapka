@@ -11,6 +11,10 @@ const config = {
 
 	kit: {
 		adapter: adapter(),
+		experimental: {
+			instrumentation: { server: true },
+			tracing: { server: true }
+		},
 		alias: {
 			$components: "src/components",
 			"@/*": "./lib/*",

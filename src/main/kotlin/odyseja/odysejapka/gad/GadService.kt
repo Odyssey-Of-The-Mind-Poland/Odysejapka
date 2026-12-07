@@ -2,13 +2,17 @@ package odyseja.odysejapka.gad
 
 import odyseja.odysejapka.Progress
 import odyseja.odysejapka.async.BackgroundJobService
+import odyseja.odysejapka.drive.DriveAdapter
+import odyseja.odysejapka.drive.SheetAdapter
 import odyseja.odysejapka.util.GoogleIdExtractor
 import org.springframework.stereotype.Service
 
 @Service
 class GadService(
     private val gadCommandService: GadCommandService,
-    private val backgroundJobService: BackgroundJobService
+    private val backgroundJobService: BackgroundJobService,
+    private val driveAdapter: DriveAdapter,
+    private val sheetAdapter: SheetAdapter
 ) {
 
     private val jobType = "gad"
@@ -23,6 +27,8 @@ class GadService(
         backgroundJobService.start(
             jobType,
             GadConfiguration(
+                driveAdapter,
+                sheetAdapter,
                 command.templatesFolderId,
                 command.destinationFolderId,
                 command.zspId,

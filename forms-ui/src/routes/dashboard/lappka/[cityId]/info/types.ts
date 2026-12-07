@@ -1,6 +1,7 @@
 export type InfoCategory = {
     id: number;
     name: string;
+    color?: string | null;
 };
 
 export type Info = {
@@ -11,8 +12,8 @@ export type Info = {
     category: number;
     sortNumber: number;
     categoryName: string;
-    icon?: string;
-    color?: string;
+    icon?: string | null;
+    color?: string | null;
 };
 
 export type InfoResponse = {
