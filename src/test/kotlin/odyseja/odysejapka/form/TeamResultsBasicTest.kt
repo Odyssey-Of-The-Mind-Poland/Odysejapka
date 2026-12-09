@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.security.test.context.support.WithMockUser
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
-class FormTeamResultsBasicTest : OdysejaDsl() {
+class TeamResultsBasicTest : OdysejaDsl() {
 
     @Test
     fun `should add new team results and fetch them`() {
