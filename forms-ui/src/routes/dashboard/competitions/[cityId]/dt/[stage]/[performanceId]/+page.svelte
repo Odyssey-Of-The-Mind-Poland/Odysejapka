@@ -9,7 +9,6 @@
 		buildResults,
 		type TeamForm,
 		type PerformanceResultsRequest,
-		type Anomaly,
 		PERFORMANCE_AT_ENTRY_ID,
 		PERFORMANCE_TIME_ENTRY_ID
 	} from '$lib/utils/form-results';
@@ -264,15 +263,33 @@
 					</div>
 					<div class="flex flex-col gap-2">
 						<Label.Root for="performanceTime">Czas trwania</Label.Root>
-						<Input.Input
-							id="performanceTime"
-							type="time"
-							placeholder="np. 8"
-							class={performanceTimeError
-								? 'border-destructive focus-visible:ring-destructive'
-								: ''}
-							bind:value={formData.performanceTime}
-						/>
+						<div class="grid grid-cols-4 gap-3">
+							<div class="flex flex-col">
+								<Input.Input
+										id="performanceTimeMinutes"
+										type="number"
+										min="0"
+										inputmode="numeric"
+										placeholder="8"
+										class={performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}
+										bind:value={formData.performanceTime.minutes}
+								/>
+							</div>
+							<div class="flex flex-col gap-1"> min</div>
+							<div class="flex flex-col">
+								<Input.Input
+										id="performanceTimeSeconds"
+										type="number"
+										min="0"
+										max="59"
+										inputmode="numeric"
+										placeholder="00"
+										class={performanceTimeError	? 'border-destructive focus-visible:ring-destructive' : ''}
+										bind:value={formData.performanceTime.seconds}
+								/>
+							</div>
+							<div class="flex flex-col gap-1"> s</div>
+						</div>
 						{#if performanceTimeError}
 							<p class="text-destructive text-sm">{performanceTimeError.message}</p>
 						{/if}

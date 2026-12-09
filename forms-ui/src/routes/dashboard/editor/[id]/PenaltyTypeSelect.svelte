@@ -3,8 +3,8 @@
     import * as Select from "$lib/components/ui/select/index.js";
 
     interface Props {
-        value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
-        onValueChange?: (value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA') => void;
+        value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME';
+        onValueChange?: (value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME') => void;
     }
 
     let {value = $bindable(), onValueChange}: Props = $props();
@@ -13,12 +13,14 @@
         SINGLE: 'Pojedyncza wartość',
         RANGE: 'Zakres',
         DISCRETE: 'Dyskretne wartości',
-        ZERO_BALSA: 'Zero punktów za balse'
+        ZERO_BALSA: 'Zero punktów za balsę',
+        OVERTIME: 'Limit czasu',
     };
 </script>
 
 <SelectWithLabel
     label="Typ kary"
+    disabled={value === 'OVERTIME'}
     bind:value={value}
     flexClass="flex-1"
     triggerContent={() => typeLabels[value] || " "}

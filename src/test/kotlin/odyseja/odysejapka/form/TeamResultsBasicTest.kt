@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.security.test.context.support.WithMockUser
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
-class FormTeamResultsBasicTest : OdysejaDsl() {
+class TeamResultsBasicTest : OdysejaDsl() {
 
     @Test
     fun `should add new team results and fetch them`() {
@@ -107,5 +107,85 @@ class FormTeamResultsBasicTest : OdysejaDsl() {
         Assertions.assertThat(after.styleEntries.all { it.results[JudgeType.STYLE]?.values?.all { it == null } == true }).isTrue()
         Assertions.assertThat(after.penaltyEntries.all { it.result == null }).isTrue()
     }
-}
 
+    @Test
+    fun `should accept time and duration inputs`() {
+        val city = createCity("Sopot")
+        val perfId = createPerformance(city.id)
+
+        val request = PerformanceResultsRequest(
+            problem = PROBLEM_ID,
+            results = listOf(),
+            performanceAt = "12:00",
+            performanceTime = TeamForm.PerformanceTime(8, 0)
+        )
+
+        formClient.setTeamResults(perfId, request, null)
+        val results = getTeamResults(perfId)
+
+        Assertions.assertThat(results.performanceAt).isEqualTo("12:00")
+        Assertions.assertThat(results.performanceTime).isEqualTo(TeamForm.PerformanceTime(8, 0))
+        Assertions.assertThat(results.performanceTime.toSeconds()).isEqualTo(8*60)
+        Assertions.assertThat(results.performanceTime.toTimeString()).isEqualTo("8:00")
+    }
+
+    @Test
+    fun `should return validation failures when duration is invalid`() {
+        val form1 = form(1)
+        val form3 = form(3)
+        setForm(1, form1.dtEntries, form1.styleEntries, form1.penaltyEntries)
+        setForm(3, form3.dtEntries, form3.styleEntries, form3.penaltyEntries)
+
+        val city = createCity("Sierakowice")
+        val perfTech = createPerformance(city.id, problem = 1)
+        val perfArtGood = createPerformance(city.id, problem = 3)
+        val perfArtBad = createPerformance(city.id, problem = 3)
+        val perfZero = createPerformance(city.id, problem = PROBLEM_ID)
+        val perfInvalidSeconds = createPerformance(city.id, problem = PROBLEM_ID)
+
+        val requestTech = PerformanceResultsRequest(
+            problem = 1,
+            results = listOf(),
+            performanceTime = TeamForm.PerformanceTime(8, 1)
+        )
+        val requestArtGood = PerformanceResultsRequest(
+            problem = 3,
+            results = listOf(),
+            performanceTime = TeamForm.PerformanceTime(8, 1)
+        )
+        val requestArtBad = PerformanceResultsRequest(
+            problem = 3,
+            results = listOf(),
+            performanceTime = TeamForm.PerformanceTime(9, 1)
+        )
+        val requestZero = PerformanceResultsRequest(
+            problem = PROBLEM_ID,
+            results = listOf(),
+            performanceAt = "12:00", // Bez tego walidacja zostanie pominięta, bo wyniki są puste
+            performanceTime = TeamForm.PerformanceTime(0, 0)
+        )
+        val requestInvalidSeconds = PerformanceResultsRequest(
+            problem = PROBLEM_ID,
+            results = listOf(),
+            performanceTime = TeamForm.PerformanceTime(1, 61)
+        )
+
+        formClient.setTeamResults(perfTech, requestTech, null)
+        formClient.setTeamResults(perfArtGood, requestArtGood, null)
+        formClient.setTeamResults(perfArtBad, requestArtBad, null)
+        formClient.setTeamResults(perfZero, requestZero, null)
+        formClient.setTeamResults(perfInvalidSeconds, requestInvalidSeconds, null)
+
+        val errorsTech = getTeamResults(perfTech).validationErrors
+        val errorsArtGood = getTeamResults(perfArtGood).validationErrors
+        val errorsArtBad = getTeamResults(perfArtBad).validationErrors
+        val errorsZero = getTeamResults(perfZero).validationErrors
+        val errorsInvalidSeconds = getTeamResults(perfInvalidSeconds).validationErrors
+
+        Assertions.assertThat(errorsTech.map { it.rule }).contains("performance-duration-too-long")
+        Assertions.assertThat(errorsArtGood.map { it.rule }).doesNotContain("performance-duration-too-long")
+        Assertions.assertThat(errorsArtBad.map { it.rule }).contains("performance-duration-too-long")
+        Assertions.assertThat(errorsZero.map { it.rule }).contains("performance-time-required")
+        Assertions.assertThat(errorsInvalidSeconds.map { it.rule }).contains("performance-seconds-invalid")
+    }
+}

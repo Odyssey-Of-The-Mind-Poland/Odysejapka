@@ -24,17 +24,18 @@ export type FormEntryType = {
 	scoring?: ScoringData | null;
 	scoringGroup?: ScoringGroupData | null;
 	styleType?: 'PREDEFINED' | 'FREE_TEAM_CHOICE';
-	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | null;
+	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME' | null;
 	penaltyRange?: RangeData | null;
 	penaltyDiscrete?: DiscreteData | null;
 	penaltySingle?: SingleData | null;
+	penaltyOvertime?: OvertimeData | null;
 	entries: FormEntryType[];
 	sortIndex: number;
 };
 
 export function defaultEntry(
 	type: 'SCORING' | 'SECTION' | 'SCORING_GROUP' | 'STYLE' | 'PENALTY',
-	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA'
+	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME'
 ): FormEntryType {
 	return {
 		id: null,
@@ -113,6 +114,11 @@ export type DiscreteData = {
 export type SingleData = {
 	value: number;
 };
+
+export type OvertimeData = {
+	value: number;
+	seconds: number;
+}
 
 export type City = {
 	id: number;
