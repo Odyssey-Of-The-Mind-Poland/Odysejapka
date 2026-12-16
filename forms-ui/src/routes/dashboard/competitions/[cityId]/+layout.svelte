@@ -35,7 +35,7 @@
         <!-- RequirePermission renders no wrapper, so these target the buttons themselves. -->
         <div class="flex items-center gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
             <RequirePermission role="ADMINISTRATOR">
-                <Button variant="outline" size="sm" onclick={() => goto(editor.url)}>
+                <Button variant="outline" size="sm" href={editor.url}>
                     <editor.icon class="size-4 mr-1.5"/>
                     {editor.title}
                 </Button>

@@ -46,7 +46,7 @@
         onAssignSpontan,
         onSetJudgeCount,
         onAssignUser,
-        onNavigateToGroup,
+        groupHref,
     }: {
         groups: SpontanGroupAssignment[];
         isPending: boolean;
@@ -57,7 +57,7 @@
         onAssignSpontan: (group: SpontanGroupAssignment, spontanId: string) => void;
         onSetJudgeCount: (group: SpontanGroupAssignment, count: string) => void;
         onAssignUser: (group: SpontanGroupAssignment, value: string) => void;
-        onNavigateToGroup: (group: SpontanGroupAssignment) => void;
+        groupHref: (group: SpontanGroupAssignment) => string | null;
     } = $props();
 
     function groupKey(g: SpontanGroupAssignment, i: number): string {
@@ -90,11 +90,14 @@
             <Table.Body>
                 {#each groups as group, i (groupKey(group, i))}
                     <Table.Row
-                            class={group.spontanDefinitionId ? 'cursor-pointer transition-colors hover:bg-muted/50' : ''}
-                            onclick={() => onNavigateToGroup(group)}
+                            class={group.spontanDefinitionId ? 'relative cursor-pointer transition-colors hover:bg-muted/50' : ''}
                     >
                         <Table.Cell>
                             <div class="flex items-center gap-2">
+                                {#if groupHref(group)}
+                                    <!-- Stretched over the whole row; the selects sit above it. -->
+                                    <a href={groupHref(group)} class="absolute inset-0" aria-label="Otwórz grupę"></a>
+                                {/if}
                                 <Badge variant="outline" class="font-mono tabular-nums">Problem {group.groupId.problem}</Badge>
                                 <Badge variant="secondary" class="font-mono tabular-nums">Grupa wiekowa {group.groupId.age}</Badge>
                                 {#if group.groupId.league}
@@ -103,9 +106,7 @@
                             </div>
                         </Table.Cell>
                         <Table.Cell>
-                            <!-- svelte-ignore a11y_click_events_have_key_events -->
-                            <!-- svelte-ignore a11y_no_static_element_interactions -->
-                            <div onclick={(e) => e.stopPropagation()}>
+                            <div class="relative z-10">
                                 {#if isAdmin}
                                     <Select.Root
                                             type="single"
@@ -130,9 +131,7 @@
                             </div>
                         </Table.Cell>
                         <Table.Cell>
-                            <!-- svelte-ignore a11y_click_events_have_key_events -->
-                            <!-- svelte-ignore a11y_no_static_element_interactions -->
-                            <div onclick={(e) => e.stopPropagation()}>
+                            <div class="relative z-10">
                                 {#if isAdmin}
                                     <Select.Root
                                             type="single"
@@ -162,9 +161,7 @@
                             {/if}
                         </Table.Cell>
                         <Table.Cell>
-                            <!-- svelte-ignore a11y_click_events_have_key_events -->
-                            <!-- svelte-ignore a11y_no_static_element_interactions -->
-                            <div onclick={(e) => e.stopPropagation()}>
+                            <div class="relative z-10">
                                 {#if isAdmin && group.id}
                                     <Select.Root
                                             type="single"

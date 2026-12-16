@@ -2,7 +2,6 @@
     import {createOdysejaQuery, createPostMutation, createPutMutation, createDelMutation} from "$lib/queries";
     import {page} from "$app/state";
     import {toast} from "svelte-sonner";
-    import {goto} from "$app/navigation";
     import {currentUser} from "$lib/userStore";
     import SpontanUserManagement from "./SpontanUserManagement.svelte";
     import SpontanGroupsTable from "./SpontanGroupsTable.svelte";
@@ -141,11 +140,10 @@
         });
     }
 
-    function handleNavigateToGroup(group: SpontanGroupAssignment) {
-        if (group.spontanDefinitionId) {
-            const g = group.groupId;
-            goto(`/dashboard/competitions/${cityId}/spontany/${g.problem}/${g.age}/${g.league || '_'}`);
-        }
+    function groupHref(group: SpontanGroupAssignment): string | null {
+        if (!group.spontanDefinitionId) return null;
+        const g = group.groupId;
+        return `/dashboard/competitions/${cityId}/spontany/${g.problem}/${g.age}/${g.league || '_'}`;
     }
 </script>
 
@@ -169,6 +167,6 @@
             onAssignSpontan={handleAssign}
             onSetJudgeCount={handleJudgeCount}
             onAssignUser={handleAssignUser}
-            onNavigateToGroup={handleNavigateToGroup}
+            {groupHref}
     />
 </div>

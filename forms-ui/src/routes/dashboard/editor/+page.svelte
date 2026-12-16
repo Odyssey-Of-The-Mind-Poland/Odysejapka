@@ -1,7 +1,6 @@
 <script lang="ts">
     import {apiFetch} from "$lib/api";
     import {Spinner} from "$lib/components/ui/spinner";
-    import {goto} from "$app/navigation";
     import * as Table from '$lib/components/ui/table/index.js';
     import {createOdysejaQuery} from "$lib/queries";
 
@@ -36,10 +35,9 @@
             <Table.Body>
                 {#each problemsQuery.data as problem (problem.id)}
                     <Table.Row
-                            class="cursor-pointer hover:bg-muted/50"
-                            onclick={() => goto(`/dashboard/editor/${problem.id}`)}
+                            class="relative cursor-pointer hover:bg-muted/50"
                     >
-                        <Table.Cell>{problem.id}</Table.Cell>
+                        <Table.Cell><a href={`/dashboard/editor/${problem.id}`} class="after:absolute after:inset-0">{problem.id}</a></Table.Cell>
                         <Table.Cell>{problem.name}</Table.Cell>
                     </Table.Row>
                 {/each}

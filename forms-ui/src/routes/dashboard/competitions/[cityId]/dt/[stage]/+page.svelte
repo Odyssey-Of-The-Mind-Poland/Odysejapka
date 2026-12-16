@@ -276,7 +276,7 @@
                                     <TeamCard
                                             {team}
                                             showWeight={group.problem === 4}
-                                            onclick={() => goto(`/dashboard/competitions/${cityId}/dt/${activeStage}/${team.performanceId}`)}
+                                            href={`/dashboard/competitions/${cityId}/dt/${activeStage}/${team.performanceId}`}
                                     />
                                 {/each}
                             </div>
@@ -302,12 +302,13 @@
                                     <Table.Body>
                                         {#each group.teams as team (team.performanceId)}
                                             <Table.Row
-                                                    class="cursor-pointer transition-colors hover:bg-muted/50 group"
-                                                    onclick={() => goto(`/dashboard/competitions/${cityId}/dt/${activeStage}/${team.performanceId}`)}
+                                                    class="relative cursor-pointer transition-colors hover:bg-muted/50 group"
                                             >
                                                 <Table.Cell class="font-medium">
                                                     <div class="flex items-center gap-1.5">
-                                                        {team.team}
+                                                        <!-- Stretched over the whole row so it opens on click
+                                                             and offers "open in new tab" anywhere on it. -->
+                                                        <a href={`/dashboard/competitions/${cityId}/dt/${activeStage}/${team.performanceId}`} class="after:absolute after:inset-0">{team.team}</a>
                                                         {#if team.ranatra}
                                                             <Badge variant="default" class="text-[10px] px-1.5 py-0">
                                                                 <BugIcon class="size-3 mr-0.5" />

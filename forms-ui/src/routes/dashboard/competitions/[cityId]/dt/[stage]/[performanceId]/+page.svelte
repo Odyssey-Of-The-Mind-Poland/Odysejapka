@@ -22,7 +22,6 @@
 	import SaveIcon from '@lucide/svelte/icons/save';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
-	import { goto } from '$app/navigation';
 	import { currentUser } from '$lib/userStore';
 	import { Switch } from '$lib/components/ui/switch/index.js';
 	import ChatBubble from './ChatBubble.svelte';
@@ -137,12 +136,12 @@
 			class="flex flex-col justify-between gap-4 px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5"
 		>
 			<div class="flex items-center gap-4">
-				<button
+				<a
+					href={stageUrl}
 					class="bg-primary text-primary-foreground hover:bg-primary/90 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
-					onclick={() => goto(stageUrl)}
 				>
 					<ArrowLeftIcon class="size-5" />
-				</button>
+				</a>
 				<div class="flex flex-col gap-1">
 					<div class="text-muted-foreground flex items-center gap-2 text-xs">
 						<span>Arkusz Długoterminowy</span>
@@ -167,7 +166,8 @@
 			>
 				<Button
 					variant="outline"
-					onclick={() => (window.location.href = `${teamUrl}/preview`)}
+					href={`${teamUrl}/preview`}
+					data-sveltekit-reload
 					disabled={isDirty || !(teamFormQuery.data?.canPreview ?? false) || !isApproved}
 				>
 					Podgląd

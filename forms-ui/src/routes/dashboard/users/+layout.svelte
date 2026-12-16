@@ -42,10 +42,9 @@
                 <Table.Body>
                     {#each users as user (user.id)}
                         <Table.Row
-                                class="cursor-pointer hover:bg-muted/50"
-                                onclick={() => goto(`/dashboard/users/${user.id}`)}
+                                class="relative cursor-pointer hover:bg-muted/50"
                         >
-                            <Table.Cell>{user.username}</Table.Cell>
+                            <Table.Cell><a href={`/dashboard/users/${user.id}`} class="after:absolute after:inset-0">{user.username}</a></Table.Cell>
                             <Table.Cell class="lowercase">{user.email}</Table.Cell>
                             <Table.Cell>{user.userId}</Table.Cell>
                             <Table.Cell>{user.roles.join(', ')}</Table.Cell>

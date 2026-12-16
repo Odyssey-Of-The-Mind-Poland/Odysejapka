@@ -9,7 +9,7 @@
      * table would only be reachable by horizontal scrolling. Shows the same
      * fields, stacked: identity and status on top, times next, scores in a grid.
      */
-    let {team, showWeight = false, onclick}: {
+    let {team, showWeight = false, href}: {
         team: {
             team: string;
             ranatra: boolean;
@@ -25,7 +25,7 @@
             rawTotal: number | null;
         };
         showWeight?: boolean;
-        onclick: () => void;
+        href: string;
     } = $props();
 
     let scores = $derived([
@@ -37,10 +37,9 @@
     ]);
 </script>
 
-<button
-        type="button"
+<a
+        {href}
         class="flex w-full flex-col gap-3 p-4 text-left transition-colors hover:bg-muted/50 active:bg-muted"
-        {onclick}
 >
     <div class="flex items-start justify-between gap-2">
         <div class="flex min-w-0 items-center gap-1.5">
@@ -82,4 +81,4 @@
             </span>
         </div>
     </div>
-</button>
+</a>
