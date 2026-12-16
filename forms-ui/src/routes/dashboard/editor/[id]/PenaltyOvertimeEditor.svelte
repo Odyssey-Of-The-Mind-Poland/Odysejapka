@@ -10,12 +10,12 @@
 
     let { value, onValueChange }: Props = $props();
 
-    let overtimeValue = $state(value?.value.toString() ?? '1');
+    let overtimeValue = $state(value?.points.toString() ?? '1');
     let overtimeSeconds = $state(value?.seconds.toString() ?? '2');
 
     $effect(() => {
         if (value) {
-            overtimeValue = value.value.toString();
+            overtimeValue = value.points.toString();
             overtimeSeconds = value.seconds.toString();
         }
     });
@@ -24,7 +24,7 @@
         const numValue = parseInt(overtimeValue) || 0;
         const numSeconds = parseInt(overtimeSeconds) || 1;
         onValueChange({
-            value: numValue,
+            points: numValue,
             seconds: numSeconds
         });
     }

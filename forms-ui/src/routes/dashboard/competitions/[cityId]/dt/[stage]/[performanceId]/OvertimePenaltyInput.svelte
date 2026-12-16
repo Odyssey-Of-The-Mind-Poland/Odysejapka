@@ -1,9 +1,9 @@
 <script lang="ts">
     import * as Select from "$lib/components/ui/select/index.js";
 
-    let {value = $bindable()} = $props<{
-        value?: number | string | null;
-    }>();
+    let {value = $bindable()}:
+        {value?: number | string | null;}
+        = $props();
 
 </script>
 

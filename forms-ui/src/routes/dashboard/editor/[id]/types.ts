@@ -116,7 +116,7 @@ export type SingleData = {
 };
 
 export type OvertimeData = {
-	value: number;
+	points: number;
 	seconds: number;
 }
 

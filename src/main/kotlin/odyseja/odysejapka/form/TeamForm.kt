@@ -52,5 +52,8 @@ data class TeamForm(
     ) {
         fun toSeconds(): Int = minutes * 60 + seconds
         fun toTimeString(): String = minutes.toString() + ":" + seconds.toString().padStart(2, '0')
+        fun isAbove(n: Int): Boolean = this.toSeconds() > n
+        fun isZero(): Boolean = this.toSeconds() == 0
+        fun hasInvalidSeconds(): Boolean = seconds !in 0..59
     }
 }

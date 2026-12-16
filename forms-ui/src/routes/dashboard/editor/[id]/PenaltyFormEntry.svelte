@@ -60,7 +60,7 @@
                 entry.penaltySingle = { value: 0 };
                 break;
             case 'OVERTIME':
-                entry.penaltyOvertime = { value: 1, seconds: 2 };
+                entry.penaltyOvertime = { points: 1, seconds: 2 };
                 break;
             case 'ZERO_BALSA':
                 break;

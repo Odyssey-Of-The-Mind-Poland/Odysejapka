@@ -13,11 +13,11 @@
         penaltyEntry = $bindable(),
         validationErrors = [],
         anomalies = [],
-    } = $props<{
+    }: {
         penaltyEntry: TeamForm['penaltyEntries'][0];
         validationErrors?: ValidationFailure[];
         anomalies?: Anomaly[];
-    }>();
+    } = $props();
 
     let entryErrors = $derived(
         validationErrors.filter((e: ValidationFailure) => e.entryId === penaltyEntry.entry.id)

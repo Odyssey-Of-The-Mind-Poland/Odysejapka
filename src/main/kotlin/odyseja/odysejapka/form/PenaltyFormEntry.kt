@@ -63,10 +63,10 @@ data class PenaltyFormEntry(
     /**
      * Karne za przekroczenie czasu. Drużyna traci określoną liczbę punktów za każdą rozpoczętą liczbę sekund.
      *
-     * Na przykład dla [value] = 1 i [seconds] = 2, przekroczenie występu o 27 sekund skutkuje 14 punktami karnymi.
+     * Na przykład dla [points] = 1 i [seconds] = 2, przekroczenie występu o 27 sekund skutkuje 14 punktami karnymi.
      */
     data class OvertimeData(
-        val value: Int = 1,
+        val points: Int = 1,
         val seconds: Double = 2.0,
     ) {
         init {

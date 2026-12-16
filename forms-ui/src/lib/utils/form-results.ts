@@ -26,10 +26,11 @@ export type PenaltyFormEntry = {
     id: number | null;
     name: string;
     type: 'PENALTY';
-    penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | null;
+    penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME' | null;
     penaltyRange?: { min: number; max: number } | null;
     penaltyDiscrete?: { values: number[] } | null;
     penaltySingle?: { value: number } | null;
+    penaltyOvertime?: { points: number; seconds: number } | null
     entries: PenaltyFormEntry[];
     sortIndex: number;
 };

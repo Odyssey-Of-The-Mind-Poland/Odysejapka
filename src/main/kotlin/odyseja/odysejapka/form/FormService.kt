@@ -9,7 +9,7 @@ class FormService(
     private val teamFormService: TeamFormService,
     private val teamResultService: TeamResultService,
     private val formValidationService: FormValidationService,
-    private val formAnomalyService: FormAnomalyService,
+    private val formAnomalyService: FormAnomalyService
 ) {
 
     @Transactional
@@ -29,7 +29,7 @@ class FormService(
             styleEntries = emptyList(),
             penaltyEntries = emptyList()
         )
-        form = ensureOvertimePenaltyEntryExists(problem, form)
+        form = problemFormService.ensureOvertimePenaltyEntryExists(form, problem)
 
         return form
     }
@@ -78,35 +78,5 @@ class FormService(
     @Transactional
     fun toggleRanatra(performanceId: Int): Boolean {
         return teamResultService.toggleRanatra(performanceId)
-    }
-
-    /**
-     * Zwraca kopię formularza ([form]) z polem na punkty karne za przekroczenie czasu, jeśli takiego pola brakuje.
-     * Nie zapisuje go jednak w bazie danych!
-     *
-     * Tylko dla problemów humanistycznych (3 i 5).
-     */
-    private fun ensureOvertimePenaltyEntryExists(problem: Int, form: FormData): FormData {
-        val overtimeEntry = form.penaltyEntries.filter {
-            it.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME
-        }
-
-        if (problem in intArrayOf(3, 5) && overtimeEntry.isEmpty()) {
-            val newPenaltyEntries = form.penaltyEntries + PenaltyFormEntry(
-                id = null,
-                name = "Przekroczenie regulaminowego czasu",
-                type = PenaltyFormEntry.EntryType.PENALTY,
-                translation = "Over time limit",
-                penaltyType = PenaltyFormEntry.PenaltyType.OVERTIME,
-                penaltyOvertime = PenaltyFormEntry.OvertimeData()
-            )
-            val newForm = FormData(
-                dtEntries = form.dtEntries,
-                styleEntries = form.styleEntries,
-                penaltyEntries = newPenaltyEntries
-            )
-            return newForm
-        }
-        return form
     }
 }

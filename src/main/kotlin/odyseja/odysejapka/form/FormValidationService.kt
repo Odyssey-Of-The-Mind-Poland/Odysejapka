@@ -1,9 +1,11 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.problem.ProblemService
+import odyseja.odysejapka.problem.ProblemType
 import org.springframework.stereotype.Service
 
 @Service
-class FormValidationService {
+class FormValidationService(private val problemService: ProblemService) {
 
     companion object {
         const val PERFORMANCE_AT_ENTRY_ID = -1L
@@ -43,6 +45,8 @@ class FormValidationService {
 
     private fun validatePerformanceFields(teamForm: TeamForm): List<ValidationFailure> {
         val failures = mutableListOf<ValidationFailure>()
+        val problemType = problemService.getProblemType(teamForm.problem)
+
         if (teamForm.performanceAt.isBlank()) {
             failures.add(
                 ValidationFailure(
@@ -52,7 +56,7 @@ class FormValidationService {
                 )
             )
         }
-        if (teamForm.performanceTime.toSeconds() == 0) {
+        if (teamForm.performanceTime.isZero()) {
             failures.add(
                 ValidationFailure(
                     entryId = PERFORMANCE_TIME_ENTRY_ID,
@@ -60,7 +64,8 @@ class FormValidationService {
                     message = "Czas trwania występu jest wymagany"
                 )
             )
-        } else if (teamForm.performanceTime.seconds !in 0..59) {
+        }
+        if (teamForm.performanceTime.hasInvalidSeconds()) {
             failures.add(
                 ValidationFailure(
                     entryId = PERFORMANCE_TIME_ENTRY_ID,
@@ -68,13 +73,15 @@ class FormValidationService {
                     message = "Należy wpisać poprawną liczbę sekund"
                 )
             )
-        } else if (teamForm.problem in intArrayOf(1, 2, 4) && teamForm.performanceTime.toSeconds() > 480) {
+        }
+        if (problemType == ProblemType.TECHNICAL && teamForm.performanceTime.isAbove(480)) {
             failures.add(ValidationFailure(
                 entryId = PERFORMANCE_TIME_ENTRY_ID,
                 rule = "performance-duration-too-long",
                 message = "Problemy techniczne mogą trwać maksymalnie 8:00"
             ))
-        } else if (teamForm.problem in intArrayOf(3, 5) && teamForm.performanceTime.toSeconds() > 540) {
+        }
+        if (problemType == ProblemType.ARTISTIC && teamForm.performanceTime.isAbove(540)) {
             failures.add(ValidationFailure(
                 entryId = PERFORMANCE_TIME_ENTRY_ID,
                 rule = "performance-duration-too-long",
@@ -119,6 +126,7 @@ class FormValidationService {
 
     /**
      * Rule: all-judges-required
+     *
      * All judges must have a value for each scoring entry.
      */
     private fun validateAllJudgesFilled(
@@ -149,6 +157,7 @@ class FormValidationService {
 
     /**
      * Rule: all-style-judges-required
+     *
      * All style judges must have a value for each style entry.
      */
     private fun validateStyleEntriesAllJudges(
@@ -178,6 +187,7 @@ class FormValidationService {
 
     /**
      * Rule: no-element-comment-required
+     *
      * When "Brak elementu" is checked, a comment is required.
      */
     private fun validateNoElementCommentRequired(
@@ -198,6 +208,7 @@ class FormValidationService {
 
     /**
      * Rule: objective-same-score
+     *
      * All judges must assign the same score for OBJECTIVE entries.
      */
     private fun validateObjectiveSameScore(
@@ -247,6 +258,7 @@ class FormValidationService {
 
     /**
      * Rule: penalty-comment-required
+     *
      * When a penalty value is set (non-zero), a comment is required.
      */
     private fun validatePenaltyCommentRequired(

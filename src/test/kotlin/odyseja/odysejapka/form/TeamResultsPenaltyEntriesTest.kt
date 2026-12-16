@@ -20,7 +20,7 @@ class TeamResultsPenaltyEntriesTest : OdysejaDsl() {
             Assertions.assertThat(overtimeEntry.size).isEqualTo(1)
             Assertions.assertThat(overtimeEntry[0].penaltyType).isEqualTo(PenaltyFormEntry.PenaltyType.OVERTIME)
             Assertions.assertThat(overtimeEntry[0].penaltyOvertime).isNotNull
-            Assertions.assertThat(overtimeEntry[0].penaltyOvertime!!.value).isEqualTo(1)
+            Assertions.assertThat(overtimeEntry[0].penaltyOvertime!!.points).isEqualTo(1)
             Assertions.assertThat(overtimeEntry[0].penaltyOvertime!!.seconds).isEqualTo(2.0)
             Assertions.assertThat(overtimeEntry[0].name).isEqualTo("Przekroczenie regulaminowego czasu")
             Assertions.assertThat(overtimeEntry[0].translation).isEqualTo("Over time limit")
