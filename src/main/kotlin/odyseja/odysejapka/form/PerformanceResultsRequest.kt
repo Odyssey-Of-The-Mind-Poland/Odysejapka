@@ -1,7 +1,6 @@
 package odyseja.odysejapka.form
 
 data class PerformanceResultsRequest(
-    val problem: Int,
     val results: List<PerformanceResult>,
     val weightHeldResults: Map<Long, List<Double>>? = null,
     val performanceAt: String = "",

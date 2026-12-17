@@ -3,6 +3,8 @@ package odyseja.odysejapka.form
 import odyseja.odysejapka.OdysejaDsl
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.security.test.context.support.WithMockUser
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
@@ -114,7 +116,6 @@ class TeamResultsBasicTest : OdysejaDsl() {
         val perfId = createPerformance(city.id)
 
         val request = PerformanceResultsRequest(
-            problem = PROBLEM_ID,
             results = listOf(),
             performanceAt = "12:00",
             performanceTime = TeamForm.PerformanceTime(8, 0)
@@ -129,63 +130,39 @@ class TeamResultsBasicTest : OdysejaDsl() {
         Assertions.assertThat(results.performanceTime.toTimeString()).isEqualTo("8:00")
     }
 
-    @Test
-    fun `should return validation failures when duration is invalid`() {
-        val form1 = form(1)
-        val form3 = form(3)
-        setForm(1, form1.dtEntries, form1.styleEntries, form1.penaltyEntries)
-        setForm(3, form3.dtEntries, form3.styleEntries, form3.penaltyEntries)
+    @ParameterizedTest
+    @CsvSource(useHeadersInDisplayName = true, textBlock = """
+        PROBLEM,    MINUTES,    SECONDS,    CONTAINS,   ERROR_MESSAGE
+        1,          8,          1,          true,       performance-duration-too-long
+        3,          8,          1,          false,      performance-duration-too-long
+        3,          9,          1,          true,       performance-duration-too-long
+        1,          0,          0,          true,       performance-time-required
+        1,          0,          61,         true,       performance-seconds-invalid""")
+    fun `should return validation failures when duration is invalid`(
+        problem: Int,
+        minutes: Int,
+        seconds: Int,
+        contains: Boolean,
+        error: String
+    ) {
+        val form = form(problem)
+        setForm(problem, form.dtEntries, form.styleEntries, form.penaltyEntries)
 
         val city = createCity("Sierakowice")
-        val perfTech = createPerformance(city.id, problem = 1)
-        val perfArtGood = createPerformance(city.id, problem = 3)
-        val perfArtBad = createPerformance(city.id, problem = 3)
-        val perfZero = createPerformance(city.id, problem = PROBLEM_ID)
-        val perfInvalidSeconds = createPerformance(city.id, problem = PROBLEM_ID)
+        val performance = createPerformance(city.id, problem = problem)
+        val request = PerformanceResultsRequest(
+            results = listOf(),
+            performanceAt = "12:00", // Bez tego test z 0 sekundami nie przejdzie, bo formularz jest pusty.
+            performanceTime = TeamForm.PerformanceTime(minutes, seconds)
+        )
+        formClient.setTeamResults(performance, request, null)
+        val errors = getTeamResults(performance).validationErrors
 
-        val requestTech = PerformanceResultsRequest(
-            problem = 1,
-            results = listOf(),
-            performanceTime = TeamForm.PerformanceTime(8, 1)
-        )
-        val requestArtGood = PerformanceResultsRequest(
-            problem = 3,
-            results = listOf(),
-            performanceTime = TeamForm.PerformanceTime(8, 1)
-        )
-        val requestArtBad = PerformanceResultsRequest(
-            problem = 3,
-            results = listOf(),
-            performanceTime = TeamForm.PerformanceTime(9, 1)
-        )
-        val requestZero = PerformanceResultsRequest(
-            problem = PROBLEM_ID,
-            results = listOf(),
-            performanceAt = "12:00", // Bez tego walidacja zostanie pominięta, bo wyniki są puste
-            performanceTime = TeamForm.PerformanceTime(0, 0)
-        )
-        val requestInvalidSeconds = PerformanceResultsRequest(
-            problem = PROBLEM_ID,
-            results = listOf(),
-            performanceTime = TeamForm.PerformanceTime(1, 61)
-        )
-
-        formClient.setTeamResults(perfTech, requestTech, null)
-        formClient.setTeamResults(perfArtGood, requestArtGood, null)
-        formClient.setTeamResults(perfArtBad, requestArtBad, null)
-        formClient.setTeamResults(perfZero, requestZero, null)
-        formClient.setTeamResults(perfInvalidSeconds, requestInvalidSeconds, null)
-
-        val errorsTech = getTeamResults(perfTech).validationErrors
-        val errorsArtGood = getTeamResults(perfArtGood).validationErrors
-        val errorsArtBad = getTeamResults(perfArtBad).validationErrors
-        val errorsZero = getTeamResults(perfZero).validationErrors
-        val errorsInvalidSeconds = getTeamResults(perfInvalidSeconds).validationErrors
-
-        Assertions.assertThat(errorsTech.map { it.rule }).contains("performance-duration-too-long")
-        Assertions.assertThat(errorsArtGood.map { it.rule }).doesNotContain("performance-duration-too-long")
-        Assertions.assertThat(errorsArtBad.map { it.rule }).contains("performance-duration-too-long")
-        Assertions.assertThat(errorsZero.map { it.rule }).contains("performance-time-required")
-        Assertions.assertThat(errorsInvalidSeconds.map { it.rule }).contains("performance-seconds-invalid")
+        if (contains) {
+            Assertions.assertThat(errors.map { it.rule }).contains(error)
+        }
+        if (!contains) {
+            Assertions.assertThat(errors.map { it.rule }).doesNotContain(error)
+        }
     }
 }

@@ -64,7 +64,7 @@ class TeamResultsPenaltyEntriesTest : OdysejaDsl() {
         ))
 
         val performance = createPerformance(city.id, problem = 3)
-        val results = PerformanceResultsRequest(3, listOf(),
+        val results = PerformanceResultsRequest(listOf(),
             performanceAt = "12:00",
             performanceTime = TeamForm.PerformanceTime(8, 7)
         )
