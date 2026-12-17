@@ -1,5 +1,6 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.form.PenaltyFormEntry
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.Test
 
@@ -35,8 +36,7 @@ class TeamFormToRawTeamFormConverterTest {
                 TeamForm.StyleTeamFormEntry(
                     entry = StyleFormEntry(
                         id = 2L,
-                        name = "Style Entry 1",
-                        type = StyleFormEntry.EntryType.STYLE
+                        name = "Style Entry 1"
                     ),
                     results = mapOf(
                         JudgeType.STYLE to mapOf(1 to 5L, 2 to 10L, 3 to 15L)
@@ -48,7 +48,7 @@ class TeamFormToRawTeamFormConverterTest {
                     entry = PenaltyFormEntry(
                         id = 3L,
                         name = "Penalty Entry 1",
-                        type = PenaltyFormEntry.EntryType.PENALTY
+                        penaltyRange = PenaltyFormEntry.RangeData(min = 1.0, max = 3.0)
                     ),
                     result = 2L
                 )
@@ -171,8 +171,7 @@ class TeamFormToRawTeamFormConverterTest {
                 TeamForm.StyleTeamFormEntry(
                     entry = StyleFormEntry(
                         id = 2L,
-                        name = "Style Entry",
-                        type = StyleFormEntry.EntryType.STYLE
+                        name = "Style Entry"
                     ),
                     results = emptyMap()
                 )
@@ -182,7 +181,7 @@ class TeamFormToRawTeamFormConverterTest {
                     entry = PenaltyFormEntry(
                         id = 3L,
                         name = "Penalty Entry",
-                        type = PenaltyFormEntry.EntryType.PENALTY
+                        penaltyRange = PenaltyFormEntry.RangeData(min = 1.0, max = 3.0)
                     ),
                     result = null
                 )
@@ -312,16 +311,14 @@ class TeamFormToRawTeamFormConverterTest {
                 TeamForm.StyleTeamFormEntry(
                     entry = StyleFormEntry(
                         id = 3L,
-                        name = "Style Entry 1",
-                        type = StyleFormEntry.EntryType.STYLE
+                        name = "Style Entry 1"
                     ),
                     results = mapOf(JudgeType.STYLE to mapOf(1 to 5L))
                 ),
                 TeamForm.StyleTeamFormEntry(
                     entry = StyleFormEntry(
                         id = 4L,
-                        name = "Style Entry 2",
-                        type = StyleFormEntry.EntryType.STYLE
+                        name = "Style Entry 2"
                     ),
                     results = mapOf(JudgeType.STYLE to mapOf(1 to 15L))
                 )
@@ -330,8 +327,6 @@ class TeamFormToRawTeamFormConverterTest {
                 TeamForm.PenaltyTeamFormEntry(
                     entry = PenaltyFormEntry(
                         id = 5L,
-                        name = "Penalty Entry 1",
-                        type = PenaltyFormEntry.EntryType.PENALTY
                     ),
                     result = 1L
                 ),
@@ -339,7 +334,7 @@ class TeamFormToRawTeamFormConverterTest {
                     entry = PenaltyFormEntry(
                         id = 6L,
                         name = "Penalty Entry 2",
-                        type = PenaltyFormEntry.EntryType.PENALTY
+                        penaltyRange = PenaltyFormEntry.RangeData(min = 1.0, max = 3.0)
                     ),
                     result = 3L
                 )

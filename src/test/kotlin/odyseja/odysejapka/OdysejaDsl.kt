@@ -89,19 +89,25 @@ class OdysejaDsl {
     fun form(problem: Int = PROBLEM_ID) = formClient.getFormData(problem)
 
     fun seedDefault(): Unit = setForm(
-        dt = listOf(LongTermFormEntry(
-            id = null, name = "DT", type = LongTermFormEntry.EntryType.SCORING,
-            scoring = LongTermFormEntry.ScoringData(
-                scoringType = LongTermFormEntry.ScoringType.SUBJECTIVE,
-                noElementEnabled = false
+        dt = listOf(
+            LongTermFormEntry(
+                id = null, name = "DT", type = LongTermFormEntry.EntryType.SCORING,
+                scoring = LongTermFormEntry.ScoringData(
+                    scoringType = LongTermFormEntry.ScoringType.SUBJECTIVE,
+                    noElementEnabled = false
+                )
             )
-        )),
-        style = listOf(StyleFormEntry(
-            id = null, name = "Style", type = StyleFormEntry.EntryType.STYLE
-        )),
-        penalty = listOf(PenaltyFormEntry(
-            id = null, name = "Penalty", type = PenaltyFormEntry.EntryType.PENALTY
-        ))
+        ),
+        style = listOf(
+            StyleFormEntry(
+                id = null, name = "Style"
+            )
+        ),
+        penalty = listOf(
+            PenaltyFormEntry(
+                name = "Penalty",
+            )
+        )
     )
 
     fun seedDefaultFormWithIds(): Triple<Long, Long, Long> {
@@ -127,8 +133,8 @@ class OdysejaDsl {
 
     fun getCityWithRespondingClient(cityId: Int): ProblemDetail {
         val client = controllerClientFactory.respondingClient(CityController::class.java)
-        val response = client.executeConsumer{
-            controller -> controller.getCity(cityId)
+        val response = client.executeConsumer { controller ->
+            controller.getCity(cityId)
         }
         val problem = parseProblemDetail(response)
         return problem
@@ -178,7 +184,12 @@ class OdysejaDsl {
     }
 
     fun performanceResult(entryId: Long, result: Long, judge: Int = 1, judgeType: JudgeType = JudgeType.DT_A) =
-        PerformanceResultsRequest.PerformanceResult(entryId = entryId, judgeType = judgeType, judge = judge, result = result)
+        PerformanceResultsRequest.PerformanceResult(
+            entryId = entryId,
+            judgeType = judgeType,
+            judge = judge,
+            result = result
+        )
 
     fun mockCsv(
         performanceDay: Any = "sobota",
@@ -199,7 +210,8 @@ class OdysejaDsl {
             "file",
             "fo2025.csv",
             "text/csv",
-            content.toByteArray())
+            content.toByteArray()
+        )
 
         return csvFile
     }

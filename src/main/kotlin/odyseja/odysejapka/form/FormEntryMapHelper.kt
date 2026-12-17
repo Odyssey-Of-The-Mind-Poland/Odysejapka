@@ -44,9 +44,6 @@ object FormEntryMapHelper {
             }
             is PenaltyFormEntry -> {
                 entry.id?.let { map[it] = entry }
-                entry.entries.forEach { child ->
-                    collectEntries(child, map)
-                }
             }
         }
     }
@@ -99,8 +96,7 @@ object FormEntryMapHelper {
         nextIdProvider: () -> Long
     ): PenaltyFormEntry {
         val id = entry.id ?: generateNextId(existingIds, nextIdProvider)
-        val children = entry.entries.map { assignIdToPenalty(it, existingIds, nextIdProvider) }
-        return entry.copy(id = id, entries = children)
+        return entry.copy(id = id)
     }
 
     private fun generateNextId(existingIds: Set<Long>, nextIdProvider: () -> Long): Long {

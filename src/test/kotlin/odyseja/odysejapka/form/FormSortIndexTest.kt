@@ -84,9 +84,9 @@ class FormSortIndexTest : OdysejaDsl() {
         setForm(
             dt = emptyList(),
             style = listOf(
-                StyleFormEntry(null, "Style 1", StyleFormEntry.EntryType.STYLE, sortIndex = 0),
-                StyleFormEntry(null, "Style 2", StyleFormEntry.EntryType.STYLE, sortIndex = 1),
-                StyleFormEntry(null, "Style 3", StyleFormEntry.EntryType.STYLE, sortIndex = 2)
+                StyleFormEntry(null, "Style 1", sortIndex = 0),
+                StyleFormEntry(null, "Style 2", sortIndex = 1),
+                StyleFormEntry(null, "Style 3", sortIndex = 2)
             ),
             penalty = emptyList()
         )
@@ -107,9 +107,9 @@ class FormSortIndexTest : OdysejaDsl() {
             dt = emptyList(),
             style = emptyList(),
             penalty = listOf(
-                PenaltyFormEntry(null, "Penalty 1", PenaltyFormEntry.EntryType.PENALTY, sortIndex = 0),
-                PenaltyFormEntry(null, "Penalty 2", PenaltyFormEntry.EntryType.PENALTY, sortIndex = 1),
-                PenaltyFormEntry(null, "Penalty 3", PenaltyFormEntry.EntryType.PENALTY, sortIndex = 2)
+                PenaltyFormEntry("Penalty 1", sortIndex = 0),
+                PenaltyFormEntry("Penalty 2", sortIndex = 1),
+                PenaltyFormEntry("Penalty 3", sortIndex = 2)
             )
         )
 

@@ -21,7 +21,6 @@ class FormTest : OdysejaDsl() {
         Assertions.assertThat(dtEntry.scoring?.scoringType).isEqualTo(LongTermFormEntry.ScoringType.SUBJECTIVE)
         val styleEntry = entries.styleEntries[0]
         Assertions.assertThat(styleEntry.name).isEqualTo("Style")
-        Assertions.assertThat(styleEntry.type).isEqualTo(StyleFormEntry.EntryType.STYLE)
     }
 
     @Test
@@ -45,12 +44,12 @@ class FormTest : OdysejaDsl() {
             ),
             style = listOf(
                 StyleFormEntry(
-                    styleId, "Style", StyleFormEntry.EntryType.STYLE
+                    styleId, "Style"
                 )
             ),
             penalty = listOf(
                 PenaltyFormEntry(
-                    penaltyId, "Penalty", PenaltyFormEntry.EntryType.PENALTY
+                    penaltyId!!
                 )
             )
         )
@@ -73,12 +72,12 @@ class FormTest : OdysejaDsl() {
             dt = emptyList(),
             style = listOf(
                 StyleFormEntry(
-                    styleId, "Style", StyleFormEntry.EntryType.STYLE
+                    styleId, "Style"
                 )
             ),
             penalty = listOf(
                 PenaltyFormEntry(
-                    penaltyId, "Penalty", PenaltyFormEntry.EntryType.PENALTY
+                    penaltyId, "Penalty", penaltyRange = PenaltyFormEntry.RangeData(0.0, 10.0)
                 )
             )
         )
@@ -107,10 +106,10 @@ class FormTest : OdysejaDsl() {
         setForm(
             dt = listOf(LongTermFormEntry(dtId, "DT", LongTermFormEntry.EntryType.SCORING, scoring = scoringData)),
             style = listOf(
-                StyleFormEntry(styleId, "Style", StyleFormEntry.EntryType.STYLE),
-                StyleFormEntry(null, "Style 2", StyleFormEntry.EntryType.STYLE)
+                StyleFormEntry(styleId, "Style"),
+                StyleFormEntry(null, "Style 2")
             ),
-            penalty = listOf(PenaltyFormEntry(penaltyId, "Penalty", PenaltyFormEntry.EntryType.PENALTY))
+            penalty = listOf(PenaltyFormEntry(penaltyId!!))
         )
 
         val afterAdd = form()
@@ -142,10 +141,10 @@ class FormTest : OdysejaDsl() {
         setForm(
             dt = listOf(LongTermFormEntry(dtId, "DT", LongTermFormEntry.EntryType.SCORING, scoring = scoringData)),
             style = listOf(
-                StyleFormEntry(styleId, "Style", StyleFormEntry.EntryType.STYLE),
-                StyleFormEntry(null, "Style 2", StyleFormEntry.EntryType.STYLE)
+                StyleFormEntry(styleId, "Style"),
+                StyleFormEntry(null, "Style 2")
             ),
-            penalty = listOf(PenaltyFormEntry(penaltyId, "Penalty", PenaltyFormEntry.EntryType.PENALTY))
+            penalty = listOf(PenaltyFormEntry(penaltyId!!))
         )
     }
 
@@ -250,7 +249,6 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     null,
                     "Range Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
                     penaltyRange = PenaltyFormEntry.RangeData(min = 0.0, max = 10.0)
                 )
             )
@@ -274,7 +272,7 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     null,
                     "Discrete Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
+                    penaltyType = PenaltyFormEntry.PenaltyType.DISCRETE,
                     penaltyDiscrete = PenaltyFormEntry.DiscreteData(values = listOf(5.0, 10.0, 15.0, 20.0))
                 )
             )
@@ -297,7 +295,7 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     null,
                     "Single Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
+                    penaltyType = PenaltyFormEntry.PenaltyType.SINGLE,
                     penaltySingle = PenaltyFormEntry.SingleData(value = 25.5)
                 )
             )
@@ -320,19 +318,18 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     null,
                     "Range Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
                     penaltyRange = PenaltyFormEntry.RangeData(min = 0.0, max = 100.0)
                 ),
                 PenaltyFormEntry(
                     null,
                     "Discrete Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
+                    penaltyType = PenaltyFormEntry.PenaltyType.DISCRETE,
                     penaltyDiscrete = PenaltyFormEntry.DiscreteData(values = listOf(1.0, 2.0, 3.0))
                 ),
                 PenaltyFormEntry(
                     null,
                     "Single Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
+                    penaltyType = PenaltyFormEntry.PenaltyType.SINGLE,
                     penaltySingle = PenaltyFormEntry.SingleData(value = 50.0)
                 )
             )
@@ -340,7 +337,7 @@ class FormTest : OdysejaDsl() {
 
         val retrieved = form()
         Assertions.assertThat(retrieved.penaltyEntries).hasSize(3)
-        
+
         val rangePenalty = retrieved.penaltyEntries.first { it.name == "Range Penalty" }
         Assertions.assertThat(rangePenalty.penaltyRange).isNotNull
         Assertions.assertThat(rangePenalty.penaltyRange?.min).isEqualTo(0.0)
@@ -365,7 +362,6 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     null,
                     "Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
                     penaltyRange = PenaltyFormEntry.RangeData(min = 0.0, max = 10.0)
                 )
             )
@@ -382,7 +378,7 @@ class FormTest : OdysejaDsl() {
                 PenaltyFormEntry(
                     penaltyId,
                     "Penalty",
-                    PenaltyFormEntry.EntryType.PENALTY,
+                    penaltyType = PenaltyFormEntry.PenaltyType.DISCRETE,
                     penaltyDiscrete = PenaltyFormEntry.DiscreteData(values = listOf(5.0, 10.0))
                 )
             )
