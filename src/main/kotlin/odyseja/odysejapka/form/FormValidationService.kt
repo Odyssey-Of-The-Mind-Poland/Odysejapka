@@ -23,7 +23,7 @@ class FormValidationService {
         return failures
     }
 
-    private fun hasAnyValues(teamForm: TeamForm): Boolean {
+    fun hasAnyValues(teamForm: TeamForm): Boolean {
         if (teamForm.performanceAt.isNotBlank() || teamForm.performanceTime.isNotBlank()) return true
         if (hasAnyDtValues(teamForm.dtEntries)) return true
         if (teamForm.styleEntries.any { entry -> entry.results.values.any { judgeMap -> judgeMap.values.any { it != null } } }) return true

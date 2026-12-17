@@ -41,6 +41,7 @@ class FormService(
         val errors = formValidationService.validateTeamForm(teamForm)
         val anomalies = formAnomalyService.detectAnomalies(teamForm)
         val state = when {
+            !formValidationService.hasAnyValues(teamForm) -> FormState.NOT_SCORED
             errors.isNotEmpty() -> FormState.ERROR
             anomalies.isNotEmpty() -> FormState.ANOMALY
             else -> FormState.SCORED

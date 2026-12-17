@@ -1,115 +1,91 @@
 package odyseja.odysejapka.form
 
-import odyseja.odysejapka.OdysejaDsl
-import org.assertj.core.api.Assertions
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
-import org.springframework.security.test.context.support.WithMockUser
+import org.springframework.beans.factory.annotation.Autowired
 
-@WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
-class JudgeTeamTest : OdysejaDsl() {
+class JudgeTeamTest : FormTestBase() {
+
+    @Autowired
+    lateinit var judgeTeamRepository: JudgeTeamRepository
+
+    private fun judgeCount(cityId: Int, problem: Int = PROBLEM_ID) = formClient.getJudgeCount(problem, cityId)
+
+    private fun judgeTeams(problem: Int = PROBLEM_ID) = formClient.getJudgeTeams(problem)
 
     @Test
-    fun `should create judge team`() {
-        val city = createCity("Sędziszów")
-        val desiredJudgeTeam = JudgeTeam(PROBLEM_ID, city.id,
-            JudgeCount(2, 2, 2)
-        )
-        setJudgeTeams(listOf(desiredJudgeTeam))
+    fun `city without a judge team has one judge of each kind`() {
+        val city = city()
 
-        val actualJudgeCount = formClient.getJudgeCount(PROBLEM_ID, city.id)
-
-        Assertions.assertThat(actualJudgeCount.dtA).isEqualTo(2)
-        Assertions.assertThat(actualJudgeCount.dtB).isEqualTo(2)
-        Assertions.assertThat(actualJudgeCount.style).isEqualTo(2)
-
-        val actualJudgeTeam = getJudgeTeams(PROBLEM_ID)
-        Assertions.assertThat(actualJudgeTeam).contains(desiredJudgeTeam)
+        assertThat(judgeCount(city.id)).isEqualTo(JudgeCount(1, 1, 1))
     }
 
     @Test
-    fun `should have a judge count of 1-1-1 by default`() {
-        val city = createCity("Sędziowie nie są zdefiniowani")
+    fun `sets judge team for a city`() {
+        val city = city()
 
-        Assertions.assertThatNoException().isThrownBy {
-            formClient.getJudgeCount(PROBLEM_ID, city.id)
-        }
-        val judgeCount = formClient.getJudgeCount(PROBLEM_ID, city.id)
-        Assertions.assertThat(judgeCount.dtA).isEqualTo(1)
-        Assertions.assertThat(judgeCount.dtB).isEqualTo(1)
-        Assertions.assertThat(judgeCount.style).isEqualTo(1)
+        judges(city, dtA = 2, dtB = 1, style = 3)
+
+        assertThat(judgeCount(city.id)).isEqualTo(JudgeCount(2, 1, 3))
+        assertThat(judgeTeams()).contains(JudgeTeam(PROBLEM_ID, city.id, JudgeCount(2, 1, 3)))
     }
 
     @Test
-    fun `should update judge count`() {
-        clearCities()
-        val city = createCity("Jedyne miasto")
-        val oldJudgeTeam = JudgeTeam(PROBLEM_ID, city.id,
-            JudgeCount(2, 2, 2)
-        )
-        setJudgeTeams(listOf(oldJudgeTeam))
-        Assertions.assertThat(formClient.getJudgeCount(PROBLEM_ID, city.id)).isEqualTo(oldJudgeTeam.judgeCount)
+    fun `updates judge team`() {
+        val city = city()
+        judges(city, dtA = 2, dtB = 2, style = 2)
 
-        val newJudgeTeam = JudgeTeam(PROBLEM_ID, city.id,
-            JudgeCount(1, 1, 1)
-        )
-        setJudgeTeams(listOf(newJudgeTeam))
-        Assertions.assertThat(formClient.getJudgeCount(PROBLEM_ID, city.id)).isEqualTo(newJudgeTeam.judgeCount)
+        judges(city, dtA = 1, dtB = 3, style = 1)
 
-        val actualJudgeTeams = getJudgeTeams(PROBLEM_ID)
-        Assertions.assertThat(actualJudgeTeams).containsExactly(newJudgeTeam)
+        assertThat(judgeCount(city.id)).isEqualTo(JudgeCount(1, 3, 1))
     }
 
     @Test
-    fun `should remove judge team on city deletion`() {
-        val city = createCity("Jedyne miasto")
-        val judgeTeam = JudgeTeam(PROBLEM_ID, city.id,
-            JudgeCount(2, 2, 2)
-        )
-        setJudgeTeams(listOf(judgeTeam))
-        clearCities()
+    fun `sets judge teams of several cities at once`() {
+        val first = city()
+        val second = city()
 
-        val judgeTeams = getJudgeTeams(PROBLEM_ID)
-        Assertions.assertThat(judgeTeams).isEmpty()
+        formClient.setJudgeTeams(
+            PROBLEM_ID, listOf(
+                JudgeTeam(PROBLEM_ID, first.id, JudgeCount(2, 2, 2)),
+                JudgeTeam(PROBLEM_ID, second.id, JudgeCount(3, 1, 1))
+            )
+        )
+
+        assertThat(judgeCount(first.id)).isEqualTo(JudgeCount(2, 2, 2))
+        assertThat(judgeCount(second.id)).isEqualTo(JudgeCount(3, 1, 1))
     }
 
     @Test
-    fun `can accept unequal numbers of judges`() {
-        val city = createCity("212")
-        val judgeTeam = JudgeTeam(PROBLEM_ID, city.id,
-            JudgeCount(2, 1, 2)
+    fun `lists a judge team for every city`() {
+        val withTeam = city()
+        val withoutTeam = city()
+        judges(withTeam, dtA = 2, dtB = 2, style = 2)
+
+        assertThat(judgeTeams()).contains(
+            JudgeTeam(PROBLEM_ID, withTeam.id, JudgeCount(2, 2, 2)),
+            JudgeTeam(PROBLEM_ID, withoutTeam.id, JudgeCount(1, 1, 1))
         )
-        setJudgeTeams(listOf(judgeTeam))
-
-        val actualJudgeTeam = formClient.getJudgeCount(PROBLEM_ID, city.id)
-
-        Assertions.assertThat(actualJudgeTeam.dtA).isEqualTo(2)
-        Assertions.assertThat(actualJudgeTeam.dtB).isEqualTo(1)
-        Assertions.assertThat(actualJudgeTeam.style).isEqualTo(2)
     }
 
     @Test
-    fun `creates different teams for different problems`() {
-        val cityA = createCity("Ananasowo")
-        val cityB = createCity("Bakłażanów")
+    fun `judge teams are separate per problem`() {
+        val city = city()
 
-        val judgeTeamA = JudgeTeam(1, cityA.id, JudgeCount(2, 2, 2))
-        val judgeTeamB = JudgeTeam(1, cityB.id, JudgeCount(1, 1, 1))
-        val judgeTeamC = JudgeTeam(2, cityA.id, JudgeCount(2, 1, 2))
-        val judgeTeamD = JudgeTeam(2, cityB.id, JudgeCount(1, 2, 1))
+        judges(city, dtA = 2, dtB = 2, style = 2, problem = 1)
+        judges(city, dtA = 1, dtB = 2, style = 1, problem = 2)
 
-        setJudgeTeams(listOf(judgeTeamA, judgeTeamB), 1)
-        setJudgeTeams(listOf(judgeTeamC, judgeTeamD), 2)
+        assertThat(judgeCount(city.id, problem = 1)).isEqualTo(JudgeCount(2, 2, 2))
+        assertThat(judgeCount(city.id, problem = 2)).isEqualTo(JudgeCount(1, 2, 1))
+    }
 
-        val problem1Teams = getJudgeTeams(1)
-        val problem2Teams = getJudgeTeams(2)
+    @Test
+    fun `judge team is removed together with its city`() {
+        val city = city()
+        judges(city, dtA = 2, dtB = 2, style = 2)
 
-        Assertions.assertThat(problem1Teams).contains(judgeTeamA, judgeTeamB)
-        Assertions.assertThat(problem2Teams).contains(judgeTeamC, judgeTeamD)
+        cityClient.deleteCity(city.id)
 
-        Assertions.assertThat(formClient.getJudgeCount(1, cityA.id)).isEqualTo(JudgeCount(2, 2, 2))
-        Assertions.assertThat(formClient.getJudgeCount(1, cityB.id)).isEqualTo(JudgeCount(1, 1, 1))
-        Assertions.assertThat(formClient.getJudgeCount(2, cityA.id)).isEqualTo(JudgeCount(2, 1, 2))
-        Assertions.assertThat(formClient.getJudgeCount(2, cityB.id)).isEqualTo(JudgeCount(1, 2, 1))
-
+        assertThat(judgeTeamRepository.findAll().map { it.city?.id }).doesNotContain(city.id)
     }
 }

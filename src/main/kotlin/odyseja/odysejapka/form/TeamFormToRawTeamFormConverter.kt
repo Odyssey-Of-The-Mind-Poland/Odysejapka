@@ -45,7 +45,7 @@ object TeamFormToRawTeamFormConverter {
         val dtSum = dtEntries.sumOf { it.averageScore ?: 0.0 }
         val styleSum = styleEntries.sumOf { it.averageScore ?: 0.0 }
         val penaltySum = penaltyEntries.sumOf { it.averageScore ?: 0.0 }
-        val totalSum = dtSum + styleSum + penaltySum
+        val totalSum = dtSum + styleSum - penaltySum
 
         return RawTeamForm(
             teamName = teamForm.teamName,
@@ -110,7 +110,7 @@ object TeamFormToRawTeamFormConverter {
                     }.sum()
                 }
                 else -> {
-                    val score = calculateAverage(entry.results) ?: 0.0
+                    val score = if (entry.noElement) 0.0 else calculateAverage(entry.results) ?: 0.0
                     if (!isInsideScoringGroup) {
                         val prefix = when (nestingLevel) {
                             0 -> "${entry.entry.sortIndex + 1}."

@@ -6,13 +6,6 @@ import odyseja.odysejapka.city.CityEntity
 import odyseja.odysejapka.city.CreateCityRequest
 import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.form.FormController
-import odyseja.odysejapka.form.JudgeType
-import odyseja.odysejapka.form.LongTermFormEntry
-import odyseja.odysejapka.form.StyleFormEntry
-import odyseja.odysejapka.form.PenaltyFormEntry
-import odyseja.odysejapka.form.PerformanceResultsRequest
-import odyseja.odysejapka.form.FormData
-import odyseja.odysejapka.form.JudgeTeam
 import odyseja.odysejapka.roles.Role
 import odyseja.odysejapka.spontan.SpontanController
 import odyseja.odysejapka.timetable.Performance
@@ -77,54 +70,6 @@ class OdysejaDsl {
 
     val PROBLEM_ID = 1
 
-    fun setForm(
-        problem: Int = PROBLEM_ID,
-        dt: List<LongTermFormEntry>,
-        style: List<StyleFormEntry>,
-        penalty: List<PenaltyFormEntry>
-    ) {
-        formClient.setFormData(problem, FormData(dt, style, penalty))
-    }
-
-    fun form(problem: Int = PROBLEM_ID) = formClient.getFormData(problem)
-
-    fun seedDefault(): Unit = setForm(
-        dt = listOf(
-            LongTermFormEntry(
-                id = null, name = "DT", type = LongTermFormEntry.EntryType.SCORING,
-                scoring = LongTermFormEntry.ScoringData(
-                    scoringType = LongTermFormEntry.ScoringType.SUBJECTIVE,
-                    noElementEnabled = false
-                )
-            )
-        ),
-        style = listOf(
-            StyleFormEntry(
-                id = null, name = "Style"
-            )
-        ),
-        penalty = listOf(
-            PenaltyFormEntry(
-                name = "Penalty",
-            )
-        )
-    )
-
-    fun seedDefaultFormWithIds(): Triple<Long, Long, Long> {
-        seedDefault()
-        val entries = form()
-        val dtId = entries.dtEntries.first().id!!
-        val styleId = entries.styleEntries.first().id!!
-        val penaltyId = entries.penaltyEntries.first().id!!
-        return Triple(dtId, styleId, penaltyId)
-    }
-
-    fun setJudgeTeams(judgeTeams: List<JudgeTeam>, problem: Int = PROBLEM_ID) {
-        formClient.setJudgeTeams(problem, judgeTeams)
-    }
-
-    fun getJudgeTeams(problem: Int = PROBLEM_ID) = formClient.getJudgeTeams(problem)
-
     fun createCity(name: String, level: KonkursLevel = KonkursLevel.FINAL): CityEntity {
         return cityClient.saveCity(CreateCityRequest(name, level))
     }
@@ -176,20 +121,6 @@ class OdysejaDsl {
         )
         return timeTableClient.addPerformance(perf).id
     }
-
-    fun getTeamResults(performanceId: Int) = formClient.getTeamResults(performanceId, null)
-
-    fun setTeamResults(performanceId: Int, results: List<PerformanceResultsRequest.PerformanceResult>) {
-        formClient.setTeamResults(performanceId, PerformanceResultsRequest(results), null)
-    }
-
-    fun performanceResult(entryId: Long, result: Long, judge: Int = 1, judgeType: JudgeType = JudgeType.DT_A) =
-        PerformanceResultsRequest.PerformanceResult(
-            entryId = entryId,
-            judgeType = judgeType,
-            judge = judge,
-            result = result
-        )
 
     fun mockCsv(
         performanceDay: Any = "sobota",
