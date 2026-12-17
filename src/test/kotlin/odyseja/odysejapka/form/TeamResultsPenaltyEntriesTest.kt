@@ -79,5 +79,27 @@ class TeamResultsPenaltyEntriesTest : OdysejaDsl() {
         Assertions.assertThat(overtimePenalty).isNotNull
         Assertions.assertThat(overtimePenalty!!.result).isEqualTo(4)
     }
+
+    @Test
+    fun `should not assign more than 30 overtime points`() {
+        val city = createCity("Maksymilianów")
+        val form = form(3)
+        setForm(3, listOf(), listOf(), form.penaltyEntries)
+
+        val performance = createPerformance(city.id, problem = 3)
+        val results = PerformanceResultsRequest(listOf(),
+            performanceTime = TeamForm.PerformanceTime(10, 0)
+        )
+        formClient.setTeamResults(performance, results, null)
+        val retrievedResults = getTeamResults(performance)
+        Assertions.assertThat(retrievedResults.penaltyEntries).isNotEmpty
+
+        val overtimePenalty = retrievedResults.penaltyEntries.find {
+            it.entry.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME
+        }
+        Assertions.assertThat(overtimePenalty).isNotNull
+        Assertions.assertThat(overtimePenalty?.result).isNotEqualTo(60)
+        Assertions.assertThat(overtimePenalty?.result).isEqualTo(30)
+    }
 }
 

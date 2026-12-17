@@ -5,6 +5,7 @@ import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.timetable.PerformanceService
 import org.springframework.stereotype.Service
 import kotlin.math.ceil
+import kotlin.math.min
 
 @Service
 class TeamFormService(
@@ -198,12 +199,12 @@ class TeamFormService(
         )
     }
 
-    private fun calculateOvertimePenaltyValue(performanceTime: Int, overtimeData: PenaltyFormEntry.OvertimeData): Long {
+private fun calculateOvertimePenaltyValue(performanceTime: Int, overtimeData: PenaltyFormEntry.OvertimeData): Long? {
         val maxDurationInSeconds = 480
         if (performanceTime > maxDurationInSeconds) {
             val penalty = overtimeData.points * ceil(((performanceTime - maxDurationInSeconds) / overtimeData.seconds))
-            return penalty.toLong()
-        } else return 0
+            return min(penalty.toLong(), 30L) // Maksymalna wartość kary w punktacji to zawsze 30 punktów
+        } else return null
     }
 
     private fun setOvertimePenalty(entry: PenaltyFormEntry, performanceTime: Int, comment: String?): TeamForm.PenaltyTeamFormEntry {
