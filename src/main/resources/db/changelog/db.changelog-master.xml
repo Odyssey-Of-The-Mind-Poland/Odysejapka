@@ -24,5 +24,6 @@
     <include file="db/changelog/024-form-submission-format.xml"/>
     <include file="db/changelog/025-drop-score-snapshot.xml"/>
     <include file="db/changelog/026-performance-time-columns.xml"/>
+    <include file="db/changelog/027-problem-form-drop-legacy-judge-teams.xml"/>
 
 </databaseChangeLog>

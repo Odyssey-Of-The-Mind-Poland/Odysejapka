@@ -34,6 +34,15 @@ class ProblemFormJsonTest {
     """
 
     @Test
+    fun `ignores legacy top-level fields such as judge teams`() {
+        val form = mapper.readValue<ProblemForm>(
+            """{"dtEntries": [], "styleEntries": [], "penaltyEntries": [], "bigJudgesTeam": [0, 52], "smallJudgesTeam": [2]}"""
+        )
+
+        assertThat(form).isEqualTo(ProblemForm())
+    }
+
+    @Test
     fun `reads forms saved in the old format`() {
         val form = mapper.readValue<ProblemForm>(oldFormJson)
 

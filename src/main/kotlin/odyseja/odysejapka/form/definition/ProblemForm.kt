@@ -12,6 +12,7 @@ import kotlin.math.min
  *
  * Entries without an id are new; [ProblemFormService] assigns ids when the form is saved.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 data class ProblemForm(
     val dtEntries: List<DtEntry> = emptyList(),
     val styleEntries: List<StyleEntry> = emptyList(),

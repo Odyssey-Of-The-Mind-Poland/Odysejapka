@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="027-problem-form-drop-legacy-judge-teams" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="problem_form"/>
+        </preConditions>
+        <comment>Old forms stored the judge teams inside the form JSON (bigJudgesTeam, smallJudgesTeam). The field
+            no longer exists in ProblemForm, so reading such a row failed with UnrecognizedPropertyException.
+            Judge teams live in the judge_teams table now.</comment>
+        <sql>
+            UPDATE problem_form
+            SET form_data = form_data - 'bigJudgesTeam' - 'smallJudgesTeam'
+            WHERE jsonb_exists_any(form_data, array['bigJudgesTeam', 'smallJudgesTeam']);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
