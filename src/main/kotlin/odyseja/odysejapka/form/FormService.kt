@@ -9,8 +9,7 @@ class FormService(
     private val teamFormService: TeamFormService,
     private val teamResultService: TeamResultService,
     private val formValidationService: FormValidationService,
-    private val formAnomalyService: FormAnomalyService,
-    private val judgeTeamService: JudgeTeamService,
+    private val formAnomalyService: FormAnomalyService
 ) {
 
     @Transactional
@@ -25,11 +24,12 @@ class FormService(
 
     fun getFormData(problem: Int): FormData {
         val entity = problemFormService.findByProblem(problem)
-        val form = entity.form ?: FormData(
+        var form = entity.form ?: FormData(
             dtEntries = emptyList(),
             styleEntries = emptyList(),
             penaltyEntries = emptyList()
         )
+        form = problemFormService.ensureOvertimePenaltyEntryExists(form, problem)
 
         return form
     }

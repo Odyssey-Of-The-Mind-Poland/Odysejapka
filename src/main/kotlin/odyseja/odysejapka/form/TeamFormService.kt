@@ -4,6 +4,8 @@ import jakarta.persistence.EntityNotFoundException
 import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.timetable.PerformanceService
 import org.springframework.stereotype.Service
+import kotlin.math.ceil
+import kotlin.math.min
 
 @Service
 class TeamFormService(
@@ -27,7 +29,12 @@ class TeamFormService(
         val problem = performance.problemEntity.id
         val city = performance.cityEntity
         val isFo = city.level == KonkursLevel.FINAL
-
+        val performanceAt = resultEntity.performanceAt ?: ""
+        val performanceTime = resultEntity.performanceTime
+            .let {
+                val splitTime = it?.split(":")?.map { it.toInt() } ?: listOf(0, 0)
+                TeamForm.PerformanceTime(splitTime[0], splitTime[1])
+            }
         val judgeCount = judgeTeamService.getJudgeCountByProblemAndCity(problem, city.id)
 
         val emptyForm = TeamForm(
@@ -37,8 +44,6 @@ class TeamFormService(
             problem = problem,
             age = performance.ageEntity.id,
             isFo = isFo,
-            performanceAt = "",
-            performanceTime = "",
             dtEntries = emptyList(),
             styleEntries = emptyList(),
             penaltyEntries = emptyList(),
@@ -52,11 +57,9 @@ class TeamFormService(
 
         val dtEntries = getDtResults(form.dtEntries, results, judgeCount)
         val styleEntries = getStyleResults(form.styleEntries, results, judgeCount)
-        val penaltyEntries = getPenaltyResults(form.penaltyEntries, results)
+        val penaltyEntries = getPenaltyResults(form.penaltyEntries, results, performanceTime.toSeconds())
         val weightHeldEntries = if (problem == 4) getWeightHeldResults(weightHeldResults) else emptyList()
 
-        val performanceAt = resultEntity.performanceAt ?: ""
-        val performanceTime = resultEntity.performanceTime ?: ""
 
         return TeamForm(
             performanceId = performanceId,
@@ -159,12 +162,16 @@ class TeamFormService(
     private fun getPenaltyResults(
         templateEntries: List<PenaltyFormEntry>,
         results: List<PerformanceResultsRequest.PerformanceResult>,
+        performanceTime: Int
     ): List<TeamForm.PenaltyTeamFormEntry> {
         return templateEntries.map { templateEntry ->
             val entryId = templateEntry.id ?: return@map null
 
             val penaltyResult = results
                 .firstOrNull { it.entryId == entryId }
+
+            if (templateEntry.penaltyType == PenaltyFormEntry.PenaltyType.OVERTIME)
+                return@map setOvertimePenalty(templateEntry, performanceTime, penaltyResult?.comment)
 
             val result = penaltyResult?.result
             val zeroBalsa = penaltyResult?.zeroBalsa
@@ -189,6 +196,27 @@ class TeamFormService(
                 entry = entry,
                 weights = weights
             )
+        )
+    }
+
+private fun calculateOvertimePenaltyValue(performanceTime: Int, overtimeData: PenaltyFormEntry.OvertimeData): Long? {
+        val maxDurationInSeconds = 480
+        if (performanceTime > maxDurationInSeconds) {
+            val penalty = overtimeData.points * ceil(((performanceTime - maxDurationInSeconds) / overtimeData.seconds))
+            return min(penalty.toLong(), 30L) // Maksymalna wartość kary w punktacji to zawsze 30 punktów
+        } else return null
+    }
+
+    private fun setOvertimePenalty(entry: PenaltyFormEntry, performanceTime: Int, comment: String?): TeamForm.PenaltyTeamFormEntry {
+        val overtimePenaltyValue = calculateOvertimePenaltyValue(
+            performanceTime,
+            entry.penaltyOvertime ?: PenaltyFormEntry.OvertimeData()
+        )
+        return TeamForm.PenaltyTeamFormEntry(
+            entry = entry,
+            result = overtimePenaltyValue,
+            zeroBalsa = false,
+            comment = comment
         )
     }
 }

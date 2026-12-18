@@ -4,7 +4,7 @@ data class PerformanceResultsRequest(
     val results: List<PerformanceResult>,
     val weightHeldResults: Map<Long, List<Double>>? = null,
     val performanceAt: String = "",
-    val performanceTime: String = ""
+    val performanceTime: TeamForm.PerformanceTime? = null
 ) {
     data class PerformanceResult(
         val entryId: Long,

@@ -60,4 +60,10 @@ class ProblemService(
         problemRepository.deleteById(problemId)
         changeService.updateVersion()
     }
+
+    fun getProblemType(problemId: Int): ProblemType {
+        if (problemId in arrayOf(1, 2, 4)) return ProblemType.TECHNICAL
+        if (problemId == 0) return ProblemType.PRIMARY
+        return ProblemType.ARTISTIC
+    }
 }

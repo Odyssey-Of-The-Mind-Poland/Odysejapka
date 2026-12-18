@@ -1,9 +1,11 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.problem.ProblemService
+import odyseja.odysejapka.problem.ProblemType
 import org.springframework.stereotype.Service
 
 @Service
-class FormValidationService {
+class FormValidationService(private val problemService: ProblemService) {
 
     companion object {
         const val PERFORMANCE_AT_ENTRY_ID = -1L
@@ -24,7 +26,7 @@ class FormValidationService {
     }
 
     private fun hasAnyValues(teamForm: TeamForm): Boolean {
-        if (teamForm.performanceAt.isNotBlank() || teamForm.performanceTime.isNotBlank()) return true
+        if (teamForm.performanceAt.isNotBlank() || teamForm.performanceTime.toSeconds() != 0) return true
         if (hasAnyDtValues(teamForm.dtEntries)) return true
         if (teamForm.styleEntries.any { entry -> entry.results.values.any { judgeMap -> judgeMap.values.any { it != null } } }) return true
         if (teamForm.penaltyEntries.any { it.result != null || it.zeroBalsa == true }) return true
@@ -43,6 +45,8 @@ class FormValidationService {
 
     private fun validatePerformanceFields(teamForm: TeamForm): List<ValidationFailure> {
         val failures = mutableListOf<ValidationFailure>()
+        val problemType = problemService.getProblemType(teamForm.problem)
+
         if (teamForm.performanceAt.isBlank()) {
             failures.add(
                 ValidationFailure(
@@ -52,7 +56,7 @@ class FormValidationService {
                 )
             )
         }
-        if (teamForm.performanceTime.isBlank()) {
+        if (teamForm.performanceTime.isZero()) {
             failures.add(
                 ValidationFailure(
                     entryId = PERFORMANCE_TIME_ENTRY_ID,
@@ -60,6 +64,29 @@ class FormValidationService {
                     message = "Czas trwania występu jest wymagany"
                 )
             )
+        }
+        if (teamForm.performanceTime.hasInvalidSeconds()) {
+            failures.add(
+                ValidationFailure(
+                    entryId = PERFORMANCE_TIME_ENTRY_ID,
+                    rule = "performance-seconds-invalid",
+                    message = "Należy wpisać poprawną liczbę sekund"
+                )
+            )
+        }
+        if (problemType == ProblemType.TECHNICAL && teamForm.performanceTime.isAbove(480)) {
+            failures.add(ValidationFailure(
+                entryId = PERFORMANCE_TIME_ENTRY_ID,
+                rule = "performance-duration-too-long",
+                message = "Problemy techniczne mogą trwać maksymalnie 8:00"
+            ))
+        }
+        if (problemType == ProblemType.ARTISTIC && teamForm.performanceTime.isAbove(540)) {
+            failures.add(ValidationFailure(
+                entryId = PERFORMANCE_TIME_ENTRY_ID,
+                rule = "performance-duration-too-long",
+                message = "Problemy humanistyczne mogą trwać maksymalnie 9:00"
+            ))
         }
         return failures
     }
@@ -99,6 +126,7 @@ class FormValidationService {
 
     /**
      * Rule: all-judges-required
+     *
      * All judges must have a value for each scoring entry.
      */
     private fun validateAllJudgesFilled(
@@ -129,6 +157,7 @@ class FormValidationService {
 
     /**
      * Rule: all-style-judges-required
+     *
      * All style judges must have a value for each style entry.
      */
     private fun validateStyleEntriesAllJudges(
@@ -158,6 +187,7 @@ class FormValidationService {
 
     /**
      * Rule: no-element-comment-required
+     *
      * When "Brak elementu" is checked, a comment is required.
      */
     private fun validateNoElementCommentRequired(
@@ -178,6 +208,7 @@ class FormValidationService {
 
     /**
      * Rule: objective-same-score
+     *
      * All judges must assign the same score for OBJECTIVE entries.
      */
     private fun validateObjectiveSameScore(
@@ -227,6 +258,7 @@ class FormValidationService {
 
     /**
      * Rule: penalty-comment-required
+     *
      * When a penalty value is set (non-zero), a comment is required.
      */
     private fun validatePenaltyCommentRequired(

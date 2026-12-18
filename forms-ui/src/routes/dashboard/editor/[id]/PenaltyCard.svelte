@@ -27,7 +27,7 @@
             Dodaj Karne
         </Button>
         <Button variant="outline" onclick={() => onAddEntry('penaltyEntries', 'PENALTY', 'ZERO_BALSA')}>
-            Dodaj Zero punktów za balse
+            Dodaj Zero punktów za balsę
         </Button>
     {/snippet}
 </FormCard>

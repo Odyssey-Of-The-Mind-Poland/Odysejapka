@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.security.test.context.support.WithMockUser
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
-class FormTeamResultsIsolationTest : OdysejaDsl() {
+class TeamResultsIsolationTest : OdysejaDsl() {
 
     @Test
     fun `should keep results isolated between cities and support different judge counts`() {

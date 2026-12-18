@@ -31,9 +31,10 @@ class TeamResultService(
         }
 
         entity.results = request
-        entity.approved = false
         entity.performanceAt = request.performanceAt.ifBlank { null }
-        entity.performanceTime = request.performanceTime.ifBlank { null }
+        entity.performanceTime = request.performanceTime?.toTimeString()
+
+        entity.approved = false
         teamResultRepository.save(entity)
         changeService.updateVersion()
     }

@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.security.test.context.support.WithMockUser
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
-class FormTeamResultsStyleEntriesTest : OdysejaDsl() {
+class TeamResultsStyleEntriesTest : OdysejaDsl() {
 
     @Test
     fun `should handle STYLE entries in form`() {

@@ -26,10 +26,11 @@ export type PenaltyFormEntry = {
     id: number | null;
     name: string;
     type: 'PENALTY';
-    penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | null;
+    penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME' | null;
     penaltyRange?: { min: number; max: number } | null;
     penaltyDiscrete?: { values: number[] } | null;
     penaltySingle?: { value: number } | null;
+    penaltyOvertime?: { points: number; seconds: number } | null
     entries: PenaltyFormEntry[];
     sortIndex: number;
 };
@@ -77,7 +78,7 @@ export type TeamForm = {
     age: number;
     isFo: boolean;
     performanceAt?: string;
-    performanceTime?: string;
+    performanceTime: PerformanceTime;
     dtEntries: DtTeamFormEntry[];
     styleEntries: Array<{
         entry: StyleFormEntry;
@@ -111,11 +112,17 @@ export type PerformanceResult = {
 };
 
 export type PerformanceResultsRequest = {
+    problem?: number;
     results: PerformanceResult[];
     weightHeldResults?: Record<number, number[]>;
     performanceAt?: string;
-    performanceTime?: string;
+    performanceTime?: PerformanceTime;
 };
+
+export type PerformanceTime = {
+    minutes: number;
+    seconds: number
+}
 
 /**
  * Converts a value to a number or returns null if invalid
@@ -283,10 +290,11 @@ export function buildResults(formData: TeamForm | null): PerformanceResultsReque
     const weightHeldResults = processWeightHeldEntries(formData.weightHeldEntries);
 
     return {
+        problem: formData.problem,
         results: [...dtResults, ...styleResults, ...penaltyResults],
         ...(weightHeldResults ? { weightHeldResults } : {}),
         performanceAt: String(formData.performanceAt ?? "").trim() || "",
-        performanceTime: String(formData.performanceTime ?? "").trim() || ""
+        performanceTime: formData.performanceTime
     };
 }
 
