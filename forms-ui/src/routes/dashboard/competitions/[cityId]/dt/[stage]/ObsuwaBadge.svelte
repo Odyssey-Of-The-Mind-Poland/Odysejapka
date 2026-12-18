@@ -1,10 +1,10 @@
 <script lang="ts">
     import {Badge} from "$lib/components/ui/badge/index.js";
 
-    const { expectedTime, actualTime } = $props<{
+    const { expectedTime, actualTime }: {
         expectedTime: string;
         actualTime: string | null;
-    }>();
+    } = $props();
 
     function parseTime(time: string): number | null {
         const match = time.match(/^(\d{1,2}):(\d{2})$/);

@@ -14,9 +14,11 @@
         category: 'dtEntries' | 'styleEntries' | 'penaltyEntries';
         children: Snippet<[{ item: FormEntryType; index: number; items: FormEntryType[] }]>;
         addButtons: Snippet<[]>;
+        /** Rendered below the entries, outside drag and drop. */
+        footer?: Snippet<[]>;
     }
 
-    let {title, entries, form = $bindable(), category, children, addButtons}: Props = $props();
+    let {title, entries, form = $bindable(), category, children, addButtons, footer}: Props = $props();
     let isOpen = $state(true);
     let items = $state(entries ?? []);
 
@@ -52,6 +54,7 @@
                         {@render children({ item, index, items })}
                     {/each}
                 </div>
+                {@render footer?.()}
                 <div class="flex gap-2 flex-wrap">
                     {@render addButtons()}
                 </div>

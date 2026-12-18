@@ -2,7 +2,11 @@ export type FormData = {
 	dtEntries: FormEntryType[];
 	styleEntries: FormEntryType[];
 	penaltyEntries: FormEntryType[];
+	/** Penalty for exceeding the regular performance time; set for artistic problems only. */
+	overtime?: OvertimeData | null;
 };
+
+export type PenaltyType = 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
 
 export type JudgeTeam = {
 	problem: number;
@@ -24,7 +28,7 @@ export type FormEntryType = {
 	scoring?: ScoringData | null;
 	scoringGroup?: ScoringGroupData | null;
 	styleType?: 'PREDEFINED' | 'FREE_TEAM_CHOICE';
-	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | null;
+	penaltyType?: PenaltyType | null;
 	penaltyRange?: RangeData | null;
 	penaltyDiscrete?: DiscreteData | null;
 	penaltySingle?: SingleData | null;
@@ -34,7 +38,7 @@ export type FormEntryType = {
 
 export function defaultEntry(
 	type: 'SCORING' | 'SECTION' | 'SCORING_GROUP' | 'STYLE' | 'PENALTY',
-	penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA'
+	penaltyType?: PenaltyType
 ): FormEntryType {
 	return {
 		id: null,
@@ -113,6 +117,11 @@ export type DiscreteData = {
 export type SingleData = {
 	value: number;
 };
+
+export type OvertimeData = {
+	points: number;
+	seconds: number;
+}
 
 export type City = {
 	id: number;

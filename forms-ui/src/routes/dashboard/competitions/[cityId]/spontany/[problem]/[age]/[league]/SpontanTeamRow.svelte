@@ -34,7 +34,7 @@
 		type,
 		manualFields = [],
 		savedSnapshot
-	} = $props<{
+	}: {
 		verbalEntries: VerbalEntryForm[];
 		manualJudgeEntries: ManualJudgeEntryForm[];
 		manualEntries: Record<string, number>;
@@ -45,7 +45,7 @@
 		type: SpontanType;
 		manualFields?: SpontanFieldDef[];
 		savedSnapshot: string;
-	}>();
+	} = $props();
 
 	let isDirty = $derived(
 		JSON.stringify({ v: verbalEntries, mj: manualJudgeEntries, m: manualEntries }) !== savedSnapshot

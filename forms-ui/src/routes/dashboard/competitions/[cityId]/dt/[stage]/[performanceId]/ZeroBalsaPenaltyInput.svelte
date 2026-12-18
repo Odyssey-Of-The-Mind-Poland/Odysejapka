@@ -1,10 +1,10 @@
 <script lang="ts">
     import { Checkbox } from "$lib/components/ui/checkbox/index.js";
 
-    let {checked = $bindable(), disabled = false} = $props<{
+    let {checked = $bindable(), disabled = false}: {
         checked?: boolean;
         disabled?: boolean;
-    }>();
+    } = $props();
 </script>
 
 <div class="flex flex-col gap-1">

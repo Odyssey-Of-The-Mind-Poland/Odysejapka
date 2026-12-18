@@ -1,7 +1,8 @@
 package odyseja.odysejapka.dashboard
 
-import odyseja.odysejapka.form.FormState
-import odyseja.odysejapka.form.TeamResultEntity
+import odyseja.odysejapka.form.sheet.SheetSummary
+import odyseja.odysejapka.form.submission.FormState
+import odyseja.odysejapka.form.submission.TeamResultEntity
 import odyseja.odysejapka.spontan.SpontanResultEntity
 import odyseja.odysejapka.timetable.Performance
 import odyseja.odysejapka.timetable.PerformanceGroup
@@ -28,8 +29,14 @@ data class TeamListPerformance(
     val ranatra: Boolean = false,
 ) {
     companion object {
-        fun from(performance: Performance, teamResult: TeamResultEntity?, spontanResult: SpontanResultEntity? = null): TeamListPerformance {
-            val state = teamResult?.formState ?: FormState.NOT_SCORED
+        fun from(
+            performance: Performance,
+            teamResult: TeamResultEntity?,
+            sheet: SheetSummary?,
+            spontanResult: SpontanResultEntity? = null
+        ): TeamListPerformance {
+            val state = sheet?.state ?: FormState.NOT_SCORED
+            val scores = sheet?.scores
             return TeamListPerformance(
                 id = performance.id,
                 city = performance.city,
@@ -43,12 +50,12 @@ data class TeamListPerformance(
                 actualPerformanceAt = teamResult?.performanceAt,
                 formState = state.name,
                 formStateLabel = state.label,
-                rawDt = teamResult?.rawDt,
-                rawStyle = teamResult?.rawStyle,
-                rawPenalty = teamResult?.rawPenalty,
-                rawWeight = teamResult?.rawWeight,
+                rawDt = scores?.dt,
+                rawStyle = scores?.style,
+                rawPenalty = scores?.penalty,
+                rawWeight = scores?.weight,
                 rawSpontan = spontanResult?.rawSpontan,
-                rawTotal = teamResult?.rawTotal,
+                rawTotal = scores?.total,
                 ranatra = teamResult?.ranatra ?: false,
             )
         }

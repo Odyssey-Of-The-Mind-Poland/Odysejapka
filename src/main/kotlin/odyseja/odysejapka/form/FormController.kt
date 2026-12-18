@@ -2,6 +2,21 @@ package odyseja.odysejapka.form
 
 import odyseja.odysejapka.dashboard.PerformanceAccessService
 import odyseja.odysejapka.dashboard.UserAccessService
+import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.JudgeTeam
+import odyseja.odysejapka.form.definition.JudgeTeamService
+import odyseja.odysejapka.form.definition.ObjectiveBucketDto
+import odyseja.odysejapka.form.definition.ObjectiveBuckets
+import odyseja.odysejapka.form.definition.ProblemForm
+import odyseja.odysejapka.form.definition.ProblemFormService
+import odyseja.odysejapka.form.definition.SubjectiveRangeDto
+import odyseja.odysejapka.form.definition.SubjectiveRanges
+import odyseja.odysejapka.form.definition.toBucketsResponse
+import odyseja.odysejapka.form.definition.toRangesResponse
+import odyseja.odysejapka.form.pdf.TeamSheetPdfService
+import odyseja.odysejapka.form.sheet.TeamSheetService
+import odyseja.odysejapka.form.sheet.TeamSheetView
+import odyseja.odysejapka.form.submission.SubmissionRequest
 import odyseja.odysejapka.timetable.PerformanceService
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
@@ -21,9 +36,10 @@ import org.springframework.web.server.ResponseStatusException
 @RestController
 @RequestMapping("/api/v1/form")
 class FormController(
-    private val formService: FormService,
+    private val problemFormService: ProblemFormService,
     private val judgeTeamService: JudgeTeamService,
-    private val teamFormPdfGeneratorService: TeamFormPdfGeneratorService,
+    private val teamSheetService: TeamSheetService,
+    private val teamSheetPdfService: TeamSheetPdfService,
     private val performanceAccessService: PerformanceAccessService,
     private val userAccessService: UserAccessService,
     private val performanceService: PerformanceService
@@ -31,14 +47,14 @@ class FormController(
 
     @PreAuthorize("hasAuthority('ROLE_ADMINISTRATOR')")
     @PutMapping("/{problem}")
-    fun setFormData(@PathVariable problem: Int, @RequestBody formData: FormData) {
-        formService.setFormData(problem, formData)
+    fun setFormData(@PathVariable problem: Int, @RequestBody form: ProblemForm) {
+        problemFormService.setForm(problem, form)
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMINISTRATOR')")
     @GetMapping("/{problem}")
-    fun getFormData(@PathVariable problem: Int): FormData {
-        return formService.getFormData(problem)
+    fun getFormData(@PathVariable problem: Int): ProblemForm {
+        return problemFormService.getForm(problem)
     }
 
     @GetMapping("/{problem}/judge-count")
@@ -61,20 +77,20 @@ class FormController(
     @PutMapping("/{performanceId}/result")
     fun setTeamResults(
         @PathVariable performanceId: Int,
-        @RequestBody result: PerformanceResultsRequest,
+        @RequestBody request: SubmissionRequest,
         @AuthenticationPrincipal principal: Any?
     ) {
         performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        formService.setTeamResults(performanceId, result)
+        teamSheetService.submit(performanceId, request)
     }
 
     @GetMapping("/{performanceId}/result")
     fun getTeamResults(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
-    ): TeamForm {
+    ): TeamSheetView {
         performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        return formService.getTeamForm(performanceId)
+        return teamSheetService.get(performanceId)
     }
 
     @GetMapping("/subjective-ranges")
@@ -92,13 +108,8 @@ class FormController(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
     ) {
-        performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        val performance = performanceService.getPerformanceEntity(performanceId)
-        val problem = performance.problemEntity.id
-        if (!userAccessService.isAdmin() && !userAccessService.isKapitanForProblem(problem)) {
-            throw ResponseStatusException(HttpStatus.FORBIDDEN)
-        }
-        formService.approveForm(performanceId)
+        checkCanApprove(performanceId, principal)
+        teamSheetService.approve(performanceId)
     }
 
     @PutMapping("/{performanceId}/ranatra")
@@ -106,13 +117,8 @@ class FormController(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
     ): Map<String, Boolean> {
-        performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        val performance = performanceService.getPerformanceEntity(performanceId)
-        val problem = performance.problemEntity.id
-        if (!userAccessService.isAdmin() && !userAccessService.isKapitanForProblem(problem)) {
-            throw ResponseStatusException(HttpStatus.FORBIDDEN)
-        }
-        val newValue = formService.toggleRanatra(performanceId)
+        checkCanApprove(performanceId, principal)
+        val newValue = teamSheetService.toggleRanatra(performanceId)
         return mapOf("ranatra" to newValue)
     }
 
@@ -120,43 +126,36 @@ class FormController(
     fun getTeamFormPdf(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
-    ): ResponseEntity<ByteArray> {
-        performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        val teamForm = formService.getTeamForm(performanceId)
-        if (!teamForm.approved) throw ResponseStatusException(HttpStatus.CONFLICT, "Form not approved")
-        val pdfBytes = teamFormPdfGeneratorService.generatePdf(performanceId)
-        return ResponseEntity.ok()
-            .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"team-form-${performanceId}.pdf\"")
-            .contentType(MediaType.APPLICATION_PDF)
-            .body(pdfBytes)
-    }
+    ): ResponseEntity<ByteArray> = pdf(performanceId, principal, english = false, disposition = "inline")
 
     @GetMapping("/{performanceId}/preview/pdf/english")
     fun getTeamFormPdfEnglish(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
-    ): ResponseEntity<ByteArray> {
-        performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        val teamForm = formService.getTeamForm(performanceId)
-        if (!teamForm.approved) throw ResponseStatusException(HttpStatus.CONFLICT, "Form not approved")
-        val pdfBytes = teamFormPdfGeneratorService.generatePdf(performanceId, english = true)
-        return ResponseEntity.ok()
-            .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"team-form-${performanceId}-en.pdf\"")
-            .contentType(MediaType.APPLICATION_PDF)
-            .body(pdfBytes)
-    }
+    ): ResponseEntity<ByteArray> = pdf(performanceId, principal, english = true, disposition = "inline")
 
     @GetMapping("/{performanceId}/preview/pdf/download")
     fun downloadTeamFormPdf(
         @PathVariable performanceId: Int,
         @AuthenticationPrincipal principal: Any?
-    ): ResponseEntity<ByteArray> {
+    ): ResponseEntity<ByteArray> = pdf(performanceId, principal, english = false, disposition = "attachment")
+
+    private fun checkCanApprove(performanceId: Int, principal: Any?) {
         performanceAccessService.checkAccessByPrincipal(performanceId, principal)
-        val teamForm = formService.getTeamForm(performanceId)
-        if (!teamForm.approved) throw ResponseStatusException(HttpStatus.CONFLICT, "Form not approved")
-        val pdfBytes = teamFormPdfGeneratorService.generatePdf(performanceId)
+        val problem = performanceService.getPerformanceEntity(performanceId).problemEntity.id
+        if (!userAccessService.isAdmin() && !userAccessService.isKapitanForProblem(problem)) {
+            throw ResponseStatusException(HttpStatus.FORBIDDEN)
+        }
+    }
+
+    private fun pdf(performanceId: Int, principal: Any?, english: Boolean, disposition: String): ResponseEntity<ByteArray> {
+        performanceAccessService.checkAccessByPrincipal(performanceId, principal)
+        val view = teamSheetService.get(performanceId)
+        if (!view.approved) throw ResponseStatusException(HttpStatus.CONFLICT, "Form not approved")
+        val pdfBytes = teamSheetPdfService.generatePdf(view.sheet, english)
+        val fileName = if (english) "team-form-$performanceId-en.pdf" else "team-form-$performanceId.pdf"
         return ResponseEntity.ok()
-            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"team-form-${performanceId}.pdf\"")
+            .header(HttpHeaders.CONTENT_DISPOSITION, "$disposition; filename=\"$fileName\"")
             .contentType(MediaType.APPLICATION_PDF)
             .body(pdfBytes)
     }

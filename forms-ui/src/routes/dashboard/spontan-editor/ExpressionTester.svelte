@@ -8,9 +8,9 @@
 		result: number | null;
 	};
 
-	const { expresion = $bindable() } = $props<{
+	const { expresion = $bindable() }: {
 		expresion: string | undefined;
-	}>();
+	} = $props();
 
 	let value = $state(0);
 

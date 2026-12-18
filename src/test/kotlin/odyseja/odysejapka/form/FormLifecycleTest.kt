@@ -1,5 +1,7 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.form.sheet.SheetSummary
+import odyseja.odysejapka.form.submission.FormState
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -29,7 +31,7 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit {
             performanceAt = ""
-            performanceTime = ""
+            performanceTime = null
         }
 
         assertThat(team.state).isEqualTo(FormState.NOT_SCORED)
@@ -51,7 +53,7 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit {
             performanceAt = ""
-            performanceTime = ""
+            performanceTime = null
         }
 
         assertThat(team.state).isEqualTo(FormState.NOT_SCORED)
@@ -64,7 +66,7 @@ class FormLifecycleTest : FormTestBase() {
         team.submit { scoreEverything() }
 
         assertThat(team.state).isEqualTo(FormState.SCORED)
-        assertThat(team.sheet().anomalies).isEmpty()
+        assertThat(team.view().anomalies()).isEmpty()
     }
 
     @Test
@@ -88,7 +90,7 @@ class FormLifecycleTest : FormTestBase() {
             noElement("Pomiar", comment = "Nie było")
         }
 
-        assertThat(team.sheet().anomalies()).containsExactly("Pomiar" to "no-element-selected")
+        assertThat(team.view().anomalies()).containsExactly("Pomiar" to "no-element-selected")
         assertThat(team.state).isEqualTo(FormState.ANOMALY)
     }
 
@@ -102,7 +104,7 @@ class FormLifecycleTest : FormTestBase() {
             zeroBalsa("Zero balsy", comment = "Rozpadła się")
         }
 
-        assertThat(team.sheet().anomalies()).containsExactlyInAnyOrder(
+        assertThat(team.view().anomalies()).containsExactlyInAnyOrder(
             "Spóźnienie" to "penalty-points-given",
             "Zero balsy" to "penalty-points-given"
         )
@@ -118,8 +120,8 @@ class FormLifecycleTest : FormTestBase() {
             penalty("Spóźnienie", 2)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Spóźnienie" to "penalty-comment-required")
-        assertThat(team.sheet().anomalies()).containsExactly("Spóźnienie" to "penalty-points-given")
+        assertThat(team.view().errors()).containsExactly("Spóźnienie" to "penalty-comment-required")
+        assertThat(team.view().anomalies()).containsExactly("Spóźnienie" to "penalty-points-given")
         assertThat(team.state).isEqualTo(FormState.ERROR)
     }
 
@@ -131,11 +133,11 @@ class FormLifecycleTest : FormTestBase() {
         team.approve()
 
         assertThat(team.state).isEqualTo(FormState.APPROVED)
-        assertThat(team.sheet().approved).isTrue()
+        assertThat(team.view().approved).isTrue()
     }
 
     @Test
-    fun `approving stores raw scores`() {
+    fun `scores are computed from the submission`() {
         val city = city()
         judges(city, dtA = 2, style = 2)
         val team = team(city)
@@ -146,31 +148,27 @@ class FormLifecycleTest : FormTestBase() {
             penalty("Spóźnienie", 2, comment = "Spóźnili się")
         }
 
-        team.approve()
-
-        val stored = team.stored()
-        assertThat(stored.rawDt).isEqualTo(12.5)
-        assertThat(stored.rawStyle).isEqualTo(3.5)
-        assertThat(stored.rawPenalty).isEqualTo(2.0)
-        assertThat(stored.rawTotal).isEqualTo(14.0)
-        assertThat(stored.rawWeight).isNull()
+        val scores = team.summary().scores!!
+        assertThat(scores.dt).isEqualTo(12.5)
+        assertThat(scores.style).isEqualTo(3.5)
+        assertThat(scores.penalty).isEqualTo(2.0)
+        assertThat(scores.total).isEqualTo(14.0)
+        assertThat(scores.weight).isNull()
     }
 
     @Test
-    fun `no element scores zero in raw scores`() {
+    fun `no element scores zero`() {
         val team = team()
         team.submit {
             scoreEverything()
             noElement("Pomiar", comment = "Nie było")
         }
 
-        team.approve()
-
-        assertThat(team.stored().rawDt).isEqualTo(8.0)
+        assertThat(team.summary().scores!!.dt).isEqualTo(8.0)
     }
 
     @Test
-    fun `weight held is kept apart from raw DT and total`() {
+    fun `weight held is kept apart from DT and total`() {
         defineForm(problem = 4) { subjective("Konstrukcja") }
         val team = team(problem = 4)
         team.submit {
@@ -178,26 +176,66 @@ class FormLifecycleTest : FormTestBase() {
             weightsHeld(2.5, 5.0)
         }
 
-        team.approve()
-
-        val stored = team.stored()
-        assertThat(stored.rawWeight).isEqualTo(7.5)
-        assertThat(stored.rawDt).isEqualTo(5.0)
-        assertThat(stored.rawTotal).isEqualTo(5.0)
+        val scores = team.summary().scores!!
+        assertThat(scores.weight).isEqualTo(7.5)
+        assertThat(scores.dt).isEqualTo(5.0)
+        assertThat(scores.total).isEqualTo(5.0)
     }
 
     @Test
-    fun `approving a problem 4 form stores total weight held`() {
-        defineForm(problem = 4) { subjective("Konstrukcja") }
-        val team = team(problem = 4)
-        team.submit {
-            dtA("Konstrukcja", 5)
-            weightsHeld(2.5, 5.0, 10.0)
-        }
+    fun `nothing entered has no scores`() {
+        val team = team()
+        team.submit { performanceAt = ""; performanceTime = null }
 
+        assertThat(team.summary()).isEqualTo(SheetSummary(scores = null, state = FormState.NOT_SCORED))
+    }
+
+    @Test
+    fun `unapproved sheets count with their current scores`() {
+        val team = team()
+        team.submit { scoreEverything() }
         team.approve()
 
-        assertThat(team.stored().rawWeight).isEqualTo(17.5)
+        team.submit {
+            scoreEverything()
+            dtA("Kreatywność", 1)
+        }
+
+        assertThat(team.summary().state).isEqualTo(FormState.SCORED)
+        assertThat(team.summary().scores!!.dt).isEqualTo(team.sheet().scores.dt)
+    }
+
+    @Test
+    fun `changing the form definition changes the scores`() {
+        val team = team()
+        team.submit { scoreEverything() }
+        team.approve()
+        val before = team.summary().scores!!.dt
+
+        defineForm {
+            subjective("Kreatywność", id = getForm().idOf("Kreatywność"))
+        }
+
+        assertThat(team.summary().scores!!.dt).isLessThan(before)
+    }
+
+    @Test
+    fun `summaries of many teams`() {
+        val city = city()
+        val first = team(city)
+        val second = team(city)
+        val untouched = team(city)
+        first.submit { scoreEverything() }
+        second.submit {
+            scoreEverything()
+            penalty("Spóźnienie", 2, comment = "Spóźnili się")
+        }
+
+        val summaries = teamSheetService.summaries(listOf(first.performanceId, second.performanceId, untouched.performanceId))
+
+        assertThat(summaries.getValue(second.performanceId).scores!!.total)
+            .isEqualTo(summaries.getValue(first.performanceId).scores!!.total - 2.0)
+        assertThat(summaries.getValue(untouched.performanceId).scores).isNull()
     }
 
     @Test
@@ -208,7 +246,7 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit { scoreEverything() }
 
-        assertThat(team.sheet().approved).isFalse()
+        assertThat(team.view().approved).isFalse()
         assertThat(team.state).isEqualTo(FormState.SCORED)
     }
 
@@ -225,10 +263,10 @@ class FormLifecycleTest : FormTestBase() {
         val team = team()
 
         assertThat(team.toggleRanatra()).isTrue()
-        assertThat(team.sheet().ranatra).isTrue()
+        assertThat(team.view().ranatra).isTrue()
 
         assertThat(team.toggleRanatra()).isFalse()
-        assertThat(team.sheet().ranatra).isFalse()
+        assertThat(team.view().ranatra).isFalse()
     }
 
     @Test
@@ -238,6 +276,6 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit { scoreEverything() }
 
-        assertThat(team.sheet().ranatra).isTrue()
+        assertThat(team.view().ranatra).isTrue()
     }
 }

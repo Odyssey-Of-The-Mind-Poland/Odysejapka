@@ -1,6 +1,6 @@
 <script lang="ts">
     import * as Input from "$lib/components/ui/input/index.js";
-    import type {TeamForm, ValidationFailure, Anomaly} from "$lib/utils/form-results";
+    import {issuesOf, type Issue, type PenaltySheetEntry} from "$lib/utils/form-results";
     import RangePenaltyInput from "./RangePenaltyInput.svelte";
     import DiscretePenaltyInput from "./DiscretePenaltyInput.svelte";
     import SinglePenaltyInput from "./SinglePenaltyInput.svelte";
@@ -10,31 +10,25 @@
 
     let {
         penaltyEntry = $bindable(),
-        validationErrors = [],
-        anomalies = [],
-    } = $props<{
-        penaltyEntry: TeamForm['penaltyEntries'][0];
-        validationErrors?: ValidationFailure[];
-        anomalies?: Anomaly[];
-    }>();
+        issues = [],
+    }: {
+        penaltyEntry: PenaltySheetEntry;
+        issues?: Issue[];
+    } = $props();
 
-    let entryErrors = $derived(
-        validationErrors.filter((e: ValidationFailure) => e.entryId === penaltyEntry.entry.id)
-    );
+    let entryErrors = $derived(issuesOf(issues, penaltyEntry.entry.id, 'ERROR'));
     let hasError = $derived(entryErrors.length > 0);
 
-    let entryAnomalies = $derived(
-        anomalies.filter((a: Anomaly) => a.entryId === penaltyEntry.entry.id)
-    );
+    let entryAnomalies = $derived(issuesOf(issues, penaltyEntry.entry.id, 'ANOMALY'));
     let hasAnomaly = $derived(entryAnomalies.length > 0);
 
     const isCommentEnabled = $derived.by(() => {
         if (penaltyEntry.entry.penaltyType === 'ZERO_BALSA') {
             return penaltyEntry.zeroBalsa === true;
         }
-        const numValue = typeof penaltyEntry.result === 'number'
-            ? penaltyEntry.result
-            : (penaltyEntry.result ? Number(penaltyEntry.result) : 0);
+        const numValue = typeof penaltyEntry.points === 'number'
+            ? penaltyEntry.points
+            : (penaltyEntry.points ? Number(penaltyEntry.points) : 0);
         return numValue > 0;
     });
 
@@ -47,24 +41,24 @@
     <div class="min-w-0 lg:flex-1">
         <div class="flex items-start gap-2">
             <span class="text-xs text-muted-foreground font-mono tabular-nums shrink-0 pt-0.5">
-                {penaltyEntry.entry.sortIndex}.
+                {penaltyEntry.entry.sortIndex + 1}.
             </span>
             <div class="flex flex-col gap-0.5">
                 <span class="text-sm font-medium text-foreground">
                     {penaltyEntry.entry.name}
                 </span>
-                {#if hasError}
+                {#each entryErrors as error (error.rule)}
                     <div class="flex items-center gap-1">
                         <CircleAlertIcon class="size-3 text-destructive shrink-0" />
-                        <span class="text-xs text-destructive">{entryErrors[0].message}</span>
+                        <span class="text-xs text-destructive">{error.message}</span>
                     </div>
-                {/if}
-                {#if hasAnomaly}
+                {/each}
+                {#each entryAnomalies as anomaly (anomaly.rule)}
                     <div class="flex items-center gap-1">
                         <TriangleAlertIcon class="size-3 text-amber-600 shrink-0" />
-                        <span class="text-xs text-amber-600">{entryAnomalies[0].message}</span>
+                        <span class="text-xs text-amber-600">{anomaly.message}</span>
                     </div>
-                {/if}
+                {/each}
             </div>
         </div>
     </div>
@@ -74,18 +68,18 @@
         <div>
             {#if penaltyEntry.entry.penaltyType === 'RANGE' && penaltyEntry.entry.penaltyRange}
                 <RangePenaltyInput
-                    bind:value={penaltyEntry.result}
+                    bind:value={penaltyEntry.points}
                     min={penaltyEntry.entry.penaltyRange.min}
                     max={penaltyEntry.entry.penaltyRange.max}
                 />
             {:else if penaltyEntry.entry.penaltyType === 'DISCRETE' && penaltyEntry.entry.penaltyDiscrete}
                 <DiscretePenaltyInput
-                    bind:value={penaltyEntry.result}
+                    bind:value={penaltyEntry.points}
                     values={penaltyEntry.entry.penaltyDiscrete.values}
                 />
             {:else if penaltyEntry.entry.penaltyType === 'SINGLE' && penaltyEntry.entry.penaltySingle}
                 <SinglePenaltyInput
-                    bind:value={penaltyEntry.result}
+                    bind:value={penaltyEntry.points}
                     singleValue={penaltyEntry.entry.penaltySingle.value}
                 />
             {:else if penaltyEntry.entry.penaltyType === 'ZERO_BALSA'}

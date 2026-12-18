@@ -21,5 +21,8 @@
     <include file="db/changelog/021-normalize-city-level.xml"/>
     <include file="db/changelog/022-sanitize-info-text.xml"/>
     <include file="db/changelog/023-schedule-tile-style.xml"/>
+    <include file="db/changelog/024-form-submission-format.xml"/>
+    <include file="db/changelog/025-drop-score-snapshot.xml"/>
+    <include file="db/changelog/026-performance-time-columns.xml"/>
 
 </databaseChangeLog>

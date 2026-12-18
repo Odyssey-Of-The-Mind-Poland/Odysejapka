@@ -1,12 +1,12 @@
 <script lang="ts">
     import * as Select from "$lib/components/ui/select/index.js";
 
-    let {value = $bindable(), min, max, disabled = false} = $props<{
+    let {value = $bindable(), min, max, disabled = false}: {
         value?: number | string | null;
         min: number;
         max: number;
         disabled?: boolean;
-    }>();
+    } = $props();
 
     const options = $derived.by(() => {
         const rangeOptions = Array.from({ length: Math.floor(max - min) + 1 }, (_, i) => min + i);

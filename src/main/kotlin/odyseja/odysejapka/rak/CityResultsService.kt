@@ -2,9 +2,10 @@ package odyseja.odysejapka.rak
 
 import odyseja.odysejapka.gad.Team
 import odyseja.odysejapka.city.CityService
-import odyseja.odysejapka.form.FormState
-import odyseja.odysejapka.form.TeamResultEntity
-import odyseja.odysejapka.form.TeamResultService
+import odyseja.odysejapka.form.sheet.SheetSummary
+import odyseja.odysejapka.form.sheet.TeamSheetService
+import odyseja.odysejapka.form.submission.TeamResultEntity
+import odyseja.odysejapka.form.submission.TeamResultService
 import odyseja.odysejapka.spontan.SpontanResultEntity
 import odyseja.odysejapka.spontan.SpontanResultService
 import odyseja.odysejapka.timetable.PerformanceEntity
@@ -23,7 +24,8 @@ class CityResultsService(
     private val spontanResultService: SpontanResultService,
     private val cityService: CityService,
     private val latexGeneratorService: LatexGeneratorService,
-    private val performanceService: PerformanceService
+    private val performanceService: PerformanceService,
+    private val teamSheetService: TeamSheetService,
 ) {
 
     fun getResultsStatus(cityId: Int): ResultsStatusResponse {
@@ -31,7 +33,7 @@ class CityResultsService(
 
         val unapprovedForms = performances.filter { perf ->
             val tr = teamResults[perf.id]
-            tr == null || tr.formState != FormState.APPROVED
+            tr == null || !tr.approved
         }.map { it.team }
 
         val missingSpontans = performances.filter { perf ->
@@ -55,11 +57,11 @@ class CityResultsService(
 
     private fun buildTeamsFromDb(cityId: Int, cityName: String): List<Team> {
         val (performances, teamResults, spontanResults) = fetchResults(cityId)
+        // Current scores, whether approved or not.
+        val sheets = teamSheetService.summaries(performances.map { it.id })
 
         return performances.map { perf ->
-            val tr = teamResults[perf.id]
-            val sr = spontanResults[perf.id]
-            mapToTeam(perf, tr, sr, cityName)
+            mapToTeam(perf, teamResults[perf.id], sheets[perf.id], spontanResults[perf.id], cityName)
         }
     }
 
@@ -78,9 +80,11 @@ class CityResultsService(
     private fun mapToTeam(
         perf: PerformanceEntity,
         tr: TeamResultEntity?,
+        sheet: SheetSummary?,
         sr: SpontanResultEntity?,
         cityName: String
     ): Team {
+        val scores = sheet?.scores
         val problem = perf.problemEntity.id
         val age = perf.ageEntity.id
         return Team(
@@ -97,10 +101,10 @@ class CityResultsService(
             day = perf.performanceDay,
             stage = perf.stageEntity.number,
             zspSheet = perf.zspSheet,
-            longTermScore = tr?.rawDt?.toFloat(),
-            styleScore = tr?.rawStyle?.toFloat(),
-            penaltyScore = tr?.rawPenalty?.toFloat(),
-            weightHeld = tr?.rawWeight?.toFloat(),
+            longTermScore = scores?.dt?.toFloat(),
+            styleScore = scores?.style?.toFloat(),
+            penaltyScore = scores?.penalty?.toFloat(),
+            weightHeld = scores?.weight?.toFloat(),
             spontaneousScore = sr?.rawSpontan?.toFloat(),
             ranatra = tr?.ranatra ?: false
         )

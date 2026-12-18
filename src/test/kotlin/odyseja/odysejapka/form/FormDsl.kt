@@ -1,10 +1,26 @@
 package odyseja.odysejapka.form
 
-import odyseja.odysejapka.form.LongTermFormEntry.EntryType
-import odyseja.odysejapka.form.LongTermFormEntry.JudgesType
-import odyseja.odysejapka.form.LongTermFormEntry.ScoringData
-import odyseja.odysejapka.form.LongTermFormEntry.ScoringType
-import odyseja.odysejapka.form.PerformanceResultsRequest.PerformanceResult
+import odyseja.odysejapka.form.definition.DtEntry
+import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.JudgesType
+import odyseja.odysejapka.form.definition.ObjectiveBuckets
+import odyseja.odysejapka.form.definition.OvertimeRule
+import odyseja.odysejapka.form.definition.PenaltyEntry
+import odyseja.odysejapka.form.definition.ProblemForm
+import odyseja.odysejapka.form.definition.ScoringRule
+import odyseja.odysejapka.form.definition.ScoringType
+import odyseja.odysejapka.form.definition.StyleEntry
+import odyseja.odysejapka.form.definition.SubjectiveRanges
+import odyseja.odysejapka.form.sheet.DtSheetEntry
+import odyseja.odysejapka.form.sheet.Issue
+import odyseja.odysejapka.form.sheet.PenaltySheetEntry
+import odyseja.odysejapka.form.sheet.PerformanceInfo
+import odyseja.odysejapka.form.sheet.PerformanceTime
+import odyseja.odysejapka.form.sheet.StyleSheetEntry
+import odyseja.odysejapka.form.sheet.TeamSheet
+import odyseja.odysejapka.form.sheet.TeamSheetView
+import odyseja.odysejapka.form.sheet.WeightHeld
+import odyseja.odysejapka.form.submission.SubmissionRequest
 
 @DslMarker
 annotation class FormDslMarker
@@ -13,12 +29,12 @@ annotation class FormDslMarker
 // Form definition
 // ---------------------------------------------------------------------------
 
-fun formDefinition(block: FormDefinitionBuilder.() -> Unit): FormData =
+fun formDefinition(block: FormDefinitionBuilder.() -> Unit): ProblemForm =
     FormDefinitionBuilder().apply(block).build()
 
 @FormDslMarker
-open class LongTermEntriesBuilder {
-    protected val dtEntries = mutableListOf<LongTermFormEntry>()
+open class DtEntriesBuilder {
+    protected val dtEntries = mutableListOf<DtEntry>()
 
     fun subjective(
         name: String,
@@ -27,7 +43,7 @@ open class LongTermEntriesBuilder {
         noElement: Boolean = false,
         translation: String? = null,
         id: Long? = null
-    ) = scoring(name, ScoringData(ScoringType.SUBJECTIVE, noElement, judges, subjectiveRange = range), translation, id)
+    ) = scoring(name, ScoringRule(ScoringType.SUBJECTIVE, noElement, judges, subjectiveRange = range), translation, id)
 
     fun objective(
         name: String,
@@ -36,83 +52,61 @@ open class LongTermEntriesBuilder {
         noElement: Boolean = false,
         translation: String? = null,
         id: Long? = null
-    ) = scoring(name, ScoringData(ScoringType.OBJECTIVE, noElement, judges, objectiveBucket = bucket), translation, id)
+    ) = scoring(name, ScoringRule(ScoringType.OBJECTIVE, noElement, judges, objectiveBucket = bucket), translation, id)
 
-    fun section(name: String, translation: String? = null, id: Long? = null, block: LongTermEntriesBuilder.() -> Unit) =
-        nested(name, EntryType.SECTION, translation, id, block)
-
-    fun group(name: String, translation: String? = null, id: Long? = null, block: LongTermEntriesBuilder.() -> Unit) =
-        nested(name, EntryType.SCORING_GROUP, translation, id, block)
-
-    internal fun buildDtEntries(): List<LongTermFormEntry> = dtEntries.toList()
-
-    private fun scoring(name: String, scoring: ScoringData, translation: String?, id: Long?) {
-        dtEntries += LongTermFormEntry(
-            id = id, name = name, type = EntryType.SCORING, translation = translation,
-            scoring = scoring, sortIndex = dtEntries.size
-        )
+    fun section(name: String, translation: String? = null, id: Long? = null, block: DtEntriesBuilder.() -> Unit) {
+        dtEntries += DtEntry.Section(id, name, translation, dtEntries.size, DtEntriesBuilder().apply(block).buildDtEntries())
     }
 
-    private fun nested(name: String, type: EntryType, translation: String?, id: Long?, block: LongTermEntriesBuilder.() -> Unit) {
-        dtEntries += LongTermFormEntry(
-            id = id, name = name, type = type, translation = translation,
-            entries = LongTermEntriesBuilder().apply(block).buildDtEntries(), sortIndex = dtEntries.size
-        )
+    fun group(name: String, translation: String? = null, id: Long? = null, block: DtEntriesBuilder.() -> Unit) {
+        dtEntries += DtEntry.Group(id, name, translation, dtEntries.size, DtEntriesBuilder().apply(block).buildDtEntries())
+    }
+
+    internal fun buildDtEntries(): List<DtEntry> = dtEntries.toList()
+
+    private fun scoring(name: String, scoring: ScoringRule, translation: String?, id: Long?) {
+        dtEntries += DtEntry.Scoring(id, name, translation, dtEntries.size, scoring)
     }
 }
 
-class FormDefinitionBuilder : LongTermEntriesBuilder() {
-    private val styleEntries = mutableListOf<StyleFormEntry>()
-    private val penaltyEntries = mutableListOf<PenaltyFormEntry>()
+class FormDefinitionBuilder : DtEntriesBuilder() {
+    private val styleEntries = mutableListOf<StyleEntry>()
+    private val penaltyEntries = mutableListOf<PenaltyEntry>()
 
-    fun style(name: String, translation: String? = null, id: Long? = null) =
-        addStyle(name, StyleFormEntry.StyleType.PREDEFINED, translation, id)
-
-    fun freeStyle(name: String, translation: String? = null, id: Long? = null) =
-        addStyle(name, StyleFormEntry.StyleType.FREE_TEAM_CHOICE, translation, id)
-
-    fun penalty(name: String, min: Double = 0.0, max: Double = 10.0, translation: String? = null, id: Long? = null) =
-        addPenalty(name, translation, id) {
-            copy(penaltyType = PenaltyFormEntry.PenaltyType.RANGE, penaltyRange = PenaltyFormEntry.RangeData(min, max))
-        }
-
-    fun discretePenalty(name: String, vararg values: Double, id: Long? = null) =
-        addPenalty(name, null, id) {
-            copy(
-                penaltyType = PenaltyFormEntry.PenaltyType.DISCRETE, penaltyRange = null,
-                penaltyDiscrete = PenaltyFormEntry.DiscreteData(values.toList())
-            )
-        }
-
-    fun singlePenalty(name: String, value: Double, id: Long? = null) =
-        addPenalty(name, null, id) {
-            copy(
-                penaltyType = PenaltyFormEntry.PenaltyType.SINGLE, penaltyRange = null,
-                penaltySingle = PenaltyFormEntry.SingleData(value)
-            )
-        }
-
-    fun zeroBalsa(name: String, id: Long? = null) =
-        addPenalty(name, null, id) { copy(penaltyType = PenaltyFormEntry.PenaltyType.ZERO_BALSA, penaltyRange = null) }
-
-    fun build() = FormData(buildDtEntries(), styleEntries.toList(), penaltyEntries.toList())
-
-    private fun addStyle(name: String, type: StyleFormEntry.StyleType, translation: String?, id: Long?) {
-        styleEntries += StyleFormEntry(id, name, translation, type, sortIndex = styleEntries.size)
+    fun style(name: String, translation: String? = null, id: Long? = null) {
+        styleEntries += StyleEntry(id, name, translation, StyleEntry.StyleType.PREDEFINED, styleEntries.size)
     }
 
-    private fun addPenalty(name: String, translation: String?, id: Long?, configure: PenaltyFormEntry.() -> PenaltyFormEntry) {
-        val base = PenaltyFormEntry(id, name, translation, sortIndex = penaltyEntries.size, penaltyRange = PenaltyFormEntry.RangeData(0.0, 10.0))
-        penaltyEntries += base.configure()
+    fun freeStyle(name: String, translation: String? = null, id: Long? = null) {
+        styleEntries += StyleEntry(id, name, translation, StyleEntry.StyleType.FREE_TEAM_CHOICE, styleEntries.size)
     }
+
+    fun penalty(name: String, min: Double = 0.0, max: Double = 10.0, translation: String? = null, id: Long? = null) {
+        penaltyEntries += PenaltyEntry.Range(id, name, translation, penaltyEntries.size, PenaltyEntry.RangeData(min, max))
+    }
+
+    fun discretePenalty(name: String, vararg values: Double, id: Long? = null) {
+        penaltyEntries += PenaltyEntry.Discrete(id, name, null, penaltyEntries.size, PenaltyEntry.DiscreteData(values.toList()))
+    }
+
+    fun singlePenalty(name: String, value: Double, id: Long? = null) {
+        penaltyEntries += PenaltyEntry.Single(id, name, null, penaltyEntries.size, PenaltyEntry.SingleData(value))
+    }
+
+    fun zeroBalsa(name: String, id: Long? = null) {
+        penaltyEntries += PenaltyEntry.ZeroBalsa(id, name, null, penaltyEntries.size)
+    }
+
+    private var overtime: OvertimeRule? = null
+
+    fun overtime(points: Int = 1, seconds: Double = 2.0) {
+        overtime = OvertimeRule(points, seconds)
+    }
+
+    fun build() = ProblemForm(buildDtEntries(), styleEntries.toList(), penaltyEntries.toList(), overtime)
 }
 
-fun FormData.allDtEntries(): List<LongTermFormEntry> {
-    fun flatten(entries: List<LongTermFormEntry>): List<LongTermFormEntry> = entries.flatMap { listOf(it) + flatten(it.entries) }
-    return flatten(dtEntries)
-}
-
-fun FormData.idOf(name: String): Long {
+fun ProblemForm.idOf(name: String): Long {
     val matches = allDtEntries().filter { it.name == name }.map { it.id } +
             styleEntries.filter { it.name == name }.map { it.id } +
             penaltyEntries.filter { it.name == name }.map { it.id }
@@ -120,119 +114,106 @@ fun FormData.idOf(name: String): Long {
     return requireNotNull(matches.single()) { "Form entry '$name' has no id" }
 }
 
-fun FormData.dt(name: String): LongTermFormEntry = allDtEntries().single { it.name == name }
-fun FormData.style(name: String): StyleFormEntry = styleEntries.single { it.name == name }
-fun FormData.penalty(name: String): PenaltyFormEntry = penaltyEntries.single { it.name == name }
+fun ProblemForm.dt(name: String): DtEntry = allDtEntries().single { it.name == name }
+fun ProblemForm.scoring(name: String): ScoringRule = (dt(name) as DtEntry.Scoring).scoring
+fun ProblemForm.style(name: String): StyleEntry = styleEntries.single { it.name == name }
+fun ProblemForm.penalty(name: String): PenaltyEntry = penaltyEntries.single { it.name == name }
+
+val DtEntry.children: List<DtEntry>
+    get() = when (this) {
+        is DtEntry.Scoring -> emptyList()
+        is DtEntry.Section -> entries
+        is DtEntry.Group -> entries
+    }
 
 // ---------------------------------------------------------------------------
 // Judges' results submitted for a performance
 // ---------------------------------------------------------------------------
 
 @FormDslMarker
-class ResultsBuilder(private val form: FormData) {
+class ResultsBuilder(private val form: ProblemForm) {
     var performanceAt: String = "10:00"
-    var performanceTime: String = "8:00"
+    var performanceTime: PerformanceTime? = PerformanceTime(8, 0)
 
-    private val results = mutableListOf<PerformanceResult>()
-    private val noElementComments = mutableMapOf<Long, String?>()
-    private val weightHeld = mutableMapOf<Long, List<Double>>()
+    private val dt = linkedMapOf<Long, SubmissionRequest.DtResult>()
+    private val style = linkedMapOf<Long, SubmissionRequest.StyleResult>()
+    private val penalties = linkedMapOf<Long, SubmissionRequest.PenaltyResult>()
+    private var weightsHeld = emptyList<Double>()
 
     // Every call replaces what was set earlier for the same entry, so a test can start from a
     // complete set of results and override just the part it is about.
 
     /** Scores of DT A judges, in judge order. `null` leaves that judge empty. */
-    fun dtA(entry: String, vararg scores: Long?) = judges(entry, JudgeType.DT_A, scores.toList())
+    fun dtA(entry: String, vararg scores: Long?) = updateDt(entry) { it.copy(a = scores.toList().toJudgeMap()) }
 
     /** Scores of DT B judges, in judge order. `null` leaves that judge empty. */
-    fun dtB(entry: String, vararg scores: Long?) = judges(entry, JudgeType.DT_B, scores.toList())
+    fun dtB(entry: String, vararg scores: Long?) = updateDt(entry) { it.copy(b = scores.toList().toJudgeMap()) }
 
-    fun style(entry: String, vararg scores: Long?, styleName: String? = null) =
-        judges(entry, JudgeType.STYLE, scores.toList(), styleName)
+    fun noElement(entry: String, comment: String? = null) = updateDt(entry) { it.copy(noElement = true, comment = comment) }
 
-    fun noElement(entry: String, comment: String? = null) {
-        noElementComments[form.idOf(entry)] = comment
+    fun style(entry: String, vararg scores: Long?, styleName: String? = null) {
+        val id = form.idOf(entry)
+        style[id] = SubmissionRequest.StyleResult(id, scores.toList().toJudgeMap(), styleName)
     }
 
-    // Penalties are sent the same way the forms-ui does: a single STYLE judge result.
     fun penalty(entry: String, points: Long, comment: String? = null) {
         val id = form.idOf(entry)
-        results.removeAll { it.entryId == id }
-        results += PerformanceResult(id, JudgeType.STYLE, 1, points, comment = comment)
+        penalties[id] = SubmissionRequest.PenaltyResult(id, points = points, comment = comment)
     }
 
     fun zeroBalsa(entry: String, comment: String? = null) {
         val id = form.idOf(entry)
-        results.removeAll { it.entryId == id }
-        results += PerformanceResult(id, JudgeType.STYLE, 1, 0, zeroBalsa = true, comment = comment)
+        penalties[id] = SubmissionRequest.PenaltyResult(id, zeroBalsa = true, comment = comment)
     }
 
     fun weightsHeld(vararg kg: Double) {
-        weightHeld[WeightHeldFormEntry.PROBLEM_4_ENTRY_ID] = kg.toList()
+        weightsHeld = kg.toList()
     }
 
-    fun build(): PerformanceResultsRequest {
-        val noElementWithoutScores = noElementComments.keys
-            .filter { id -> results.none { it.entryId == id } }
-            .map { id -> PerformanceResult(id, JudgeType.DT_A, 1, 0) }
-        val flagged = (results + noElementWithoutScores).map { result ->
-            if (result.entryId in noElementComments) {
-                result.copy(noElement = true, comment = noElementComments[result.entryId])
-            } else result
-        }
-        return PerformanceResultsRequest(
-            results = flagged,
-            weightHeldResults = weightHeld.takeIf { it.isNotEmpty() },
-            performanceAt = performanceAt,
-            performanceTime = performanceTime
-        )
-    }
+    fun build() = SubmissionRequest(
+        performanceAt = performanceAt,
+        performanceTime = performanceTime,
+        dt = dt.values.toList(),
+        style = style.values.toList(),
+        penalties = penalties.values.toList(),
+        weightsHeld = weightsHeld,
+    )
 
-    private fun judges(entry: String, type: JudgeType, scores: List<Long?>, styleName: String? = null) {
+    private fun updateDt(entry: String, update: (SubmissionRequest.DtResult) -> SubmissionRequest.DtResult) {
         val id = form.idOf(entry)
-        results.removeAll { it.entryId == id && it.judgeType == type }
-        scores.forEachIndexed { index, score ->
-            if (score != null) results += PerformanceResult(id, type, index + 1, score, styleName = styleName)
-        }
+        dt[id] = update(dt[id] ?: SubmissionRequest.DtResult(id))
     }
 }
 
 // ---------------------------------------------------------------------------
-// Reading a team form returned by the API
+// Reading a team sheet returned by the API
 // ---------------------------------------------------------------------------
 
-fun TeamForm.allDtEntries(): List<TeamForm.DtTeamFormEntry> {
-    fun flatten(entries: List<TeamForm.DtTeamFormEntry>): List<TeamForm.DtTeamFormEntry> =
-        entries.flatMap { listOf(it) + flatten(it.nestedEntries) }
-    return flatten(dtEntries)
-}
+fun TeamSheet.dtNames(): List<String> = allDtEntries().map { it.name }
+fun TeamSheet.dtEntry(name: String): DtSheetEntry = allDtEntries().single { it.name == name }
+fun TeamSheet.dt(name: String): DtSheetEntry.Scoring = dtEntry(name) as DtSheetEntry.Scoring
+fun TeamSheet.style(name: String): StyleSheetEntry = styleEntries.single { it.entry.name == name }
+fun TeamSheet.penalty(name: String): PenaltySheetEntry = penaltyEntries.single { it.entry.name == name }
+fun TeamSheet.scoringEntries(): List<DtSheetEntry.Scoring> = allDtEntries().filterIsInstance<DtSheetEntry.Scoring>()
 
-fun TeamForm.dt(name: String) = allDtEntries().single { it.entry.name == name }
-fun TeamForm.style(name: String) = styleEntries.single { it.entry.name == name }
-fun TeamForm.penalty(name: String) = penaltyEntries.single { it.entry.name == name }
+/** Errors as `entry name to rule`; issues outside the entries use their field, e.g. `PERFORMANCE_AT`. */
+fun TeamSheetView.errors(): List<Pair<String, String>> = issues(Issue.Severity.ERROR)
 
-val TeamForm.DtTeamFormEntry.a: Map<Int, Long?> get() = results[JudgeType.DT_A].orEmpty()
-val TeamForm.DtTeamFormEntry.b: Map<Int, Long?> get() = results[JudgeType.DT_B].orEmpty()
-val TeamForm.StyleTeamFormEntry.scores: Map<Int, Long?> get() = results[JudgeType.STYLE].orEmpty()
+fun TeamSheetView.anomalies(): List<Pair<String, String>> = issues(Issue.Severity.ANOMALY)
 
-/** Validation errors as `entry name to rule`; entries without a name (e.g. performance fields) use their id. */
-fun TeamForm.errors(): List<Pair<String, String>> = validationErrors.map { entryLabel(it.entryId) to it.rule }
-
-fun TeamForm.anomalies(): List<Pair<String, String>> = anomalies.map { entryLabel(it.entryId) to it.rule }
-
-val TeamForm.errorRules: List<String> get() = validationErrors.map { it.rule }
-
-private fun TeamForm.entryLabel(id: Long): String {
-    val names = allDtEntries().associate { it.entry.id to it.entry.name } +
-            styleEntries.associate { it.entry.id to it.entry.name } +
-            penaltyEntries.associate { it.entry.id to it.entry.name }
-    return names[id] ?: id.toString()
+private fun TeamSheetView.issues(severity: Issue.Severity): List<Pair<String, String>> {
+    val names = sheet.allDtEntries().associate { it.id to it.name } +
+            sheet.styleEntries.associate { it.entry.id to it.entry.name } +
+            sheet.penaltyEntries.associate { it.entry.id to it.entry.name }
+    return issues.filter { it.severity == severity }
+        .map { (if (it.field == Issue.Field.ENTRY) names.getValue(it.entryId) else it.field.name) to it.rule }
 }
 
 // ---------------------------------------------------------------------------
-// Team form built in memory, for unit tests that don't need the API
+// Team sheet built in memory, for unit tests that don't need the API
 // ---------------------------------------------------------------------------
 
-fun teamForm(block: TeamFormBuilder.() -> Unit): TeamForm = TeamFormBuilder(IdSequence()).apply(block).build()
+fun teamSheet(block: TeamSheetBuilder.() -> Unit): TeamSheet = TeamSheetBuilder(IdSequence()).apply(block).build()
 
 class IdSequence {
     private var next = 1L
@@ -240,8 +221,8 @@ class IdSequence {
 }
 
 @FormDslMarker
-open class DtTeamFormEntriesBuilder(protected val ids: IdSequence) {
-    protected val dtEntries = mutableListOf<TeamForm.DtTeamFormEntry>()
+open class DtSheetEntriesBuilder(protected val ids: IdSequence) {
+    protected val dtEntries = mutableListOf<DtSheetEntry>()
 
     fun dt(
         name: String,
@@ -250,60 +231,57 @@ open class DtTeamFormEntriesBuilder(protected val ids: IdSequence) {
         noElement: Boolean = false,
         translation: String? = null
     ) {
-        val entry = LongTermFormEntry(
-            id = ids.next(), name = name, type = EntryType.SCORING, translation = translation,
-            scoring = ScoringData(ScoringType.SUBJECTIVE, noElementEnabled = noElement), sortIndex = dtEntries.size
-        )
-        dtEntries += TeamForm.DtTeamFormEntry(
-            entry = entry,
-            results = mapOf(JudgeType.DT_A to a.toJudgeMap(), JudgeType.DT_B to b.toJudgeMap()),
-            noElement = noElement
+        dtEntries += DtSheetEntry.Scoring(
+            id = ids.next(), name = name, translation = translation, sortIndex = dtEntries.size,
+            scoring = ScoringRule(ScoringType.SUBJECTIVE, noElementEnabled = noElement, judges = JudgesType.A_PLUS_B),
+            a = a.toJudgeMap(), b = b.toJudgeMap(), noElement = noElement
         )
     }
 
-    fun section(name: String, translation: String? = null, block: DtTeamFormEntriesBuilder.() -> Unit) =
-        nested(name, EntryType.SECTION, translation, block)
+    fun section(name: String, translation: String? = null, block: DtSheetEntriesBuilder.() -> Unit) {
+        dtEntries += DtSheetEntry.Section(ids.next(), name, translation, dtEntries.size, DtSheetEntriesBuilder(ids).apply(block).buildDtEntries())
+    }
 
-    fun group(name: String, translation: String? = null, block: DtTeamFormEntriesBuilder.() -> Unit) =
-        nested(name, EntryType.SCORING_GROUP, translation, block)
+    fun group(name: String, translation: String? = null, block: DtSheetEntriesBuilder.() -> Unit) {
+        dtEntries += DtSheetEntry.Group(ids.next(), name, translation, dtEntries.size, DtSheetEntriesBuilder(ids).apply(block).buildDtEntries())
+    }
 
     internal fun buildDtEntries() = dtEntries.toList()
-
-    private fun nested(name: String, type: EntryType, translation: String?, block: DtTeamFormEntriesBuilder.() -> Unit) {
-        val entry = LongTermFormEntry(id = ids.next(), name = name, type = type, translation = translation, sortIndex = dtEntries.size)
-        dtEntries += TeamForm.DtTeamFormEntry(
-            entry = entry,
-            results = emptyMap(),
-            nestedEntries = DtTeamFormEntriesBuilder(ids).apply(block).buildDtEntries()
-        )
-    }
 }
 
-class TeamFormBuilder(ids: IdSequence) : DtTeamFormEntriesBuilder(ids) {
+class TeamSheetBuilder(ids: IdSequence) : DtSheetEntriesBuilder(ids) {
     var teamName = "Team A"
     var cityName = "City 1"
     var problem = 1
     var age = 1
     var performanceAt = "10:00"
-    var performanceTime = "8:00"
+    var performanceTime = PerformanceTime(8, 0)
+    var overtimePoints: Long? = null
+    var weightsHeld: List<Double>? = null
 
-    private val styleEntries = mutableListOf<TeamForm.StyleTeamFormEntry>()
-    private val penaltyEntries = mutableListOf<TeamForm.PenaltyTeamFormEntry>()
+    private val styleEntries = mutableListOf<StyleSheetEntry>()
+    private val penaltyEntries = mutableListOf<PenaltySheetEntry>()
 
     fun style(name: String, vararg scores: Long?, translation: String? = null) {
-        val entry = StyleFormEntry(ids.next(), name, translation, sortIndex = styleEntries.size)
-        styleEntries += TeamForm.StyleTeamFormEntry(entry, mapOf(JudgeType.STYLE to scores.toList().toJudgeMap()))
+        val entry = StyleEntry(ids.next(), name, translation, sortIndex = styleEntries.size)
+        styleEntries += StyleSheetEntry(entry, scores.toList().toJudgeMap())
     }
 
     fun penalty(name: String, points: Long?, translation: String? = null) {
-        val entry = PenaltyFormEntry(ids.next(), name, translation, sortIndex = penaltyEntries.size, penaltyRange = PenaltyFormEntry.RangeData(0.0, 10.0))
-        penaltyEntries += TeamForm.PenaltyTeamFormEntry(entry, points)
+        val entry = PenaltyEntry.Range(ids.next(), name, translation, penaltyEntries.size)
+        penaltyEntries += PenaltySheetEntry(entry, points)
     }
 
-    fun build() = TeamForm(
-        performanceId = 1, teamName = teamName, cityName = cityName, problem = problem, age = age, isFo = false,
-        performanceAt = performanceAt, performanceTime = performanceTime,
-        dtEntries = buildDtEntries(), styleEntries = styleEntries.toList(), penaltyEntries = penaltyEntries.toList()
+    fun build() = TeamSheet(
+        performance = PerformanceInfo(1, teamName, cityName, problem, age, isFo = false),
+        judges = JudgeCount(),
+        performanceAt = performanceAt,
+        performanceTime = performanceTime,
+        dtEntries = buildDtEntries(),
+        styleEntries = styleEntries.toList(),
+        penaltyEntries = penaltyEntries.toList(),
+        overtimePoints = overtimePoints,
+        weightHeld = weightsHeld?.let { WeightHeld(it) },
     )
 }
 

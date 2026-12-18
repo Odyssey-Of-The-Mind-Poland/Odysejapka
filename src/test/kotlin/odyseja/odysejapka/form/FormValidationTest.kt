@@ -1,9 +1,12 @@
 package odyseja.odysejapka.form
 
-import odyseja.odysejapka.form.LongTermFormEntry.JudgesType
+import odyseja.odysejapka.form.definition.JudgesType
+import odyseja.odysejapka.form.sheet.PerformanceTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 
 class FormValidationTest : FormTestBase() {
 
@@ -32,10 +35,10 @@ class FormValidationTest : FormTestBase() {
 
     @Test
     fun `untouched form has no errors`() {
-        val sheet = team().sheet()
+        val view = team().view()
 
-        assertThat(sheet.validationErrors).isEmpty()
-        assertThat(sheet.canPreview).isTrue()
+        assertThat(view.issues).isEmpty()
+        assertThat(view.canPreview).isTrue()
     }
 
     @Test
@@ -44,8 +47,8 @@ class FormValidationTest : FormTestBase() {
 
         team.submit { scoreEverything() }
 
-        assertThat(team.sheet().validationErrors).isEmpty()
-        assertThat(team.sheet().canPreview).isTrue()
+        assertThat(team.view().errors()).isEmpty()
+        assertThat(team.view().canPreview).isTrue()
     }
 
     @Test
@@ -55,15 +58,40 @@ class FormValidationTest : FormTestBase() {
         team.submit {
             scoreEverything()
             performanceAt = ""
-            performanceTime = ""
+            performanceTime = null
         }
 
-        val sheet = team.sheet()
-        assertThat(sheet.errors()).containsExactlyInAnyOrder(
-            "${FormValidationService.PERFORMANCE_AT_ENTRY_ID}" to "performance-at-required",
-            "${FormValidationService.PERFORMANCE_TIME_ENTRY_ID}" to "performance-time-required"
+        val view = team.view()
+        assertThat(view.errors()).containsExactlyInAnyOrder(
+            "PERFORMANCE_AT" to "performance-at-required",
+            "PERFORMANCE_TIME" to "performance-time-required"
         )
-        assertThat(sheet.canPreview).isFalse()
+        assertThat(view.canPreview).isFalse()
+    }
+
+    @ParameterizedTest(name = "problem {0}, {1}:{2} -> {3}")
+    @CsvSource(
+        delimiter = '|',
+        textBlock = """
+        1 | 8 | 0  | 
+        1 | 8 | 1  | performance-duration-too-long
+        3 | 8 | 1  | 
+        3 | 9 | 0  | 
+        3 | 9 | 1  | performance-duration-too-long
+        0 | 12 | 0 | 
+        1 | 0 | 61 | performance-seconds-invalid"""
+    )
+    fun `performance time must fit the problem limit`(problem: Int, minutes: Int, seconds: Int, rule: String?) {
+        defineForm(problem) { subjective("DT") }
+        val team = team(problem = problem)
+
+        team.submit {
+            dtA("DT", 5)
+            performanceTime = PerformanceTime(minutes, seconds)
+        }
+
+        val timeErrors = team.view().errors().filter { it.first == "PERFORMANCE_TIME" }.map { it.second }
+        assertThat(timeErrors).isEqualTo(listOfNotNull(rule))
     }
 
     @Test
@@ -77,7 +105,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Kreatywność", 5, null)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Kreatywność" to "all-judges-required")
+        assertThat(team.view().errors()).containsExactly("Kreatywność" to "all-judges-required")
     }
 
     @Test
@@ -89,7 +117,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Pomysł B", null)
         }
 
-        assertThat(team.sheet().validationErrors).isEmpty()
+        assertThat(team.view().errors()).isEmpty()
     }
 
     @Test
@@ -101,7 +129,7 @@ class FormValidationTest : FormTestBase() {
             dtB("Pomiar", null)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Pomiar" to "all-judges-required")
+        assertThat(team.view().errors()).containsExactly("Pomiar" to "all-judges-required")
     }
 
     @Test
@@ -113,7 +141,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Start", null)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Start" to "all-judges-required")
+        assertThat(team.view().errors()).containsExactly("Start" to "all-judges-required")
     }
 
     @Test
@@ -127,7 +155,7 @@ class FormValidationTest : FormTestBase() {
             style("Kostiumy", 5, null)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Kostiumy" to "all-judges-required")
+        assertThat(team.view().errors()).containsExactly("Kostiumy" to "all-judges-required")
     }
 
     @Test
@@ -140,7 +168,7 @@ class FormValidationTest : FormTestBase() {
             dtB("Pomiar", 0)
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Pomiar" to "objective-same-score")
+        assertThat(team.view().errors()).containsExactly("Pomiar" to "objective-same-score")
     }
 
     @Test
@@ -154,7 +182,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Kreatywność", 3, 9)
         }
 
-        assertThat(team.sheet().validationErrors).isEmpty()
+        assertThat(team.view().errors()).isEmpty()
     }
 
     @Test
@@ -166,7 +194,7 @@ class FormValidationTest : FormTestBase() {
             noElement("Pomiar")
         }
 
-        assertThat(team.sheet().errors()).containsExactly("Pomiar" to "no-element-comment-required")
+        assertThat(team.view().errors()).containsExactly("Pomiar" to "no-element-comment-required")
     }
 
     @Test
@@ -180,7 +208,7 @@ class FormValidationTest : FormTestBase() {
             noElement("Pomiar", comment = "Brak pomiaru")
         }
 
-        assertThat(team.sheet().validationErrors).isEmpty()
+        assertThat(team.view().errors()).isEmpty()
     }
 
     @Test
@@ -193,7 +221,7 @@ class FormValidationTest : FormTestBase() {
             zeroBalsa("Zero balsy")
         }
 
-        assertThat(team.sheet().errors()).containsExactlyInAnyOrder(
+        assertThat(team.view().errors()).containsExactlyInAnyOrder(
             "Spóźnienie" to "penalty-comment-required",
             "Zero balsy" to "penalty-comment-required"
         )
@@ -208,7 +236,7 @@ class FormValidationTest : FormTestBase() {
             penalty("Spóźnienie", 0)
         }
 
-        assertThat(team.sheet().validationErrors).isEmpty()
+        assertThat(team.view().errors()).isEmpty()
     }
 
     @Test
@@ -221,7 +249,7 @@ class FormValidationTest : FormTestBase() {
             weightsHeld(5.0, 10.0)
         }
 
-        assertThat(team.sheet().errorRules).containsExactly("weight-held-first-must-be-2.5")
+        assertThat(team.view().errors()).containsExactly("WEIGHT_HELD" to "weight-held-first-must-be-2.5")
     }
 
     @Test
@@ -234,6 +262,6 @@ class FormValidationTest : FormTestBase() {
             weightsHeld(2.5, 7.0)
         }
 
-        assertThat(team.sheet().errorRules).containsExactly("weight-held-invalid-value")
+        assertThat(team.view().errors()).containsExactly("WEIGHT_HELD" to "weight-held-invalid-value")
     }
 }

@@ -4,7 +4,7 @@ import odyseja.odysejapka.change.ChangeService
 import odyseja.odysejapka.city.CityService
 import odyseja.odysejapka.problem.ProblemService
 import odyseja.odysejapka.stage.StageService
-import odyseja.odysejapka.form.TeamResultService
+import odyseja.odysejapka.form.submission.TeamResultService
 import odyseja.odysejapka.spontan.SpontanResultService
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation

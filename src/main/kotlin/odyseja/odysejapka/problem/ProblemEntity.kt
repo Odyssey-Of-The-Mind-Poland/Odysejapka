@@ -13,12 +13,15 @@ class ProblemEntity(
     @Id
     @Column()
     var id: Int,
+
     @Column()
     var name: String,
+
     @Column(columnDefinition = "TEXT")
     @field:Size(max = InfoCategoryStyle.MAX_ICON_LENGTH, message = InfoCategoryStyle.ICON_MESSAGE)
     @field:Pattern(regexp = InfoCategoryStyle.ICON_PATTERN, message = InfoCategoryStyle.ICON_MESSAGE)
     var icon: String? = null,
+
     @Column()
     @field:Pattern(regexp = InfoCategoryStyle.COLOR_PATTERN, message = InfoCategoryStyle.COLOR_MESSAGE)
     var color: String? = null

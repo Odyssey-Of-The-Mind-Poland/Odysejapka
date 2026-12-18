@@ -1,10 +1,10 @@
 <script lang="ts">
     import {Badge} from "$lib/components/ui/badge/index.js";
 
-    const { formState, formStateLabel } = $props<{
+    const { formState, formStateLabel }: {
         formState: string;
         formStateLabel: string;
-    }>();
+    } = $props();
 </script>
 
 {#if formState === 'APPROVED'}

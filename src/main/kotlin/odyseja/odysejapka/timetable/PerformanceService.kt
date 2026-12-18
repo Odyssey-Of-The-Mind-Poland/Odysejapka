@@ -28,6 +28,10 @@ class PerformanceService (
         return performanceRepository.findAllByCityEntityId(cityId)
     }
 
+    fun getPerformanceEntities(performanceIds: List<Int>): List<PerformanceEntity> {
+        return performanceRepository.findAllById(performanceIds).filterNotNull()
+    }
+
     fun getAllPerformanceEntities(): Iterable<PerformanceEntity?> {
         return performanceRepository.findAll()
     }

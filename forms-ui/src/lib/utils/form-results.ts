@@ -1,292 +1,208 @@
-export type LongTermFormEntry = {
-    id: number | null;
+// Types of the team sheet API (`/api/v1/form/{performanceId}/result`), mirroring
+// `odyseja.odysejapka.form.sheet` on the backend.
+
+export type ScoringRule = {
+    scoringType: 'SUBJECTIVE' | 'OBJECTIVE';
+    noElementEnabled: boolean;
+    judges: 'A' | 'B' | 'A_PLUS_B';
+    subjectiveRange?: string | null;
+    objectiveBucket?: string | null;
+};
+
+/** One slot per judge (1-based). Inputs may hold strings until saved. */
+export type JudgeSlots = Record<number, number | string | null>;
+
+type DtSheetEntryBase = {
+    id: number;
     name: string;
-    type: 'SCORING' | 'SECTION' | 'SCORING_GROUP';
-    scoring?: {
-        scoringType: 'SUBJECTIVE' | 'OBJECTIVE';
-        noElementEnabled: boolean;
-        judges: 'A' | 'B' | 'A_PLUS_B';
-        subjectiveRange?: string;
-        objectiveBucket?: string;
-    } | null;
-    entries: LongTermFormEntry[];
+    translation?: string | null;
     sortIndex: number;
+    score: number;
 };
 
-export type StyleFormEntry = {
-    id: number | null;
-    name: string;
-    type: 'STYLE';
-    styleType: 'PREDEFINED' | 'FREE_TEAM_CHOICE';
-    entries: StyleFormEntry[];
-    sortIndex: number;
-};
-
-export type PenaltyFormEntry = {
-    id: number | null;
-    name: string;
-    type: 'PENALTY';
-    penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | null;
-    penaltyRange?: { min: number; max: number } | null;
-    penaltyDiscrete?: { values: number[] } | null;
-    penaltySingle?: { value: number } | null;
-    entries: PenaltyFormEntry[];
-    sortIndex: number;
-};
-
-export type WeightHeldFormEntry = {
-    id: number | null;
-    sortIndex: number;
-};
-
-export type WeightHeldTeamFormEntry = {
-    entry: WeightHeldFormEntry;
-    weights: number[];
-};
-
-export type JudgeType = 'DT_A' | 'DT_B' | 'STYLE';
-
-export type DtTeamFormEntry = {
-    entry: LongTermFormEntry;
-    results: Record<JudgeType, Record<number, number | string | null>>;
+export type DtScoringEntry = DtSheetEntryBase & {
+    kind: 'SCORING';
+    scoring: ScoringRule;
+    /** Slots exist only for the judge types scoring this entry. */
+    a: JudgeSlots;
+    b: JudgeSlots;
     noElement: boolean;
     noElementComment?: string | null;
-    nestedEntries?: DtTeamFormEntry[];
 };
 
-export type ValidationFailure = {
-    entryId: number;
-    rule: string;
-    message: string;
+export type DtSectionEntry = DtSheetEntryBase & {
+    kind: 'SECTION' | 'GROUP';
+    entries: DtSheetEntry[];
 };
 
-export type Anomaly = {
-    entryId: number;
-    rule: string;
-    message: string;
+export type DtSheetEntry = DtScoringEntry | DtSectionEntry;
+
+export type StyleEntry = {
+    id: number;
+    name: string;
+    translation?: string | null;
+    styleType: 'PREDEFINED' | 'FREE_TEAM_CHOICE';
+    sortIndex: number;
 };
 
-export const PERFORMANCE_AT_ENTRY_ID = -1;
-export const PERFORMANCE_TIME_ENTRY_ID = -2;
-
-export type TeamForm = {
-    performanceId: number;
-    teamName: string;
-    cityName: string;
-    problem: number;
-    age: number;
-    isFo: boolean;
-    performanceAt?: string;
-    performanceTime?: string;
-    dtEntries: DtTeamFormEntry[];
-    styleEntries: Array<{
-        entry: StyleFormEntry;
-        results: Record<JudgeType, Record<number, number | string | null>>;
-        styleName?: string | null;
-    }>;
-    penaltyEntries: Array<{
-        entry: PenaltyFormEntry;
-        result: number | string | null;
-        zeroBalsa?: boolean;
-        comment?: string | null;
-    }>;
-    weightHeldEntries: WeightHeldTeamFormEntry[];
-    validationErrors: ValidationFailure[];
-    anomalies?: Anomaly[];
-    canPreview?: boolean;
-    approved?: boolean;
-    judgeCount?: number;
-    ranatra?: boolean;
+export type PenaltyEntry = {
+    id: number;
+    name: string;
+    translation?: string | null;
+    sortIndex: number;
+    penaltyType: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
+    penaltyRange?: { min: number; max: number };
+    penaltyDiscrete?: { values: number[] };
+    penaltySingle?: { value: number };
 };
 
-export type PerformanceResult = {
-    entryId: number;
-    judgeType: JudgeType;
-    judge: number;
-    result: number;
-    noElement?: boolean;
+
+/** Inputs may hold strings or be cleared until saved. */
+export type PerformanceTime = { minutes: number | string | null; seconds: number | string | null };
+
+export type StyleSheetEntry = {
+    entry: StyleEntry;
+    scores: JudgeSlots;
     styleName?: string | null;
-    zeroBalsa?: boolean;
+    score: number | null;
+};
+
+export type PenaltySheetEntry = {
+    entry: PenaltyEntry;
+    points: number | string | null;
+    zeroBalsa: boolean;
     comment?: string | null;
 };
 
-export type PerformanceResultsRequest = {
-    results: PerformanceResult[];
-    weightHeldResults?: Record<number, number[]>;
-    performanceAt?: string;
-    performanceTime?: string;
+export type WeightHeld = { weights: number[] };
+
+export type JudgeCount = { dtA: number; dtB: number; style: number };
+
+/** A DT judge column of the table: judge type and its 1-based number. */
+export type JudgeColumn = { type: 'a' | 'b'; judge: number };
+
+export type SheetScores = {
+    dt: number;
+    style: number;
+    penalty: number;
+    /** Kilograms, problem 4 only. Scaled separately in the results, not part of the total. */
+    weight: number | null;
+    total: number;
 };
 
-/**
- * Converts a value to a number or returns null if invalid
- */
+export type TeamSheet = {
+    performance: {
+        performanceId: number;
+        teamName: string;
+        cityName: string;
+        problem: number;
+        age: number;
+        isFo: boolean;
+    };
+    judges: JudgeCount;
+    performanceAt: string;
+    performanceTime: PerformanceTime;
+    dtEntries: DtSheetEntry[];
+    styleEntries: StyleSheetEntry[];
+    penaltyEntries: PenaltySheetEntry[];
+    /** Penalty for exceeding the regular time, computed by the backend from the saved performance time. */
+    overtimePoints: number | null;
+    weightHeld: WeightHeld | null;
+    scores: SheetScores;
+};
+
+export type Issue = {
+    field: 'ENTRY' | 'PERFORMANCE_AT' | 'PERFORMANCE_TIME' | 'WEIGHT_HELD';
+    entryId: number | null;
+    rule: string;
+    message: string;
+    severity: 'ERROR' | 'ANOMALY';
+};
+
+export type FormState = 'NOT_SCORED' | 'ERROR' | 'ANOMALY' | 'APPROVED' | 'SCORED';
+
+export type TeamSheetView = {
+    sheet: TeamSheet;
+    issues: Issue[];
+    state: FormState;
+    approved: boolean;
+    ranatra: boolean;
+    canPreview: boolean;
+};
+
+export type SubmissionRequest = {
+    performanceAt: string;
+    performanceTime: { minutes: number; seconds: number };
+    dt: Array<{
+        entryId: number;
+        a: Record<number, number | null>;
+        b: Record<number, number | null>;
+        noElement: boolean;
+        comment: string | null;
+    }>;
+    style: Array<{ entryId: number; scores: Record<number, number | null>; styleName: string | null }>;
+    penalties: Array<{ entryId: number; points: number | null; zeroBalsa: boolean; comment: string | null }>;
+    weightsHeld: number[];
+};
+
+export function issuesOf(issues: Issue[], entryId: number, severity: Issue['severity']): Issue[] {
+    return issues.filter((i) => i.field === 'ENTRY' && i.entryId === entryId && i.severity === severity);
+}
+
+export function fieldIssue(issues: Issue[], field: Exclude<Issue['field'], 'ENTRY'>): Issue | undefined {
+    return issues.find((i) => i.field === field);
+}
+
+export function scoringEntries(entries: DtSheetEntry[]): DtScoringEntry[] {
+    return entries.flatMap((e) => (e.kind === 'SCORING' ? [e] : scoringEntries(e.entries)));
+}
+
 function toNumberOrNull(value: number | string | null | undefined): number | null {
     if (value === null || value === undefined || value === '') return null;
     const num = typeof value === 'string' ? Number(value) : value;
     return isNaN(num) ? null : num;
 }
 
-/**
- * Processes results from a single entry and returns an array of results
- */
-function processEntryResults(
-    entryId: number,
-    results: Record<JudgeType, Record<number, number | string | null>>,
-    noElement: boolean = false,
-    noElementComment?: string | null
-): PerformanceResult[] {
-    const output: PerformanceResult[] = [];
-    for (const [judgeType, judgeMap] of Object.entries(results)) {
-        for (const [judge, value] of Object.entries(judgeMap)) {
-            const numValue = toNumberOrNull(value);
-            if (numValue != null) {
-                const result: PerformanceResult = {
-                    entryId,
-                    judgeType: judgeType as JudgeType,
-                    judge: Number(judge),
-                    result: numValue,
-                };
-                if (noElement) result.noElement = true;
-                if (noElement && noElementComment) result.comment = noElementComment;
-                output.push(result);
-            }
-        }
-    }
-    return output;
+function toNumbers(slots: JudgeSlots): Record<number, number | null> {
+    return Object.fromEntries(Object.entries(slots).map(([judge, v]) => [judge, toNumberOrNull(v)]));
 }
 
-/**
- * Processes DT entries and returns an array of results
- */
-function processDtEntries(
-    dtEntries: TeamForm['dtEntries']
-): PerformanceResult[] {
-    return dtEntries.flatMap(dtEntry => {
-        const results: PerformanceResult[] = [];
-        // Process main entry
-        if (dtEntry.entry.id != null) {
-            results.push(...processEntryResults(dtEntry.entry.id, dtEntry.results, dtEntry.noElement, dtEntry.noElementComment));
-        }
-        // Process nested entries recursively
-        if (dtEntry.nestedEntries && dtEntry.nestedEntries.length > 0) {
-            results.push(...processDtEntries(dtEntry.nestedEntries));
-        }
-        return results;
-    });
+function blankToNull(value: string | null | undefined): string | null {
+    const trimmed = (value ?? '').trim();
+    return trimmed === '' ? null : trimmed;
 }
 
-/**
- * Processes style entries and returns an array of results
- */
-function processStyleEntries(
-    styleEntries: TeamForm['styleEntries']
-): PerformanceResult[] {
-    return styleEntries.flatMap(styleEntry => {
-        if (styleEntry.entry.id != null) {
-            return Object.entries(styleEntry.results).flatMap(([judgeType, judgeMap]) => {
-                return Object.entries(judgeMap)
-                    .map(([judge, value]) => {
-                        const numValue = toNumberOrNull(value);
-                        if (numValue != null) {
-                            const result: PerformanceResult = {
-                                entryId: styleEntry.entry.id!,
-                                judgeType: judgeType as JudgeType,
-                                judge: Number(judge),
-                                result: numValue
-                            };
-                            if (styleEntry.styleName != null) {
-                                result.styleName = styleEntry.styleName;
-                            }
-                            return result;
-                        }
-                        return null;
-                    })
-                    .filter((result): result is PerformanceResult => result !== null);
-            });
-        }
-        return [];
-    });
-}
-
-/**
- * Processes penalty entries and returns an array of results
- * Uses default values: STYLE judge type and judge 1
- */
-function processPenaltyEntries(
-    penaltyEntries: TeamForm['penaltyEntries']
-): PerformanceResult[] {
-    return penaltyEntries
-        .filter(penaltyEntry => {
-            // For ZERO_BALSA, include if zeroBalsa is true
-            if (penaltyEntry.entry.penaltyType === 'ZERO_BALSA') {
-                return penaltyEntry.entry.id != null && penaltyEntry.zeroBalsa === true;
-            }
-            // For other types, include if result is not null
-            return penaltyEntry.entry.id != null && penaltyEntry.result != null;
-        })
-        .map(penaltyEntry => {
-            const comment = penaltyEntry.comment ?? null;
-            if (penaltyEntry.entry.penaltyType === 'ZERO_BALSA') {
-                const result: PerformanceResult = {
-                    entryId: penaltyEntry.entry.id!,
-                    judgeType: 'STYLE' as JudgeType,
-                    judge: 1,
-                    result: 0,
-                    zeroBalsa: true,
-                    ...(comment !== null ? { comment } : {})
-                };
-                return result;
-            }
-            const numValue = toNumberOrNull(penaltyEntry.result);
-            if (numValue != null) {
-                const result: PerformanceResult = {
-                    entryId: penaltyEntry.entry.id!,
-                    judgeType: 'STYLE' as JudgeType,
-                    judge: 1,
-                    result: numValue,
-                    ...(comment !== null ? { comment } : {})
-                };
-                return result;
-            }
-            return null;
-        })
-        .filter((result): result is PerformanceResult => result !== null);
-}
-
-/**
- * Processes weight held entries into a map of entryId -> weights
- */
-function processWeightHeldEntries(
-    weightHeldEntries: TeamForm['weightHeldEntries']
-): Record<number, number[]> | undefined {
-    if (!weightHeldEntries || weightHeldEntries.length === 0) return undefined;
-
-    const result: Record<number, number[]> = {};
-    for (const entry of weightHeldEntries) {
-        if (entry.entry.id != null && entry.weights.length > 0) {
-            result[entry.entry.id] = [...entry.weights];
-        }
-    }
-
-    return Object.keys(result).length > 0 ? result : undefined;
-}
-
-/**
- * Builds performance results request from team form data
- */
-export function buildResults(formData: TeamForm | null): PerformanceResultsRequest {
-    if (!formData) return { results: [] };
-
-    const dtResults = processDtEntries(formData.dtEntries);
-    const styleResults = processStyleEntries(formData.styleEntries);
-    const penaltyResults = processPenaltyEntries(formData.penaltyEntries);
-    const weightHeldResults = processWeightHeldEntries(formData.weightHeldEntries);
-
+/** Request saving everything currently entered on the sheet. */
+export function buildSubmission(sheet: TeamSheet): SubmissionRequest {
     return {
-        results: [...dtResults, ...styleResults, ...penaltyResults],
-        ...(weightHeldResults ? { weightHeldResults } : {}),
-        performanceAt: String(formData.performanceAt ?? "").trim() || "",
-        performanceTime: String(formData.performanceTime ?? "").trim() || ""
+        performanceAt: String(sheet.performanceAt ?? '').trim(),
+        performanceTime: {
+            minutes: toNumberOrNull(sheet.performanceTime?.minutes) ?? 0,
+            seconds: toNumberOrNull(sheet.performanceTime?.seconds) ?? 0
+        },
+        dt: scoringEntries(sheet.dtEntries).map((e) => ({
+            entryId: e.id,
+            a: toNumbers(e.a),
+            b: toNumbers(e.b),
+            noElement: e.noElement,
+            comment: e.noElement ? blankToNull(e.noElementComment) : null
+        })),
+        style: sheet.styleEntries.map((e) => ({
+            entryId: e.entry.id,
+            scores: toNumbers(e.scores),
+            styleName: blankToNull(e.styleName)
+        })),
+        penalties: sheet.penaltyEntries.map((e) => ({
+            entryId: e.entry.id,
+            points: e.entry.penaltyType === 'ZERO_BALSA' ? null : toNumberOrNull(e.points),
+            zeroBalsa: e.entry.penaltyType === 'ZERO_BALSA' && e.zeroBalsa,
+            comment: blankToNull(e.comment)
+        })),
+        weightsHeld: sheet.weightHeld?.weights ?? []
     };
 }
 
+export function formatScore(value: number | null | undefined): string {
+    if (value === null || value === undefined) return '—';
+    return value.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}

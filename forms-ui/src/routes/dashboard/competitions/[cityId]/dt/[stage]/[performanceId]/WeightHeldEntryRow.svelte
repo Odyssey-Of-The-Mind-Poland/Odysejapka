@@ -1,28 +1,28 @@
 <script lang="ts">
     import * as Select from "$lib/components/ui/select/index.js";
     import {Button} from "$lib/components/ui/button/index.js";
-    import type {WeightHeldTeamFormEntry, ValidationFailure} from "$lib/utils/form-results";
+    import type {Issue, WeightHeld} from "$lib/utils/form-results";
     import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
     import PlusIcon from "@lucide/svelte/icons/plus";
     import XIcon from "@lucide/svelte/icons/x";
 
     let {
-        weightEntry = $bindable(),
-        validationErrors = [],
-    } = $props<{
-        weightEntry: WeightHeldTeamFormEntry;
-        validationErrors?: ValidationFailure[];
-    }>();
+        weightHeld = $bindable(),
+        issues = [],
+    }: {
+        weightHeld: WeightHeld;
+        issues?: Issue[];
+    } = $props();
 
     const ALL_WEIGHTS = [2.5, 5, 10, 15, 20, 25];
 
     let entryErrors = $derived(
-        validationErrors.filter((e: ValidationFailure) => e.entryId === weightEntry.entry.id)
+        issues.filter((i: Issue) => i.field === 'WEIGHT_HELD' && i.severity === 'ERROR')
     );
     let hasError = $derived(entryErrors.length > 0);
 
     let availableWeights = $derived.by(() => {
-        if (weightEntry.weights.length === 0) {
+        if (weightHeld.weights.length === 0) {
             return [2.5];
         }
         return ALL_WEIGHTS;
@@ -33,12 +33,12 @@
     function addWeight() {
         if (!selectedWeight) return;
         const weight = Number(selectedWeight);
-        weightEntry.weights = [...weightEntry.weights, weight];
+        weightHeld.weights = [...weightHeld.weights, weight];
         selectedWeight = undefined;
     }
 
     function removeWeight(index: number) {
-        weightEntry.weights = weightEntry.weights.filter((_: number, i: number) => i !== index);
+        weightHeld.weights = weightHeld.weights.filter((_: number, i: number) => i !== index);
     }
 
     function formatWeight(weight: number): string {
@@ -50,14 +50,14 @@
     {#if hasError}
         <div class="flex items-center gap-1">
             <CircleAlertIcon class="size-3 text-destructive shrink-0" />
-            <span class="text-xs text-destructive">{entryErrors[0].message}</span>
+            <span class="text-xs text-destructive">{entryErrors.map((e: Issue) => e.message).join(' · ')}</span>
         </div>
     {/if}
 
     <!-- Weights list, each on its own row -->
-    {#if weightEntry.weights.length > 0}
+    {#if weightHeld.weights.length > 0}
         <div class="flex flex-col gap-1.5">
-            {#each weightEntry.weights as weight, i}
+            {#each weightHeld.weights as weight, i}
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-muted-foreground font-mono w-6 text-right">{i + 1}.</span>
                     <div class="flex items-center gap-1.5 rounded-md border bg-muted/50 px-2.5 py-1.5">

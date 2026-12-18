@@ -1,5 +1,8 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.JudgeTeam
+import odyseja.odysejapka.form.definition.JudgeTeamRepository
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired

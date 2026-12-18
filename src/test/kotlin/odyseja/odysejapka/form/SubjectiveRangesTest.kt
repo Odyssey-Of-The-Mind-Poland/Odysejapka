@@ -1,5 +1,8 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.form.definition.FoRanges
+import odyseja.odysejapka.form.definition.SubjectiveRanges
+import odyseja.odysejapka.form.definition.toRangesResponse
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource

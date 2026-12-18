@@ -1,10 +1,10 @@
 <script lang="ts">
     import * as Input from "$lib/components/ui/input/index.js";
 
-    let {value = $bindable(), disabled = false} = $props<{
+    let {value = $bindable(), disabled = false}: {
         value?: string | null;
         disabled?: boolean;
-    }>();
+    } = $props();
 </script>
 
 <Input.Input

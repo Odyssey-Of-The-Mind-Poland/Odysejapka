@@ -1,10 +1,13 @@
 package odyseja.odysejapka.form
 
-import odyseja.odysejapka.form.LongTermFormEntry.EntryType
-import odyseja.odysejapka.form.LongTermFormEntry.JudgesType
-import odyseja.odysejapka.form.LongTermFormEntry.ScoringType
+import odyseja.odysejapka.form.definition.DtEntry
+import odyseja.odysejapka.form.definition.JudgesType
+import odyseja.odysejapka.form.definition.ObjectiveBuckets
+import odyseja.odysejapka.form.definition.PenaltyEntry
+import odyseja.odysejapka.form.definition.ScoringType
+import odyseja.odysejapka.form.definition.StyleEntry
+import odyseja.odysejapka.form.definition.SubjectiveRanges
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
 class FormDefinitionTest : FormTestBase() {
@@ -22,25 +25,24 @@ class FormDefinitionTest : FormTestBase() {
             zeroBalsa("Zero balsy")
         }
 
-        val creativity = form.dt("Kreatywność")
-        assertThat(creativity.type).isEqualTo(EntryType.SCORING)
-        assertThat(creativity.scoring!!.scoringType).isEqualTo(ScoringType.SUBJECTIVE)
-        assertThat(creativity.scoring!!.subjectiveRange).isEqualTo(SubjectiveRanges.ONE_TO_TWENTY)
-        assertThat(creativity.scoring!!.judges).isEqualTo(JudgesType.A_PLUS_B)
+        val creativity = form.scoring("Kreatywność")
+        assertThat(creativity.scoringType).isEqualTo(ScoringType.SUBJECTIVE)
+        assertThat(creativity.subjectiveRange).isEqualTo(SubjectiveRanges.ONE_TO_TWENTY)
+        assertThat(creativity.judges).isEqualTo(JudgesType.A_PLUS_B)
 
-        val measurement = form.dt("Pomiar").scoring!!
+        val measurement = form.scoring("Pomiar")
         assertThat(measurement.scoringType).isEqualTo(ScoringType.OBJECTIVE)
         assertThat(measurement.objectiveBucket).isEqualTo(ObjectiveBuckets.ZERO_FIVE_TEN_FIFTEEN)
         assertThat(measurement.judges).isEqualTo(JudgesType.B)
         assertThat(measurement.noElementEnabled).isTrue()
 
-        assertThat(form.style("Kostiumy").styleType).isEqualTo(StyleFormEntry.StyleType.PREDEFINED)
-        assertThat(form.style("Wolny wybór").styleType).isEqualTo(StyleFormEntry.StyleType.FREE_TEAM_CHOICE)
+        assertThat(form.style("Kostiumy").styleType).isEqualTo(StyleEntry.StyleType.PREDEFINED)
+        assertThat(form.style("Wolny wybór").styleType).isEqualTo(StyleEntry.StyleType.FREE_TEAM_CHOICE)
 
-        assertThat(form.penalty("Spóźnienie").penaltyRange).isEqualTo(PenaltyFormEntry.RangeData(1.0, 5.0))
-        assertThat(form.penalty("Bałagan").penaltyDiscrete!!.values).containsExactly(5.0, 10.0)
-        assertThat(form.penalty("Niesportowe zachowanie").penaltySingle!!.value).isEqualTo(25.5)
-        assertThat(form.penalty("Zero balsy").penaltyType).isEqualTo(PenaltyFormEntry.PenaltyType.ZERO_BALSA)
+        assertThat((form.penalty("Spóźnienie") as PenaltyEntry.Range).penaltyRange).isEqualTo(PenaltyEntry.RangeData(1.0, 5.0))
+        assertThat((form.penalty("Bałagan") as PenaltyEntry.Discrete).penaltyDiscrete.values).containsExactly(5.0, 10.0)
+        assertThat((form.penalty("Niesportowe zachowanie") as PenaltyEntry.Single).penaltySingle.value).isEqualTo(25.5)
+        assertThat(form.penalty("Zero balsy")).isInstanceOf(PenaltyEntry.ZeroBalsa::class.java)
     }
 
     @Test
@@ -55,11 +57,10 @@ class FormDefinitionTest : FormTestBase() {
             }
         }
 
-        val vehicle = form.dt("Pojazd")
-        assertThat(vehicle.type).isEqualTo(EntryType.SECTION)
-        assertThat(vehicle.entries.map { it.name }).containsExactly("Wygląd", "Przejazd")
-        assertThat(form.dt("Przejazd").type).isEqualTo(EntryType.SCORING_GROUP)
-        assertThat(form.dt("Przejazd").entries.map { it.name }).containsExactly("Start", "Meta")
+        assertThat(form.dt("Pojazd")).isInstanceOf(DtEntry.Section::class.java)
+        assertThat(form.dt("Pojazd").children.map { it.name }).containsExactly("Wygląd", "Przejazd")
+        assertThat(form.dt("Przejazd")).isInstanceOf(DtEntry.Group::class.java)
+        assertThat(form.dt("Przejazd").children.map { it.name }).containsExactly("Start", "Meta")
     }
 
     @Test
@@ -114,10 +115,9 @@ class FormDefinitionTest : FormTestBase() {
 
         val after = defineForm { objective("DT", noElement = true, id = before.idOf("DT")) }
 
-        val dt = after.dt("DT")
-        assertThat(dt.id).isEqualTo(before.idOf("DT"))
-        assertThat(dt.scoring!!.scoringType).isEqualTo(ScoringType.OBJECTIVE)
-        assertThat(dt.scoring!!.noElementEnabled).isTrue()
+        assertThat(after.idOf("DT")).isEqualTo(before.idOf("DT"))
+        assertThat(after.scoring("DT").scoringType).isEqualTo(ScoringType.OBJECTIVE)
+        assertThat(after.scoring("DT").noElementEnabled).isTrue()
     }
 
     @Test
@@ -126,10 +126,9 @@ class FormDefinitionTest : FormTestBase() {
 
         val after = defineForm { discretePenalty("Kara", 5.0, 10.0, id = before.idOf("Kara")) }
 
-        val penalty = after.penalty("Kara")
+        val penalty = after.penalty("Kara") as PenaltyEntry.Discrete
         assertThat(penalty.id).isEqualTo(before.idOf("Kara"))
-        assertThat(penalty.penaltyType).isEqualTo(PenaltyFormEntry.PenaltyType.DISCRETE)
-        assertThat(penalty.penaltyDiscrete!!.values).containsExactly(5.0, 10.0)
+        assertThat(penalty.penaltyDiscrete.values).containsExactly(5.0, 10.0)
     }
 
     @Test
@@ -166,7 +165,7 @@ class FormDefinitionTest : FormTestBase() {
 
         assertThat(form.dtEntries.map { it.name to it.sortIndex })
             .containsExactly("DT 1" to 0, "DT 2" to 1, "Sekcja" to 2)
-        assertThat(form.dt("Sekcja").entries.map { it.name to it.sortIndex })
+        assertThat(form.dt("Sekcja").children.map { it.name to it.sortIndex })
             .containsExactly("Nested 1" to 0, "Nested 2" to 1)
         assertThat(form.styleEntries.map { it.name to it.sortIndex }).containsExactly("Styl 1" to 0, "Styl 2" to 1)
         assertThat(form.penaltyEntries.map { it.name to it.sortIndex }).containsExactly("Kara 1" to 0, "Kara 2" to 1)
@@ -209,7 +208,6 @@ class FormDefinitionTest : FormTestBase() {
         assertThat(form.penaltyEntries).isEmpty()
     }
 
-    @Disabled("BUG: ids are allocated from max(existing ids) + 1, so after deleting the newest entry its id is reused and old results attach to the new entry")
     @Test
     fun `does not reuse the id of a removed entry`() {
         val first = defineForm {

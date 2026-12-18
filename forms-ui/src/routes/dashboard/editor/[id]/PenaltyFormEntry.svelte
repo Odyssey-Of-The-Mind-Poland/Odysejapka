@@ -5,7 +5,7 @@
     import Trash2Icon from '@lucide/svelte/icons/trash-2';
     import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
     import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical";
-    import type {FormEntryType, RangeData, DiscreteData, SingleData} from "./types";
+    import type {FormEntryType, PenaltyType, RangeData, DiscreteData, SingleData} from "./types";
     import {formatSortIndex} from "./sortIndexUtils";
     import EntryNameInput from "./EntryNameInput.svelte";
     import PenaltyTypeSelect from "./PenaltyTypeSelect.svelte";
@@ -29,7 +29,7 @@
         entry.penaltySingle = { value: 0 };
     }
 
-    function getCurrentType(): 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' {
+    function getCurrentType(): PenaltyType {
         if (entry.penaltyType) return entry.penaltyType;
         if (entry.penaltyRange) return 'RANGE';
         if (entry.penaltyDiscrete) return 'DISCRETE';
@@ -38,7 +38,7 @@
 
     let currentType = $derived(getCurrentType());
 
-    function setPenaltyType(nextType: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA') {
+    function setPenaltyType(nextType: PenaltyType) {
         if (nextType === getCurrentType()) return;
 
         entry.penaltyRange = null;
@@ -72,6 +72,7 @@
     function handleSingleChange(data: SingleData) {
         entry.penaltySingle = data;
     }
+
 </script>
 
 <Collapsible.Root bind:open={isOpen}>
@@ -79,7 +80,7 @@
         <Collapsible.Trigger class="w-full flex items-center justify-between p-2 cursor-pointer">
             <div class="flex items-center gap-2">
                 <GripVerticalIcon class="h-4 w-4 text-gray-400 cursor-grab active:cursor-grabbing" />
-                <span class="font-semibold text-gray-700 min-w-[2rem]">{displayIndex}.</span>
+                <span class="font-semibold text-gray-700 min-w-8">{displayIndex}.</span>
             </div>
             <div class="flex items-center gap-2">
                 <ChevronDownIcon class="h-4 w-4 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
@@ -101,11 +102,11 @@
         </Collapsible.Trigger>
         <Collapsible.Content>
             <div class="flex gap-4 p-2">
-                <div class="flex items-center gap-2 w-200">
+                <div class="flex grow items-center gap-2 w-150">
                     <EntryNameInput bind:value={entry.name} id={entry.id} />
                 </div>
                 <div class="flex items-center gap-2">
-                    <PenaltyTypeSelect 
+                    <PenaltyTypeSelect
                         value={currentType}
                         onValueChange={setPenaltyType}
                     />

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type {TeamForm, JudgeType, DtTeamFormEntry, ValidationFailure, Anomaly} from "$lib/utils/form-results";
+    import {formatScore, issuesOf, type DtScoringEntry, type DtSheetEntry, type Issue, type JudgeColumn, type JudgeCount} from "$lib/utils/form-results";
     import * as Input from "$lib/components/ui/input/index.js";
     import ObjectiveJudgeInput from "./ObjectiveJudgeInput.svelte";
     import SubjectiveJudgeInput from "./SubjectiveJudgeInput.svelte";
@@ -10,230 +10,148 @@
 
     const {
         dtEntry = $bindable(),
-        allColumns,
-        maxJudgeCount,
+        columns,
+        judges,
         isFo = false,
-        showNested = true,
         showNoElementColumn = false,
         nestingLevel = 0,
         entryIndex = 0,
-        validationErrors = [],
-        anomalies = []
-    } = $props<{
-        dtEntry: DtTeamFormEntry;
-        allColumns: Array<{ type: 'DT_A' | 'DT_B', judge: number }>;
-        maxJudgeCount: number;
+        issues = []
+    }: {
+        dtEntry: DtSheetEntry;
+        columns: JudgeColumn[];
+        judges: JudgeCount;
         isFo: boolean;
-        showNested?: boolean;
         showNoElementColumn?: boolean;
         nestingLevel?: number;
         entryIndex?: number;
-        validationErrors?: ValidationFailure[];
-        anomalies?: Anomaly[];
-    }>();
+        issues?: Issue[];
+    } = $props();
 
-    function getColumnLabel(column: { type: 'DT_A' | 'DT_B', judge: number }): string {
-        return (column.type === 'DT_A' ? 'Sędzia A' : 'Sędzia B') + column.judge;
+    function columnLabel(column: JudgeColumn): string {
+        return `Sędzia ${column.type.toUpperCase()}${column.judge}`;
     }
 
-    function getDisplayLabel(): string {
-        if (nestingLevel === 1) {
-            return String.fromCharCode(97 + entryIndex) + ".";
-        }
-        if (nestingLevel >= 2) {
-            return "";
-        }
-        return (dtEntry.entry.sortIndex + 1) + ".";
-    }
-
-    let previousNoElement = $state(dtEntry.noElement);
-
-    let entryErrors = $derived(
-        validationErrors.filter((e: ValidationFailure) => e.entryId === dtEntry.entry.id)
-    );
-    let hasError = $derived(entryErrors.length > 0);
-
-    let entryAnomalies = $derived(
-        anomalies.filter((a: Anomaly) => a.entryId === dtEntry.entry.id)
-    );
-    let hasAnomaly = $derived(entryAnomalies.length > 0);
-
-    function isColumnEnabled(
-        column: { type: 'DT_A' | 'DT_B', judge: number }
-    ): boolean {
-        if (column.judge > maxJudgeCount) {
-            return false;
-        }
-
-        const judgesConfig = dtEntry.entry.scoring?.judges;
-        if (!judgesConfig) {
-            return true;
-        }
-
-        if (judgesConfig === 'A') {
-            return column.type === 'DT_A';
-        }
-        if (judgesConfig === 'B') {
-            return column.type === 'DT_B';
-        }
-        if (judgesConfig === 'A_PLUS_B') {
-            return true;
-        }
-
-        return true;
-    }
-
-    let isSection = $derived(
-        dtEntry.entry.type === 'SECTION' || dtEntry.entry.type === 'SCORING_GROUP'
-    );
-    let hasScoring = $derived(!!dtEntry.entry.scoring);
-    let hasNestedEntries = $derived(
-        showNested && dtEntry.nestedEntries && dtEntry.nestedEntries.length > 0 && isSection
+    // Same numbering as the printed form: "1." on top, "a." below, nothing deeper.
+    let displayLabel = $derived(
+        nestingLevel === 0 ? `${dtEntry.sortIndex + 1}.`
+            : nestingLevel === 1 ? `${String.fromCharCode(97 + entryIndex)}.`
+                : ''
     );
 
-    $effect(() => {
-        if (dtEntry.noElement && !previousNoElement) {
-            Object.keys(dtEntry.results).forEach((judgeType) => {
-                const judgeMap = dtEntry.results[judgeType as JudgeType];
-                Object.keys(judgeMap).forEach((judge) => {
-                    judgeMap[Number(judge)] = 0;
-                });
-            });
-        }
-        previousNoElement = dtEntry.noElement;
-    });
+    let entryErrors = $derived(issuesOf(issues, dtEntry.id, 'ERROR'));
+    let entryAnomalies = $derived(issuesOf(issues, dtEntry.id, 'ANOMALY'));
 </script>
 
-{#if isSection && !hasScoring}
-    <!-- Section header row -->
-    <div class="px-3 py-3 bg-muted/30 lg:px-5">
+{#if dtEntry.kind === 'SECTION' || dtEntry.kind === 'GROUP'}
+    <div class="flex items-baseline justify-between gap-2 px-3 py-3 bg-muted/30 lg:px-5">
         <div class="flex items-baseline gap-2">
-            {#if getDisplayLabel()}
-                <span class="text-sm font-bold text-foreground tabular-nums">{getDisplayLabel()}</span>
+            {#if displayLabel}
+                <span class="text-sm font-bold text-foreground tabular-nums">{displayLabel}</span>
             {/if}
-            <span class="font-semibold text-foreground">{dtEntry.entry.name}</span>
+            <span class="font-semibold text-foreground">{dtEntry.name}</span>
         </div>
+        {#if dtEntry.kind === 'GROUP'}
+            <!-- A group is one element on the printed form, worth the sum of its entries. -->
+            <span class="text-xs text-muted-foreground tabular-nums">Suma grupy: {formatScore(dtEntry.score)}</span>
+        {/if}
     </div>
 
-    {#if hasNestedEntries}
+    {#if dtEntry.entries.length > 0}
         <div class="border-l-2 border-primary/20 ml-2 lg:ml-5">
             <DtEntriesTable
-                entries={dtEntry.nestedEntries}
-                isFo={isFo}
-                showHeader={false}
+                bind:entries={dtEntry.entries}
+                {judges}
+                {isFo}
                 nested={true}
                 nestingLevel={nestingLevel + 1}
-                parentAllColumns={allColumns}
-                parentMaxJudgeCount={maxJudgeCount}
+                parentColumns={columns}
                 parentShowNoElementColumn={showNoElementColumn}
-                {validationErrors}
-                {anomalies}
+                {issues}
             />
         </div>
     {/if}
 {:else}
-    <!-- Scoring entry row -->
-    <div class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-start lg:gap-4 lg:px-5 {hasError ? 'border-l-3 border-l-destructive bg-destructive/5' : hasAnomaly ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
-        <!-- Left: Index + Name -->
+    <!-- Svelte does not narrow a bindable prop, so the scoring branch works on a typed alias. -->
+    {@const entry = dtEntry as DtScoringEntry}
+    {@const scoring = entry.scoring}
+    <div class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-start lg:gap-4 lg:px-5 {entryErrors.length > 0 ? 'border-l-3 border-l-destructive bg-destructive/5' : entryAnomalies.length > 0 ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
         <div class="min-w-0 lg:flex-1 lg:pt-1.5">
             <div class="flex items-start gap-2">
-                {#if getDisplayLabel()}
+                {#if displayLabel}
                     <span class="text-sm text-muted-foreground font-mono tabular-nums shrink-0 pt-0.5">
-                        {getDisplayLabel()}
+                        {displayLabel}
                     </span>
                 {/if}
                 <div class="flex flex-col gap-0.5">
-                    <span class="text-sm font-medium text-foreground">
-                        {dtEntry.entry.name}
-                    </span>
-                    {#if hasError}
+                    <span class="text-sm font-medium text-foreground">{entry.name}</span>
+                    {#each entryErrors as error}
                         <div class="flex items-center gap-1">
                             <CircleAlertIcon class="size-3 text-destructive shrink-0" />
-                            <span class="text-xs text-destructive">{entryErrors[0].message}</span>
+                            <span class="text-xs text-destructive">{error.message}</span>
                         </div>
-                    {/if}
-                    {#if hasAnomaly}
+                    {/each}
+                    {#each entryAnomalies as anomaly}
                         <div class="flex items-center gap-1">
                             <TriangleAlertIcon class="size-3 text-amber-600 shrink-0" />
-                            <span class="text-xs text-amber-600">{entryAnomalies[0].message}</span>
+                            <span class="text-xs text-amber-600">{anomaly.message}</span>
                         </div>
-                    {/if}
+                    {/each}
                 </div>
             </div>
         </div>
 
-        <!-- Right: Judge inputs. Below `lg` these wrap into a 2-up grid; four
+        <!-- Judge inputs. Below `lg` these wrap into a 2-up grid; four
              88px fields plus the 16rem no-element column never fit 390px. -->
         <div class="grid grid-cols-2 gap-2 lg:flex lg:items-start lg:shrink-0">
-            {#each allColumns as column}
-                {@const isEnabled = isColumnEnabled(column)}
-                {@const objectiveBucket = dtEntry.entry.scoring?.objectiveBucket}
-                {@const subjectiveRange = dtEntry.entry.scoring?.subjectiveRange}
-                {@const isObjective = dtEntry.entry.scoring?.scoringType === 'OBJECTIVE' && objectiveBucket}
-                {@const isSubjective = dtEntry.entry.scoring?.scoringType === 'SUBJECTIVE' && subjectiveRange}
-                {#if isObjective && objectiveBucket}
+            {#each columns as column}
+                {@const slots = entry[column.type]}
+                {#if !(column.judge in slots)}
+                    <!-- This judge type does not score the entry. -->
+                    <div class="hidden lg:block lg:w-[5.5rem]"></div>
+                {:else if scoring.scoringType === 'OBJECTIVE' && scoring.objectiveBucket}
                     <ObjectiveJudgeInput
-                        objectiveBucketName={objectiveBucket}
-                        label={getColumnLabel(column)}
-                        bind:value={dtEntry.results[column.type][column.judge]}
-                        disabled={!isEnabled || dtEntry.noElement}
+                        objectiveBucketName={scoring.objectiveBucket}
+                        label={columnLabel(column)}
+                        bind:value={slots[column.judge]}
+                        disabled={entry.noElement}
                     />
-                {:else if isSubjective && subjectiveRange}
+                {:else if scoring.scoringType === 'SUBJECTIVE' && scoring.subjectiveRange}
                     <SubjectiveJudgeInput
-                        subjectiveRangeName={subjectiveRange}
-                        isFo={isFo}
-                        label={getColumnLabel(column)}
-                        bind:value={dtEntry.results[column.type][column.judge]}
-                        disabled={!isEnabled || dtEntry.noElement}
+                        subjectiveRangeName={scoring.subjectiveRange}
+                        {isFo}
+                        label={columnLabel(column)}
+                        bind:value={slots[column.judge]}
+                        disabled={entry.noElement}
                     />
-                {:else if !isEnabled}
+                {:else}
                     <div class="hidden lg:block lg:w-[5.5rem]"></div>
                 {/if}
             {/each}
 
             {#if showNoElementColumn}
                 <div class="col-span-2 flex flex-col items-center justify-center gap-1.5 border-t border-border pt-2 lg:col-span-1 lg:w-[16rem] lg:ml-2 lg:border-t-0 lg:border-l lg:pl-2 lg:pt-0">
-                    {#if dtEntry.entry.scoring?.noElementEnabled}
-                        {@const entryId = dtEntry.entry.id ?? 0}
+                    {#if scoring.noElementEnabled}
                         <div class="flex items-center gap-2">
-                            <Checkbox
-                                id="no-element-{entryId}"
-                                bind:checked={dtEntry.noElement}
-                            />
+                            <Checkbox id="no-element-{entry.id}" bind:checked={entry.noElement} />
                             <!-- The column header carries this label from `lg` up. -->
-                            <label for="no-element-{entryId}" class="text-xs text-muted-foreground lg:hidden">
+                            <label for="no-element-{entry.id}" class="text-xs text-muted-foreground lg:hidden">
                                 Brak elementu
                             </label>
                         </div>
-                        {#if dtEntry.noElement}
+                        {#if entry.noElement}
                             <Input.Input
                                 type="text"
-                                bind:value={dtEntry.noElementComment}
+                                bind:value={entry.noElementComment}
                                 class="w-full h-7 text-xs"
                                 placeholder="Komentarz..."
                                 maxlength={100}
                             />
+                            <span class="text-[10px] text-muted-foreground">Element liczony jako 0 pkt</span>
                         {/if}
                     {/if}
                 </div>
             {/if}
         </div>
     </div>
-
-    {#if hasNestedEntries}
-        <div class="border-l-2 border-primary/20 ml-2 lg:ml-5">
-            <DtEntriesTable
-                entries={dtEntry.nestedEntries!}
-                isFo={isFo}
-                showHeader={false}
-                nested={true}
-                nestingLevel={nestingLevel + 1}
-                parentAllColumns={allColumns}
-                parentMaxJudgeCount={maxJudgeCount}
-                parentShowNoElementColumn={showNoElementColumn}
-                {validationErrors}
-                {anomalies}
-            />
-        </div>
-    {/if}
 {/if}

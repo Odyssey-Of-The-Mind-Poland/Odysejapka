@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="025-drop-team-results-score-snapshot" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="team_results"/>
+        </preConditions>
+        <comment>Scores and form state are computed from the submission on every read; the stored copies go.</comment>
+        <sql>
+            ALTER TABLE team_results
+                DROP COLUMN IF EXISTS form_state,
+                DROP COLUMN IF EXISTS raw_dt,
+                DROP COLUMN IF EXISTS raw_style,
+                DROP COLUMN IF EXISTS raw_penalty,
+                DROP COLUMN IF EXISTS raw_weight,
+                DROP COLUMN IF EXISTS raw_total;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

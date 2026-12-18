@@ -1,10 +1,10 @@
 <script lang="ts">
     import * as Select from "$lib/components/ui/select/index.js";
 
-    let {value = $bindable(), disabled = false} = $props<{
+    let {value = $bindable(), disabled = false}: {
         value?: number | string | null;
         disabled?: boolean;
-    }>();
+    } = $props();
 
     const options = Array.from({ length: 10 }, (_, i) => i + 1);
 

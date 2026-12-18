@@ -2,13 +2,14 @@
     import {Button} from "$lib/components/ui/button";
     import FormCard from "./FormCard.svelte";
     import PenaltyFormEntry from "./PenaltyFormEntry.svelte";
-    import type {FormEntryType, FormData} from "./types";
+    import PenaltyOvertimeEditor from "./PenaltyOvertimeEditor.svelte";
+    import type {FormEntryType, FormData, PenaltyType} from "./types";
 
     interface Props {
         title: string;
         entries: FormEntryType[];
         form: FormData;
-        onAddEntry: (category: 'penaltyEntries', type: 'PENALTY', penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA') => void;
+        onAddEntry: (category: 'penaltyEntries', type: 'PENALTY', penaltyType?: PenaltyType) => void;
         onRemoveEntry: (category: 'penaltyEntries', index: number) => void;
     }
 
@@ -22,12 +23,26 @@
                 onRemove={() => onRemoveEntry('penaltyEntries', index)}
         />
     {/snippet}
+    {#snippet footer()}
+        {#if form.overtime}
+            <div class="flex flex-col gap-2 rounded-lg border bg-muted/30 p-3">
+                <span class="text-sm font-semibold text-gray-700">Przekroczenie regulaminowego czasu</span>
+                <PenaltyOvertimeEditor
+                        value={form.overtime}
+                        onValueChange={(data) => form.overtime = data}
+                />
+                <span class="text-xs text-muted-foreground">
+                    Liczone automatycznie z czasu trwania występu ponad 8:00, maksymalnie 30 pkt. Tylko problemy humanistyczne.
+                </span>
+            </div>
+        {/if}
+    {/snippet}
     {#snippet addButtons()}
         <Button variant="outline" onclick={() => onAddEntry('penaltyEntries', 'PENALTY')}>
             Dodaj Karne
         </Button>
         <Button variant="outline" onclick={() => onAddEntry('penaltyEntries', 'PENALTY', 'ZERO_BALSA')}>
-            Dodaj Zero punktów za balse
+            Dodaj Zero punktów za balsę
         </Button>
     {/snippet}
 </FormCard>

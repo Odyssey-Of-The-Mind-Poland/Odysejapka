@@ -1,10 +1,11 @@
 <script lang="ts">
     import SelectWithLabel from "$lib/components/form/SelectWithLabel.svelte";
     import * as Select from "$lib/components/ui/select/index.js";
+    import type {PenaltyType} from "./types";
 
     interface Props {
-        value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
-        onValueChange?: (value: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA') => void;
+        value: PenaltyType;
+        onValueChange?: (value: PenaltyType) => void;
     }
 
     let {value = $bindable(), onValueChange}: Props = $props();
@@ -13,7 +14,7 @@
         SINGLE: 'Pojedyncza wartość',
         RANGE: 'Zakres',
         DISCRETE: 'Dyskretne wartości',
-        ZERO_BALSA: 'Zero punktów za balse'
+        ZERO_BALSA: 'Zero punktów za balsę',
     };
 </script>
 
@@ -22,7 +23,7 @@
     bind:value={value}
     flexClass="flex-1"
     triggerContent={() => typeLabels[value] || " "}
-    onValueChange={(v) => onValueChange?.(v as 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA')}
+    onValueChange={(v) => onValueChange?.(v as PenaltyType)}
 >
     <Select.Group>
         <Select.Item value="SINGLE" label={typeLabels['SINGLE']}>

@@ -5,7 +5,7 @@
     import {Button} from "$lib/components/ui/button";
     import {toast} from "svelte-sonner";
     import * as Separator from "$lib/components/ui/separator/index.js";
-    import {defaultEntry, type FormEntryType, type FormData, type JudgeTeam} from "./types";
+    import {defaultEntry, type FormEntryType, type FormData, type JudgeTeam, type PenaltyType} from "./types";
     import {recalculateSortIndexes} from "./sortIndexUtils";
     import ScoringCard from "./ScoringCard.svelte";
     import StyleCard from "./StyleCard.svelte";
@@ -27,7 +27,7 @@
     })
     let openJudgeTeamsDialog = $state(false);
 
-    function addEntry(category: 'dtEntries' | 'styleEntries' | 'penaltyEntries', type: 'SCORING' | 'SECTION' | 'SCORING_GROUP' | 'STYLE' | 'PENALTY', penaltyType?: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA') {
+    function addEntry(category: 'dtEntries' | 'styleEntries' | 'penaltyEntries', type: 'SCORING' | 'SECTION' | 'SCORING_GROUP' | 'STYLE' | 'PENALTY', penaltyType?: PenaltyType) {
         const newEntry: FormEntryType = defaultEntry(type, penaltyType)
         form = {
             ...(form ?? {dtEntries: [], styleEntries: [], penaltyEntries: []}),

@@ -1,11 +1,11 @@
 <script lang="ts">
     import * as Select from "$lib/components/ui/select/index.js";
 
-    let {value = $bindable(), values, disabled = false} = $props<{
+    let {value = $bindable(), values, disabled = false}: {
         value?: number | string | null;
         values: number[];
         disabled?: boolean;
-    }>();
+    } = $props();
 
     // Always include 0, remove duplicates and sort
     const allValues = $derived.by(() => {

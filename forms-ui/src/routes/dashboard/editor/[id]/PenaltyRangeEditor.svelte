@@ -38,7 +38,7 @@
             updateValue();
         }}
         type="number"
-        step="0.1"
+        step="1"
         flexClass="flex-1"
     />
     <InputWithLabel
@@ -49,7 +49,7 @@
             updateValue();
         }}
         type="number"
-        step="0.1"
+        step="1"
         flexClass="flex-1"
     />
 </div>

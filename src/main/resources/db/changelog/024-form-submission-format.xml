@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="024-problem-form-next-entry-id" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="problem_form"/>
+        </preConditions>
+        <comment>Counter for form entry ids, so ids of removed entries are never handed out again.</comment>
+        <sql>ALTER TABLE problem_form ADD COLUMN IF NOT EXISTS next_entry_id bigint;</sql>
+    </changeSet>
+
+    <!--
+        Rewrites team_results.results from the old flat list of judge results
+        ({"results": [{entryId, judgeType, judge, result, ...}], "weightHeldResults": {"-1": [...]}})
+        into the per-entry Submission format. Style and penalty results were both sent as STYLE judge 1,
+        so the problem's form decides which is which; without a form DT judges' results become DT and STYLE
+        ones style. Results of entries no longer in the form are dropped, several results of one judge are summed.
+    -->
+    <changeSet id="024-team-results-submission-format" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="team_results"/>
+            <tableExists tableName="problem_form"/>
+            <tableExists tableName="performance"/>
+        </preConditions>
+        <sql splitStatements="false"><![CDATA[
+WITH legacy AS (
+    SELECT tr.id, tr.results AS json, pf.form_data AS form
+    FROM team_results tr
+    JOIN performance p ON p.id = tr.performance_id
+    LEFT JOIN problem_form pf ON pf.problem = p.problem_entity_id
+    WHERE jsonb_typeof(tr.results -> 'results') = 'array'
+),
+result AS (
+    SELECT l.id,
+           (e ->> 'entryId')::bigint AS entry_id,
+           e ->> 'judgeType' AS judge_type,
+           (e ->> 'judge')::int AS judge,
+           COALESCE((e ->> 'result')::bigint, 0) AS points,
+           COALESCE((e ->> 'noElement')::boolean, false) AS no_element,
+           e ->> 'styleName' AS style_name,
+           COALESCE((e ->> 'zeroBalsa')::boolean, false) AS zero_balsa,
+           e ->> 'comment' AS comment,
+           x.ord,
+           CASE
+               WHEN l.form IS NULL THEN CASE WHEN e ->> 'judgeType' = 'STYLE' THEN 'style' ELSE 'dt' END
+               WHEN jsonb_path_exists(l.form, '$.dtEntries.** ? (@.type == "SCORING" && @.id == $id)', jsonb_build_object('id', e -> 'entryId')) THEN 'dt'
+               WHEN jsonb_path_exists(l.form, '$.styleEntries[*] ? (@.id == $id)', jsonb_build_object('id', e -> 'entryId')) THEN 'style'
+               WHEN jsonb_path_exists(l.form, '$.penaltyEntries[*] ? (@.id == $id)', jsonb_build_object('id', e -> 'entryId')) THEN 'penalty'
+           END AS kind
+    FROM legacy l
+    CROSS JOIN LATERAL jsonb_array_elements(l.json -> 'results') WITH ORDINALITY AS x(e, ord)
+),
+judge_scores AS (
+    SELECT id, entry_id, kind, judge_type, jsonb_object_agg(judge::text, total) AS scores
+    FROM (
+        SELECT id, entry_id, kind, judge_type, judge, sum(points) AS total
+        FROM result
+        WHERE kind IS NOT NULL
+        GROUP BY id, entry_id, kind, judge_type, judge
+    ) per_judge
+    GROUP BY id, entry_id, kind, judge_type
+),
+entry AS (
+    SELECT DISTINCT ON (r.id, r.entry_id, r.kind)
+           r.id, r.entry_id, r.kind,
+           CASE r.kind
+               WHEN 'dt' THEN jsonb_build_object(
+                   'a', COALESCE(a.scores, '{}'::jsonb),
+                   'b', COALESCE(b.scores, '{}'::jsonb),
+                   'noElement', r.no_element,
+                   'comment', CASE WHEN r.no_element THEN r.comment END)
+               WHEN 'style' THEN jsonb_build_object(
+                   'scores', COALESCE(s.scores, '{}'::jsonb),
+                   'styleName', (SELECT n.style_name FROM result n
+                                 WHERE n.id = r.id AND n.entry_id = r.entry_id AND n.kind = 'style' AND n.style_name IS NOT NULL
+                                 ORDER BY n.ord LIMIT 1))
+               ELSE jsonb_build_object(
+                   'points', CASE WHEN r.zero_balsa THEN NULL ELSE r.points END,
+                   'zeroBalsa', r.zero_balsa,
+                   'comment', r.comment)
+           END AS input
+    FROM result r
+    LEFT JOIN judge_scores a ON a.id = r.id AND a.entry_id = r.entry_id AND a.kind = r.kind AND a.judge_type = 'DT_A'
+    LEFT JOIN judge_scores b ON b.id = r.id AND b.entry_id = r.entry_id AND b.kind = r.kind AND b.judge_type = 'DT_B'
+    LEFT JOIN judge_scores s ON s.id = r.id AND s.entry_id = r.entry_id AND s.kind = r.kind AND s.judge_type = 'STYLE'
+    WHERE r.kind IS NOT NULL
+    ORDER BY r.id, r.entry_id, r.kind, r.ord
+)
+UPDATE team_results tr
+SET results = jsonb_build_object(
+    'dt', COALESCE((SELECT jsonb_object_agg(e.entry_id::text, e.input) FROM entry e WHERE e.id = l.id AND e.kind = 'dt'), '{}'::jsonb),
+    'style', COALESCE((SELECT jsonb_object_agg(e.entry_id::text, e.input) FROM entry e WHERE e.id = l.id AND e.kind = 'style'), '{}'::jsonb),
+    'penalties', COALESCE((SELECT jsonb_object_agg(e.entry_id::text, e.input) FROM entry e WHERE e.id = l.id AND e.kind = 'penalty'), '{}'::jsonb),
+    'weightsHeld', COALESCE(l.json -> 'weightHeldResults' -> '-1', '[]'::jsonb))
+FROM legacy l
+WHERE tr.id = l.id;
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="024-problem-form-overtime-rule" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="problem_form"/>
+        </preConditions>
+        <comment>The overtime penalty moves from a penalty entry to the form-level "overtime" rule.</comment>
+        <sql splitStatements="false"><![CDATA[
+UPDATE problem_form
+SET form_data = jsonb_set(
+        form_data,
+        '{penaltyEntries}',
+        COALESCE((SELECT jsonb_agg(e ORDER BY x.ord)
+                  FROM jsonb_array_elements(form_data -> 'penaltyEntries') WITH ORDINALITY AS x(e, ord)
+                  WHERE e ->> 'penaltyType' IS DISTINCT FROM 'OVERTIME'), '[]'::jsonb))
+    || jsonb_build_object('overtime', (SELECT e -> 'penaltyOvertime'
+                                       FROM jsonb_array_elements(form_data -> 'penaltyEntries') AS e
+                                       WHERE e ->> 'penaltyType' = 'OVERTIME'
+                                       LIMIT 1))
+WHERE jsonb_path_exists(form_data, '$.penaltyEntries[*] ? (@.penaltyType == "OVERTIME")');
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>

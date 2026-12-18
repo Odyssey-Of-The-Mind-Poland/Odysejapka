@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="026-team-results-performance-time-columns" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="team_results" columnName="performance_time"/>
+        </preConditions>
+        <comment>Splits the m:ss performance time string into minutes and seconds columns. Unreadable values are dropped.</comment>
+        <sql splitStatements="false"><![CDATA[
+            ALTER TABLE team_results
+                ADD COLUMN IF NOT EXISTS performance_minutes integer,
+                ADD COLUMN IF NOT EXISTS performance_seconds integer;
+
+            UPDATE team_results
+            SET performance_minutes = split_part(t.value, ':', 1)::integer,
+                performance_seconds = coalesce(nullif(split_part(t.value, ':', 2), '')::integer, 0)
+            FROM (SELECT id, regexp_replace(performance_time, '\s', '', 'g') AS value FROM team_results) t
+            WHERE t.id = team_results.id
+              AND t.value ~ '^\d+(:\d+)?$'
+              AND t.value !~ '^0+(:0+)?$';
+
+            ALTER TABLE team_results DROP COLUMN performance_time;
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>

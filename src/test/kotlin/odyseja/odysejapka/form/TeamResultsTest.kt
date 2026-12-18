@@ -1,7 +1,9 @@
 package odyseja.odysejapka.form
 
 import odyseja.odysejapka.city.KonkursLevel
-import odyseja.odysejapka.form.LongTermFormEntry.JudgesType
+import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.JudgesType
+import odyseja.odysejapka.form.sheet.PerformanceTime
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.entry
 import org.junit.jupiter.api.BeforeEach
@@ -32,13 +34,13 @@ class TeamResultsTest : FormTestBase() {
     fun `team form contains every form entry even before any results are submitted`() {
         val sheet = team().sheet()
 
-        assertThat(sheet.allDtEntries().map { it.entry.name })
+        assertThat(sheet.dtNames())
             .containsExactly("Kreatywność", "Pomiar", "Pojazd", "Wygląd", "Przejazd", "Start", "Meta")
         assertThat(sheet.styleEntries.map { it.entry.name }).containsExactly("Kostiumy", "Wolny wybór")
         assertThat(sheet.penaltyEntries.map { it.entry.name }).containsExactly("Spóźnienie", "Zero balsy")
         assertThat(sheet.dt("Kreatywność").a).containsExactly(entry(1, null))
         assertThat(sheet.style("Kostiumy").scores).containsExactly(entry(1, null))
-        assertThat(sheet.penalty("Spóźnienie").result).isNull()
+        assertThat(sheet.penalty("Spóźnienie").points).isNull()
     }
 
     @Test
@@ -46,14 +48,14 @@ class TeamResultsTest : FormTestBase() {
         val city = city(KonkursLevel.REGIONAL)
         val team = team(city, name = "Drużyna X")
 
-        val sheet = team.sheet()
+        val view = team.view()
 
-        assertThat(sheet.teamName).isEqualTo("Drużyna X")
-        assertThat(sheet.cityName).isEqualTo(city.name)
-        assertThat(sheet.problem).isEqualTo(PROBLEM_ID)
-        assertThat(sheet.isFo).isFalse()
-        assertThat(sheet.approved).isFalse()
-        assertThat(sheet.ranatra).isFalse()
+        assertThat(view.sheet.performance.teamName).isEqualTo("Drużyna X")
+        assertThat(view.sheet.performance.cityName).isEqualTo(city.name)
+        assertThat(view.sheet.performance.problem).isEqualTo(PROBLEM_ID)
+        assertThat(view.sheet.performance.isFo).isFalse()
+        assertThat(view.approved).isFalse()
+        assertThat(view.ranatra).isFalse()
     }
 
     @Test
@@ -96,11 +98,12 @@ class TeamResultsTest : FormTestBase() {
 
         team.submit {
             performanceAt = "12:30"
-            performanceTime = "7:45"
+            performanceTime = PerformanceTime(7, 45)
         }
 
         assertThat(team.sheet().performanceAt).isEqualTo("12:30")
-        assertThat(team.sheet().performanceTime).isEqualTo("7:45")
+        assertThat(team.sheet().performanceTime).isEqualTo(PerformanceTime(7, 45))
+        assertThat(team.stored().performanceTime).isEqualTo(PerformanceTime(7, 45))
     }
 
     @Test
@@ -133,7 +136,7 @@ class TeamResultsTest : FormTestBase() {
         }
 
         val sheet = team.sheet()
-        assertThat(sheet.penalty("Spóźnienie").result).isEqualTo(3L)
+        assertThat(sheet.penalty("Spóźnienie").points).isEqualTo(3L)
         assertThat(sheet.penalty("Spóźnienie").comment).isEqualTo("5 minut po czasie")
         assertThat(sheet.penalty("Zero balsy").zeroBalsa).isTrue()
         assertThat(sheet.penalty("Zero balsy").comment).isEqualTo("Konstrukcja się rozpadła")
@@ -155,7 +158,7 @@ class TeamResultsTest : FormTestBase() {
         val sheet = team.sheet()
         assertThat(sheet.dt("Kreatywność").a).containsExactly(entry(1, 9L), entry(2, null))
         assertThat(sheet.style("Kostiumy").scores).containsExactly(entry(1, null))
-        assertThat(sheet.penalty("Spóźnienie").result).isNull()
+        assertThat(sheet.penalty("Spóźnienie").points).isNull()
     }
 
     @Test
@@ -180,9 +183,9 @@ class TeamResultsTest : FormTestBase() {
         team.submit { }
 
         val sheet = team.sheet()
-        assertThat(sheet.allDtEntries().flatMap { it.a.values + it.b.values }).containsOnlyNulls()
+        assertThat(sheet.scoringEntries().flatMap { it.a.values + it.b.values }).containsOnlyNulls()
         assertThat(sheet.styleEntries.flatMap { it.scores.values }).containsOnlyNulls()
-        assertThat(sheet.penaltyEntries.map { it.result }).containsOnlyNulls()
+        assertThat(sheet.penaltyEntries.map { it.points }).containsOnlyNulls()
     }
 
     @Test
@@ -192,7 +195,7 @@ class TeamResultsTest : FormTestBase() {
 
         val sheet = team(city).sheet()
 
-        assertThat(sheet.judgeCount).isEqualTo(JudgeCount(3, 1, 2))
+        assertThat(sheet.judges).isEqualTo(JudgeCount(3, 1, 2))
         assertThat(sheet.dt("Kreatywność").a.keys).containsExactly(1, 2, 3)
         assertThat(sheet.dt("Kreatywność").b.keys).containsExactly(1)
         assertThat(sheet.style("Kostiumy").scores.keys).containsExactly(1, 2)
@@ -229,13 +232,41 @@ class TeamResultsTest : FormTestBase() {
 
         team.submit { weightsHeld(2.5, 5.0, 10.0) }
 
-        val weightHeld = team.sheet().weightHeldEntries.single()
-        assertThat(weightHeld.entry.id).isEqualTo(WeightHeldFormEntry.PROBLEM_4_ENTRY_ID)
-        assertThat(weightHeld.weights).containsExactly(2.5, 5.0, 10.0)
+        assertThat(team.sheet().weightHeld!!.weights).containsExactly(2.5, 5.0, 10.0)
     }
 
     @Test
     fun `other problems have no weight held entry`() {
-        assertThat(team().sheet().weightHeldEntries).isEmpty()
+        assertThat(team().sheet().weightHeld).isNull()
+    }
+
+    @Test
+    fun `DT entry has judge slots only for the judge types scoring it`() {
+        val sheet = team().sheet()
+
+        assertThat(sheet.dt("Kreatywność").a.keys).containsExactly(1)
+        assertThat(sheet.dt("Kreatywność").b.keys).containsExactly(1)
+        assertThat(sheet.dt("Pomiar").a.keys).containsExactly(1)
+        assertThat(sheet.dt("Pomiar").b).isEmpty()
+    }
+
+    @Test
+    fun `results of a removed entry do not show up on an entry added later`() {
+        val form = getForm()
+        val team = team()
+        team.submit {
+            dtA("Pomiar", 5)
+            dtA("Meta", 5)
+        }
+
+        val withoutMeta = defineForm {
+            subjective("Kreatywność", judges = JudgesType.A_PLUS_B, id = form.idOf("Kreatywność"))
+        }
+        defineForm {
+            subjective("Kreatywność", judges = JudgesType.A_PLUS_B, id = withoutMeta.idOf("Kreatywność"))
+            objective("Nowy")
+        }
+
+        assertThat(team.sheet().dt("Nowy").a).containsExactly(entry(1, null))
     }
 }

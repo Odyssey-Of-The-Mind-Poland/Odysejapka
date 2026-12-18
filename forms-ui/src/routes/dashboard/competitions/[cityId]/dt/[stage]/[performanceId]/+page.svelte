@@ -5,12 +5,11 @@
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import {
-		buildResults,
-		type TeamForm,
-		type PerformanceResultsRequest,
-		type Anomaly,
-		PERFORMANCE_AT_ENTRY_ID,
-		PERFORMANCE_TIME_ENTRY_ID
+		buildSubmission,
+		fieldIssue,
+		type TeamSheet,
+		type TeamSheetView,
+		type SubmissionRequest
 	} from '$lib/utils/form-results';
 	import * as Input from '$lib/components/ui/input/index.js';
 	import * as Label from '$lib/components/ui/label/index.js';
@@ -38,41 +37,39 @@
 	let teamUrl = $derived(`${stageUrl}/${performanceIdParam}`);
 
 	let teamFormQuery = $derived(
-		createOdysejaQuery<TeamForm>({
+		createOdysejaQuery<TeamSheetView>({
 			queryKey: ['teamForm', performanceIdParam],
 			path: `/api/v1/form/${performanceIdParam}/result`
 		})
 	);
 
-	let formData = $state<TeamForm | null>(null);
+	// Editable copy of the sheet; the query keeps what was last saved.
+	let formData = $state<TeamSheet | null>(null);
 	let savedResultsSnapshot = $state<string>('');
 
-	let validationErrors = $derived(teamFormQuery.data?.validationErrors ?? []);
-	let anomalies = $derived(teamFormQuery.data?.anomalies ?? []);
-	let hasValidationErrors = $derived(validationErrors.length > 0);
-	let performanceAtError = $derived(
-		validationErrors.find((e) => e.entryId === PERFORMANCE_AT_ENTRY_ID)
-	);
-	let performanceTimeError = $derived(
-		validationErrors.find((e) => e.entryId === PERFORMANCE_TIME_ENTRY_ID)
-	);
+	let issues = $derived(teamFormQuery.data?.issues ?? []);
+	let performanceAtError = $derived(fieldIssue(issues, 'PERFORMANCE_AT'));
+	let performanceTimeError = $derived(fieldIssue(issues, 'PERFORMANCE_TIME'));
 
-	let currentResultsSnapshot = $derived(formData ? JSON.stringify(buildResults(formData)) : '');
+	let currentResultsSnapshot = $derived(formData ? JSON.stringify(buildSubmission(formData)) : '');
 	let isDirty = $derived(currentResultsSnapshot !== savedResultsSnapshot);
+	let isPerformanceTimeChanged = $derived.by(() => {
+		const saved = teamFormQuery.data?.sheet;
+		if (!formData || !saved) return false;
+		const time = (sheet: TeamSheet) => JSON.stringify(buildSubmission(sheet).performanceTime);
+		return time(formData) !== time(saved);
+	});
 
 	$effect(() => {
 		if (teamFormQuery.data) {
-			const data = {
-				...teamFormQuery.data,
-				weightHeldEntries: teamFormQuery.data.weightHeldEntries ?? []
-			};
-			formData = JSON.parse(JSON.stringify(data));
-			savedResultsSnapshot = JSON.stringify(buildResults(data));
+			const sheet = teamFormQuery.data.sheet;
+			formData = JSON.parse(JSON.stringify(sheet));
+			savedResultsSnapshot = JSON.stringify(buildSubmission(sheet));
 		}
 	});
 
 	let saveMutation = $derived(
-		createPutMutation<unknown, PerformanceResultsRequest>({
+		createPutMutation<unknown, SubmissionRequest>({
 			path: () => `/api/v1/form/${performanceIdParam}/result`,
 			queryKey: ['teamForm', performanceIdParam],
 			onSuccess: () => {
@@ -82,7 +79,7 @@
 	);
 
 	let user = $derived($currentUser);
-	let problemNumber = $derived(teamFormQuery.data?.problem);
+	let problemNumber = $derived(teamFormQuery.data?.sheet.performance.problem);
 	let canApprove = $derived(
 		(user?.roles?.some((r) => r === 'ADMINISTRATOR') ||
 			(user?.roles?.includes('KAPITAN') &&
@@ -116,7 +113,7 @@
 	function handleSave() {
 		if (!formData) return;
 
-		const request = buildResults(formData);
+		const request = buildSubmission(formData);
 		saveMutation.mutate(request);
 	}
 
@@ -148,12 +145,12 @@
 					</div>
 					{#if formData}
 						<h1 class="text-xl font-semibold tracking-tight">
-							{formData.teamName} – {formData.cityName}
+							{formData.performance.teamName} – {formData.performance.cityName}
 						</h1>
 						<div class="text-muted-foreground flex items-center gap-2 text-sm">
-							<span>Problem {formData.problem}: </span>
+							<span>Problem {formData.performance.problem}</span>
 							<span>·</span>
-							<span>{formData.age} Grupa wiekowa</span>
+							<span>{formData.performance.age} Grupa wiekowa</span>
 						</div>
 					{:else}
 						<h1 class="text-xl font-semibold tracking-tight">Formularz drużyny</h1>
@@ -238,16 +235,32 @@
 						{/if}
 					</div>
 					<div class="flex flex-col gap-2">
-						<Label.Root for="performanceTime">Czas trwania</Label.Root>
-						<Input.Input
-							id="performanceTime"
-							type="time"
-							placeholder="np. 8"
-							class={performanceTimeError
-								? 'border-destructive focus-visible:ring-destructive'
-								: ''}
-							bind:value={formData.performanceTime}
-						/>
+						<Label.Root for="performanceTimeMinutes">Czas trwania</Label.Root>
+						<div class="flex items-center gap-2">
+							<Input.Input
+								id="performanceTimeMinutes"
+								type="number"
+								min="0"
+								inputmode="numeric"
+								placeholder="8"
+								aria-label="Minuty"
+								class="w-20 {performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}"
+								bind:value={formData.performanceTime.minutes}
+							/>
+							<span class="text-muted-foreground text-sm">min</span>
+							<Input.Input
+								id="performanceTimeSeconds"
+								type="number"
+								min="0"
+								max="59"
+								inputmode="numeric"
+								placeholder="00"
+								aria-label="Sekundy"
+								class="w-20 {performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}"
+								bind:value={formData.performanceTime.seconds}
+							/>
+							<span class="text-muted-foreground text-sm">s</span>
+						</div>
 						{#if performanceTimeError}
 							<p class="text-destructive text-sm">{performanceTimeError.message}</p>
 						{/if}
@@ -257,15 +270,22 @@
 
 			<DtEntriesTable
 				bind:entries={formData.dtEntries}
-				isFo={formData.isFo}
-				{validationErrors}
-				{anomalies}
+				judges={formData.judges}
+				isFo={formData.performance.isFo}
+				{issues}
 			/>
-			<WeightHeldEntriesTable bind:entries={formData.weightHeldEntries} {validationErrors} />
-			<StyleEntriesTable bind:entries={formData.styleEntries} {validationErrors} />
-			<PenaltyEntriesTable bind:entries={formData.penaltyEntries} {validationErrors} {anomalies} />
+			{#if formData.weightHeld}
+				<WeightHeldEntriesTable bind:weightHeld={formData.weightHeld} {issues} />
+			{/if}
+			<StyleEntriesTable bind:entries={formData.styleEntries} judgeCount={formData.judges.style} {issues} />
+			<PenaltyEntriesTable
+				bind:entries={formData.penaltyEntries}
+				{issues}
+				overtimePoints={teamFormQuery.data?.sheet.overtimePoints ?? null}
+				overtimeStale={isPerformanceTimeChanged}
+			/>
 
-			{#if formData.dtEntries.length === 0 && formData.styleEntries.length === 0 && formData.penaltyEntries.length === 0 && formData.weightHeldEntries.length === 0}
+			{#if formData.dtEntries.length === 0 && formData.styleEntries.length === 0 && formData.penaltyEntries.length === 0 && !formData.weightHeld}
 				<div class="rounded-lg border border-dashed p-12 text-center">
 					<FileTextIcon class="text-muted-foreground/40 mx-auto mb-3 size-10" />
 					<p class="text-muted-foreground font-medium">Nie znaleziono wpisów</p>

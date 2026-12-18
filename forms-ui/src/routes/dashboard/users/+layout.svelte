@@ -1,13 +1,15 @@
 <script lang="ts">
+    import type {Snippet} from 'svelte';
     import {goto} from '$app/navigation';
     import {page} from '$app/state';   // reactive object
 
     import * as Drawer from '$lib/components/ui/drawer/index.js';
     import * as Table from '$lib/components/ui/table/index.js';
 
-    let {children, data} = $props<{
+    let {children, data}: {
+        children: Snippet;
         data: { users: User[]; fetchError?: string };
-    }>();
+    } = $props();
 
     const routeId = $derived(page.params.id);
 

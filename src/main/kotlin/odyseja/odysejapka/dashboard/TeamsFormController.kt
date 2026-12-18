@@ -1,7 +1,8 @@
 package odyseja.odysejapka.dashboard
 
-import odyseja.odysejapka.form.TeamResultEntity
-import odyseja.odysejapka.form.TeamResultService
+import odyseja.odysejapka.form.sheet.TeamSheetService
+import odyseja.odysejapka.form.submission.TeamResultEntity
+import odyseja.odysejapka.form.submission.TeamResultService
 import odyseja.odysejapka.spontan.SpontanResultEntity
 import odyseja.odysejapka.spontan.SpontanResultService
 import odyseja.odysejapka.timetable.PerformanceGroup
@@ -18,7 +19,8 @@ class TeamsFormController(
     private val stageAccessService: StageAccessService,
     private val userAccessService: UserAccessService,
     private val teamResultService: TeamResultService,
-    private val spontanResultService: SpontanResultService
+    private val spontanResultService: SpontanResultService,
+    private val teamSheetService: TeamSheetService,
 ) {
 
     @GetMapping
@@ -34,12 +36,13 @@ class TeamsFormController(
 
         val teamResults = getTeamResults(performanceIds)
         val spontanResults = getSpontanResults(performanceIds)
+        val sheets = teamSheetService.summaries(performanceIds)
 
         return filteredGroups.map { group ->
             TeamListGroup(
                 group = group.group,
                 performances = group.performances.map { p ->
-                    TeamListPerformance.from(p, teamResults[p.id], spontanResults[p.id])
+                    TeamListPerformance.from(p, teamResults[p.id], sheets[p.id], spontanResults[p.id])
                 }
             )
         }
