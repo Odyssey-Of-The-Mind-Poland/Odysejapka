@@ -1,4 +1,5 @@
 <script lang="ts">
+    import {declineWord} from "$lib/utils/polish-declension";
     import type {Issue, StyleSheetEntry} from "$lib/utils/form-results";
     import StyleEntryRow from "./StyleEntryRow.svelte";
     import PaletteIcon from "@lucide/svelte/icons/palette";
@@ -25,7 +26,7 @@
             </div>
             <div>
                 <h2 class="text-lg font-semibold tracking-tight">Styl</h2>
-                <p class="text-xs text-muted-foreground">{entries.length} {entries.length === 1 ? 'wpis' : 'wpisów'}</p>
+                <p class="text-xs text-muted-foreground">{entries.length} {declineWord('wpis', entries.length)}</p>
             </div>
         </div>
         <div class="rounded-xl border bg-card shadow-sm overflow-hidden divide-y divide-border">

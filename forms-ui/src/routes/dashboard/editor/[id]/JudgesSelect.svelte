@@ -18,7 +18,7 @@
 <SelectWithLabel 
     label="Sędziowie" 
     bind:value={value} 
-    flexClass="w-full"
+    flexClass="sm:w-32"
     triggerContent={() => judgeLabels[value] || " "}
 >
     <Select.Group>

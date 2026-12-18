@@ -1,12 +1,8 @@
 <script lang="ts">
-    import * as Card from '$lib/components/ui/card/index.js';
     import * as Collapsible from '$lib/components/ui/collapsible/index.js';
-    import {Button} from '$lib/components/ui/button';
-    import Trash2Icon from '@lucide/svelte/icons/trash-2';
-    import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
-    import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical";
     import type {FormEntryType, PenaltyType, RangeData, DiscreteData, SingleData} from "./types";
     import {formatSortIndex} from "./sortIndexUtils";
+    import EntryCardHeader from "./EntryCardHeader.svelte";
     import EntryNameInput from "./EntryNameInput.svelte";
     import PenaltyTypeSelect from "./PenaltyTypeSelect.svelte";
     import PenaltyRangeEditor from "./PenaltyRangeEditor.svelte";
@@ -75,62 +71,33 @@
 
 </script>
 
-<Collapsible.Root bind:open={isOpen}>
-    <Card.Root>
-        <Collapsible.Trigger class="w-full flex items-center justify-between p-2 cursor-pointer">
-            <div class="flex items-center gap-2">
-                <GripVerticalIcon class="h-4 w-4 text-gray-400 cursor-grab active:cursor-grabbing" />
-                <span class="font-semibold text-gray-700 min-w-8">{displayIndex}.</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <ChevronDownIcon class="h-4 w-4 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
-                {#if onRemove}
-                    <Button
-                            variant="ghost"
-                            size="icon"
-                            onclick={(e) => {
-                                e.stopPropagation();
-                                onRemove?.();
-                            }}
-                            class="shrink-0"
-                            title="Usuń wpis"
-                    >
-                        <Trash2Icon class="h-4 w-4 text-destructive"/>
-                    </Button>
-                {/if}
-            </div>
-        </Collapsible.Trigger>
-        <Collapsible.Content>
-            <div class="flex gap-4 p-2">
-                <div class="flex grow items-center gap-2 w-150">
-                    <EntryNameInput bind:value={entry.name} id={entry.id} />
-                </div>
-                <div class="flex items-center gap-2">
-                    <PenaltyTypeSelect
-                        value={currentType}
-                        onValueChange={setPenaltyType}
-                    />
-                </div>
-                {#if entry.penaltyType === 'ZERO_BALSA'}
-                    <!-- Zero punktów za balse - no additional data needed -->
-                {:else if entry.penaltyRange}
-                    <PenaltyRangeEditor 
-                        value={entry.penaltyRange} 
-                        onValueChange={handleRangeChange}
-                    />
-                {:else if entry.penaltyDiscrete}
-                    <PenaltyDiscreteEditor 
-                        value={entry.penaltyDiscrete} 
-                        onValueChange={handleDiscreteChange}
-                    />
-                {:else if entry.penaltySingle}
-                    <PenaltySingleEditor 
-                        value={entry.penaltySingle} 
-                        onValueChange={handleSingleChange}
-                    />
-                {/if}
-            </div>
-        </Collapsible.Content>
-    </Card.Root>
+<Collapsible.Root bind:open={isOpen} class="rounded-lg border bg-card shadow-xs">
+    <EntryCardHeader index={displayIndex} name={entry.name} {isOpen} {onRemove}/>
+    <Collapsible.Content>
+        <div class="flex flex-col gap-4 border-t px-3 py-3 lg:flex-row lg:items-end">
+            <EntryNameInput bind:value={entry.name} id={entry.id}/>
+            <PenaltyTypeSelect
+                value={currentType}
+                onValueChange={setPenaltyType}
+            />
+            {#if entry.penaltyType === 'ZERO_BALSA'}
+                <!-- Zero punktów za balsę - no additional data needed -->
+            {:else if entry.penaltyRange}
+                <PenaltyRangeEditor
+                    value={entry.penaltyRange}
+                    onValueChange={handleRangeChange}
+                />
+            {:else if entry.penaltyDiscrete}
+                <PenaltyDiscreteEditor
+                    value={entry.penaltyDiscrete}
+                    onValueChange={handleDiscreteChange}
+                />
+            {:else if entry.penaltySingle}
+                <PenaltySingleEditor
+                    value={entry.penaltySingle}
+                    onValueChange={handleSingleChange}
+                />
+            {/if}
+        </div>
+    </Collapsible.Content>
 </Collapsible.Root>
-

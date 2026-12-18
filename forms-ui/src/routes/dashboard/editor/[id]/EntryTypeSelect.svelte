@@ -15,8 +15,9 @@
 </script>
 
 <SelectWithLabel 
-    label="Typ" 
-    bind:value={value} 
+    label="Typ"
+    bind:value={value}
+    flexClass="sm:w-44"
     triggerContent={() => typeLabels[value] || " "}
 >
     <Select.Group>

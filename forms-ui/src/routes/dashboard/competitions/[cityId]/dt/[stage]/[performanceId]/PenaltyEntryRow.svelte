@@ -94,7 +94,7 @@
             <Input.Input
                 type="text"
                 bind:value={penaltyEntry.comment}
-                class="w-full h-8 text-sm transition-colors"
+                class="w-full h-10 text-sm transition-colors md:h-9 lg:h-8"
                 disabled={!isCommentEnabled}
                 placeholder={isCommentEnabled ? "Komentarz..." : ""}
                 maxlength={maxCommentLength}

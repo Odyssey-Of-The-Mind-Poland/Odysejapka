@@ -21,7 +21,7 @@
 <SelectWithLabel
     label="Typ kary"
     bind:value={value}
-    flexClass="flex-1"
+    flexClass="lg:w-52"
     triggerContent={() => typeLabels[value] || " "}
     onValueChange={(v) => onValueChange?.(v as PenaltyType)}
 >

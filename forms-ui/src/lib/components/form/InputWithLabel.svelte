@@ -13,22 +13,21 @@
 
     let {label, value = $bindable(), id, class: className = '', flexClass = 'flex-1', onInput, type, ...inputProps}: Props = $props();
 
-    let inputId = id?.toString() || `input-${Math.random().toString(36).substr(2, 9)}`;
-    let inputType = type ?? 'text';
+    const fallbackId = $props.id();
+    let inputId = $derived(id != null ? `input-${id}` : fallbackId);
 </script>
 
-<div class="group relative {flexClass}">
+<div class="group flex min-w-0 flex-col gap-1.5 {flexClass}">
     <label
-            class="absolute top-0 z-10 block pointer-events-none cursor-default px-2 text-xs font-medium text-muted-foreground transition-colors group-focus-within:text-primary"
+            class="text-xs font-medium text-muted-foreground transition-colors group-focus-within:text-foreground"
             for={inputId}
     >
-        <span class="inline-flex bg-background px-1 rounded-sm">{label}</span>
+        {label}
     </label>
     <Input
         bind:value={value}
-        class="w-full dark:bg-background pt-5 transition-colors focus:border-primary/50 {className}"
-        placeholder=" "
-        type={inputType}
+        class="w-full {className}"
+        type={type ?? 'text'}
         id={inputId}
         oninput={onInput}
         {...(inputProps as any)}

@@ -7,17 +7,17 @@
     }
 
     const categoryLabels = {
-        SUBJECTIVE: 'SUBIEKTYWNA',
-        OBJECTIVE: 'OBIEKTYWNA'
+        SUBJECTIVE: 'Subiektywna',
+        OBJECTIVE: 'Obiektywna'
     };
 
     let {value = $bindable()}: Props = $props();
 </script>
 
 <SelectWithLabel 
-    label="Typ kategori" 
+    label="Typ kategorii" 
     bind:value={value} 
-    flexClass="w-full sm:w-[180px]"
+    flexClass="sm:w-44"
     triggerContent={() => categoryLabels[value] || " "}
 >
     <Select.Group>

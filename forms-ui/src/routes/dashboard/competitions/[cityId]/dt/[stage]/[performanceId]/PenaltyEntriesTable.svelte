@@ -1,4 +1,5 @@
 <script lang="ts">
+    import {declineWord} from "$lib/utils/polish-declension";
     import type { Issue, PenaltySheetEntry } from "$lib/utils/form-results";
     import PenaltyEntryRow from "./PenaltyEntryRow.svelte";
     import OvertimePenaltyRow from "./OvertimePenaltyRow.svelte";
@@ -22,7 +23,7 @@
             </div>
             <div>
                 <h2 class="text-lg font-semibold tracking-tight">Karne</h2>
-                <p class="text-xs text-muted-foreground">{count} {count === 1 ? 'wpis' : 'wpisów'}</p>
+                <p class="text-xs text-muted-foreground">{count} {declineWord('wpis', count)}</p>
             </div>
         </div>
         <div class="rounded-xl border bg-card shadow-sm overflow-hidden divide-y divide-border">

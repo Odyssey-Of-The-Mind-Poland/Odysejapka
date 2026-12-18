@@ -6,6 +6,8 @@ export function declineWord(word: string, n: number, nounCase?:
             return determineDeclension(word, "sekundy", "sekund", n);
         case "minuta":
             return determineDeclension(word, "minuty", "minut", n);
+        case "wpis":
+            return determineDeclension(word, "wpisy", "wpisów", n);
         case "punkt":
             return determineDeclension(word, "punkty", "punktów", n);
         case "każda":

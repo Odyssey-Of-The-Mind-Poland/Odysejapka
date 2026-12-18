@@ -34,6 +34,6 @@
     }}
     type="number"
     step="1"
-    flexClass="flex-1"
+    flexClass="lg:w-32"
 />
 

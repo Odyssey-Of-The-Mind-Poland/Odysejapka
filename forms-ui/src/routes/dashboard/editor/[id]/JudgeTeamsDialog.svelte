@@ -2,6 +2,7 @@
     import * as Dialog from '$lib/components/ui/dialog/index.js';
     import {Button} from '$lib/components/ui/button/index.js';
     import {Spinner} from '$lib/components/ui/spinner';
+    import {Input} from '$lib/components/ui/input';
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
     import type {City, JudgeTeam} from "./types";
     import {toast} from "svelte-sonner";
@@ -70,72 +71,65 @@
 
 </script>
 
-<Dialog.Root open={open} onOpenChange={v => (open = v)}>
-    <Dialog.Content>
-        <div class="p-4">
-            <h2 class="text-lg font-bold mb-4">Dobierz zespoły sędziowskie</h2>
+{#snippet countInput(city: City, field: keyof JudgeTeam["judgeCount"], label: string)}
+    <Input
+            type="number"
+            min="0"
+            inputmode="numeric"
+            aria-label="{label} – {city.name}"
+            class="mx-auto w-16 text-center tabular-nums"
+            value={judgeTeams.find(team => team.cityId === city.id)?.judgeCount[field] ?? 1}
+            oninput={(e) => updateJudgeTeam(city.id, field, e)}
+    />
+{/snippet}
 
-            {#if cityQuery.isPending}
-                <Spinner size="sm" />
-            {:else if cityQuery.error}
-                <div class="text-red-500 mb-4">{String(cityQuery.error)}</div>
-            {:else}
-                <table class="table-auto w-full border-collapse border border-gray-300 px-4 py-2">
-                    <thead>
+<Dialog.Root open={open} onOpenChange={v => (open = v)}>
+    <Dialog.Content class="sm:max-w-xl">
+        <Dialog.Header>
+            <Dialog.Title>Zespoły sędziowskie</Dialog.Title>
+            <Dialog.Description>Liczba sędziów w każdym konkursie dla problemu {problem}.</Dialog.Description>
+        </Dialog.Header>
+
+        {#if cityQuery.isPending}
+            <div class="flex justify-center py-8">
+                <Spinner size="sm"/>
+            </div>
+        {:else if cityQuery.error}
+            <p class="text-sm text-destructive">{String(cityQuery.error)}</p>
+        {:else}
+            <div class="overflow-x-auto rounded-lg border">
+                <table class="w-full text-sm">
+                    <thead class="bg-muted/50 text-xs text-muted-foreground">
                     <tr>
-                        <th class="w-2/5 border px-2 py-1">Konkurs</th>
-                        <th class="border px-2 py-1">Sędziowie A</th>
-                        <th class="border px-2 py-1">Sędziowie B</th>
-                        <th class="border px-2 py-1">Sędziowie Stylu</th>
+                        <th class="px-3 py-2 text-left font-medium">Konkurs</th>
+                        <th class="px-2 py-2 font-medium">DT A</th>
+                        <th class="px-2 py-2 font-medium">DT B</th>
+                        <th class="px-2 py-2 font-medium">Styl</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    {#each cities as city}
+                    <tbody class="divide-y">
+                    {#each cities as city (city.id)}
                         <tr>
-                            <td class="w-2/5 border border-gray-300 px-4 py-2 text-left">
-                                <p>{city.name}</p>
-                                <p class="px-0 text-xs text-muted-foreground">{city.level === "FINAL"
+                            <td class="px-3 py-2">
+                                <p class="font-medium">{city.name}</p>
+                                <p class="text-xs text-muted-foreground">{city.level === "FINAL"
                                     ? "Finał Ogólnopolski"
                                     : "Finał Regionalny"
                                 }</p>
                             </td>
-                            <td class="border border-gray-300 px-4 py-2">
-                                <input
-                                        type="number"
-                                        min="0"
-                                        class="w-full border rounded px-2 py-1"
-                                        value={judgeTeams.find(team => team.cityId === city.id)?.judgeCount.dtA ?? 1}
-                                        oninput={(e) => updateJudgeTeam(city.id, 'dtA', e)}
-                                />
-                            </td>
-                            <td class="border border-gray-300 px-4 py-2">
-                                <input
-                                        type="number"
-                                        min="0"
-                                        class="w-full border rounded px-2 py-1"
-                                        value={judgeTeams.find(team => team.cityId === city.id)?.judgeCount.dtB ?? 1}
-                                        oninput={(e) => updateJudgeTeam(city.id, 'dtB', e)}
-                                />
-                            </td>
-                            <td class="border border-gray-300 px-4 py-2">
-                                <input
-                                        type="number"
-                                        min="0"
-                                        class="w-full border rounded px-2 py-1"
-                                        value={judgeTeams.find(team => team.cityId === city.id)?.judgeCount.style ?? 1}
-                                        oninput={(e) => updateJudgeTeam(city.id, 'style', e)}
-                                />
-                            </td>
+                            <td class="px-2 py-2">{@render countInput(city, 'dtA', 'Sędziowie A')}</td>
+                            <td class="px-2 py-2">{@render countInput(city, 'dtB', 'Sędziowie B')}</td>
+                            <td class="px-2 py-2">{@render countInput(city, 'style', 'Sędziowie stylu')}</td>
                         </tr>
                     {/each}
                     </tbody>
                 </table>
-            {/if}
-
-            <div class="mt-4 flex justify-end gap-4">
-                <Button onclick={cancelChanges} variant="secondary">Anuluj</Button>
-                <Button onclick={saveJudgeTeams} disabled={!isDirty}>Zapisz</Button>
             </div>
-        </div>
+        {/if}
+
+        <Dialog.Footer>
+            <Button onclick={cancelChanges} variant="outline">Anuluj</Button>
+            <Button onclick={saveJudgeTeams} disabled={!isDirty}>Zapisz</Button>
+        </Dialog.Footer>
     </Dialog.Content>
 </Dialog.Root>

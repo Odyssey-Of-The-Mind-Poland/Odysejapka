@@ -1,4 +1,5 @@
 <script lang="ts">
+    import {declineWord} from "$lib/utils/polish-declension";
     import {scoringEntries, type DtSheetEntry, type Issue, type JudgeColumn, type JudgeCount} from "$lib/utils/form-results";
     import DtEntryRow from "./DtEntryRow.svelte";
     import ClipboardListIcon from "@lucide/svelte/icons/clipboard-list";
@@ -51,7 +52,7 @@
                 </div>
                 <div>
                     <h2 class="text-lg font-semibold tracking-tight">Punktacja długoterminowa</h2>
-                    <p class="text-xs text-muted-foreground">{entries.length} {entries.length === 1 ? 'wpis' : 'wpisów'}</p>
+                    <p class="text-xs text-muted-foreground">{entries.length} {declineWord('wpis', entries.length)}</p>
                 </div>
             </div>
         {/if}

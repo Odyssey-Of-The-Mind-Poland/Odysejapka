@@ -29,21 +29,18 @@
 </script>
 
 {#if bucketsQuery.data && scoring}
-    <div class="flex items-center gap-4 w-full">
-        <SelectWithLabel 
-            label="Możliwe wartości punktowe" 
-            bind:value={scoring.objectiveBucket} 
-            flexClass="w-full"
-            triggerContent={() => selectedBucket?.displayName || "Wybierz buckety"}
-        >
-            <Select.Group>
-                {#each bucketsQuery.data as bucket}
-                    <Select.Item value={bucket.name} label={bucket.displayName}>
-                        {bucket.displayName}
-                    </Select.Item>
-                {/each}
-            </Select.Group>
-        </SelectWithLabel>
-    </div>
+    <SelectWithLabel
+        label="Możliwe wartości punktowe"
+        bind:value={scoring.objectiveBucket}
+        flexClass="flex-1 sm:min-w-56"
+        triggerContent={() => selectedBucket?.displayName || "Wybierz wartości"}
+    >
+        <Select.Group>
+            {#each bucketsQuery.data as bucket}
+                <Select.Item value={bucket.name} label={bucket.displayName}>
+                    {bucket.displayName}
+                </Select.Item>
+            {/each}
+        </Select.Group>
+    </SelectWithLabel>
 {/if}
-

@@ -1,5 +1,6 @@
 <script lang="ts">
     import {Button} from "$lib/components/ui/button";
+    import PlusIcon from "@lucide/svelte/icons/plus";
     import FormCard from "./FormCard.svelte";
     import PenaltyFormEntry from "./PenaltyFormEntry.svelte";
     import PenaltyOvertimeEditor from "./PenaltyOvertimeEditor.svelte";
@@ -25,8 +26,8 @@
     {/snippet}
     {#snippet footer()}
         {#if form.overtime}
-            <div class="flex flex-col gap-2 rounded-lg border bg-muted/30 p-3">
-                <span class="text-sm font-semibold text-gray-700">Przekroczenie regulaminowego czasu</span>
+            <div class="flex flex-col gap-2 rounded-lg border border-dashed bg-muted/30 p-3">
+                <span class="text-sm font-medium text-foreground">Przekroczenie regulaminowego czasu</span>
                 <PenaltyOvertimeEditor
                         value={form.overtime}
                         onValueChange={(data) => form.overtime = data}
@@ -38,11 +39,13 @@
         {/if}
     {/snippet}
     {#snippet addButtons()}
-        <Button variant="outline" onclick={() => onAddEntry('penaltyEntries', 'PENALTY')}>
-            Dodaj Karne
+        <Button variant="outline" size="sm" onclick={() => onAddEntry('penaltyEntries', 'PENALTY')}>
+            <PlusIcon/>
+            Karne
         </Button>
-        <Button variant="outline" onclick={() => onAddEntry('penaltyEntries', 'PENALTY', 'ZERO_BALSA')}>
-            Dodaj Zero punktów za balsę
+        <Button variant="outline" size="sm" onclick={() => onAddEntry('penaltyEntries', 'PENALTY', 'ZERO_BALSA')}>
+            <PlusIcon/>
+            Zero punktów za balsę
         </Button>
     {/snippet}
 </FormCard>

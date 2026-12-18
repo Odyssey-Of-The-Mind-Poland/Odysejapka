@@ -3,6 +3,7 @@
     import {createOdysejaQuery} from "$lib/queries";
     import type {ScoringData} from "./types";
     import SelectWithLabel from '$lib/components/form/SelectWithLabel.svelte';
+    import InputWithLabel from '$lib/components/form/InputWithLabel.svelte';
 
     interface Props {
         scoring: ScoringData;
@@ -29,11 +30,11 @@
 </script>
 
 {#if rangesQuery.data && scoring}
-    <div class="flex items-center gap-4 w-full">
-        <SelectWithLabel 
-            label="Zakres" 
-            bind:value={scoring.subjectiveRange} 
-            flexClass="w-full"
+    <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-end">
+        <SelectWithLabel
+            label="Zakres"
+            bind:value={scoring.subjectiveRange}
+            flexClass="flex-1 sm:min-w-56"
             triggerContent={() => selectedRange?.displayName || "Wybierz zakres"}
         >
             <Select.Group>
@@ -45,33 +46,9 @@
             </Select.Group>
         </SelectWithLabel>
         {#if selectedRange}
-            <SelectWithLabel 
-                label="FR" 
-                value={selectedRange.frDisplay}
-                disabled={true}
-                flexClass="w-full"
-                triggerContent={() => selectedRange.frDisplay}
-            >
-                <Select.Group>
-                    <Select.Item value={selectedRange.frDisplay} label={selectedRange.frDisplay}>
-                        {selectedRange.frDisplay}
-                    </Select.Item>
-                </Select.Group>
-            </SelectWithLabel>
-            <SelectWithLabel 
-                label="FO" 
-                value={selectedRange.foDisplay}
-                disabled={true}
-                flexClass="w-full"
-                triggerContent={() => selectedRange.foDisplay}
-            >
-                <Select.Group>
-                    <Select.Item value={selectedRange.foDisplay} label={selectedRange.foDisplay}>
-                        {selectedRange.foDisplay}
-                    </Select.Item>
-                </Select.Group>
-            </SelectWithLabel>
+            <!-- Derived from the range, shown for reference only. -->
+            <InputWithLabel label="FR" value={selectedRange.frDisplay} readonly tabindex={-1} flexClass="sm:w-40" class="bg-muted/50 text-muted-foreground"/>
+            <InputWithLabel label="FO" value={selectedRange.foDisplay} readonly tabindex={-1} flexClass="sm:w-40" class="bg-muted/50 text-muted-foreground"/>
         {/if}
     </div>
 {/if}
-

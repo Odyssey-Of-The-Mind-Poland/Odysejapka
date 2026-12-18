@@ -21,7 +21,7 @@
     <div class="flex flex-col gap-1 lg:shrink-0">
         <span class="text-[10px] text-muted-foreground leading-none">Wartość</span>
         <div class="flex items-center gap-3">
-            <div class="flex h-10 w-full items-center rounded-md border bg-muted/50 px-3 text-sm tabular-nums text-muted-foreground lg:h-8 lg:w-22">
+            <div class="flex h-10 w-full items-center rounded-md border bg-muted/50 px-3 text-sm tabular-nums text-muted-foreground md:h-9 lg:h-8 lg:w-22">
                 {points}
             </div>
             {#if stale}

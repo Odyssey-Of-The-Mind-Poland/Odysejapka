@@ -1,5 +1,6 @@
 <script lang="ts">
     import {Button} from "$lib/components/ui/button";
+    import PlusIcon from "@lucide/svelte/icons/plus";
     import FormCard from "./FormCard.svelte";
     import LongTermFormEntry from "./LongTermFormEntry.svelte";
     import SectionFormEntry from "./SectionFormEntry.svelte";
@@ -31,11 +32,13 @@
         {/if}
     {/snippet}
     {#snippet addButtons()}
-        <Button variant="outline" onclick={() => onAddEntry('dtEntries', 'SCORING')}>
-            Dodaj Kategorie
+        <Button variant="outline" size="sm" onclick={() => onAddEntry('dtEntries', 'SCORING')}>
+            <PlusIcon/>
+            Kategoria
         </Button>
-        <Button variant="outline" onclick={() => onAddEntry('dtEntries', 'SECTION')}>
-            Dodaj Sekcje
+        <Button variant="outline" size="sm" onclick={() => onAddEntry('dtEntries', 'SECTION')}>
+            <PlusIcon/>
+            Sekcja
         </Button>
     {/snippet}
 </FormCard>

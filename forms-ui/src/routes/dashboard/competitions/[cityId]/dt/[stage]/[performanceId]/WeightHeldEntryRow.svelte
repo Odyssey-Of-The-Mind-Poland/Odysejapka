@@ -81,7 +81,7 @@
             type="single"
             bind:value={selectedWeight}
         >
-            <Select.Trigger class="w-full h-10 text-sm sm:w-[10rem] sm:h-8">
+            <Select.Trigger class="w-full text-sm sm:w-[10rem] sm:data-[size=default]:h-8 md:data-[size=default]:h-8">
                 {selectedWeight ? `${formatWeight(Number(selectedWeight))} kg` : 'Ciężar...'}
             </Select.Trigger>
             <Select.Content>

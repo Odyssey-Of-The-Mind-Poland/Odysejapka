@@ -29,7 +29,7 @@
     }
 </script>
 
-<div class="flex gap-4">
+<div class="flex gap-4 lg:w-60">
     <InputWithLabel
         label="Min"
         value={min}

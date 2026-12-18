@@ -7,14 +7,14 @@
     }
 
     let {value = $bindable()}: Props = $props();
-    
-    let checkboxId = `noElementEnabled-${Math.random().toString(36).substr(2, 9)}`;
+
+    const checkboxId = $props.id();
 </script>
 
-<div class="flex items-center gap-3 w-full">
+<!-- h-9 matches the controls it sits next to, so it lines up with them. -->
+<div class="flex h-9 shrink-0 items-center gap-2">
     <Checkbox id={checkboxId} bind:checked={value} />
-    <Label for={checkboxId} class="text-sm font-normal cursor-pointer">
-        Brak elementu
+    <Label for={checkboxId} class="cursor-pointer text-sm font-normal">
+        Dopuszczalny brak elementu
     </Label>
 </div>
-

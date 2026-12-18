@@ -1,5 +1,6 @@
 <script lang="ts">
     import {Button} from "$lib/components/ui/button";
+    import PlusIcon from "@lucide/svelte/icons/plus";
     import FormCard from "./FormCard.svelte";
     import StyleFormEntry from "./StyleFormEntry.svelte";
     import type {FormEntryType, FormData} from "./types";
@@ -23,8 +24,9 @@
         />
     {/snippet}
     {#snippet addButtons()}
-        <Button variant="outline" onclick={() => onAddEntry('styleEntries', 'STYLE')}>
-            Dodaj Styl
+        <Button variant="outline" size="sm" onclick={() => onAddEntry('styleEntries', 'STYLE')}>
+            <PlusIcon/>
+            Styl
         </Button>
     {/snippet}
 </FormCard>

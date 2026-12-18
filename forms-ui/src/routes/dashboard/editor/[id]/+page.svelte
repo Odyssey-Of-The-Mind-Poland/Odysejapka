@@ -4,7 +4,6 @@
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
     import {Button} from "$lib/components/ui/button";
     import {toast} from "svelte-sonner";
-    import * as Separator from "$lib/components/ui/separator/index.js";
     import {defaultEntry, type FormEntryType, type FormData, type JudgeTeam, type PenaltyType} from "./types";
     import {recalculateSortIndexes} from "./sortIndexUtils";
     import ScoringCard from "./ScoringCard.svelte";
@@ -12,6 +11,8 @@
     import PenaltyCard from "./PenaltyCard.svelte";
     import TranslationTab from "./TranslationTab.svelte";
     import JudgeTeamsDialog from "./JudgeTeamsDialog.svelte";
+    import SaveIcon from "@lucide/svelte/icons/save";
+    import UsersIcon from "@lucide/svelte/icons/users";
 
     let activeTab = $state<'editor' | 'translation'>('editor');
     let problem = $derived(String(page.params.id));
@@ -60,17 +61,31 @@
 </script>
 
 {#if formQuery.error}
-    <div class="text-red-500 mb-4">{String(formQuery.error)}</div>
+    <div class="rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-center">
+        <p class="font-medium text-destructive">Błąd ładowania formularza</p>
+        <p class="mt-1 text-sm text-muted-foreground">{String(formQuery.error)}</p>
+    </div>
 {:else if formQuery.isPending || !form}
-    <Spinner size="sm"/>
+    <div class="flex justify-center py-16">
+        <Spinner size="sm"/>
+    </div>
 {:else}
     <div class="flex flex-col gap-6 p-0 sm:p-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h1 class="text-xl font-bold sm:text-2xl">Edytor Formularza - Problem {problem}</h1>
-            <span>
-                <Button class="w-full sm:w-auto" onclick={judgeTeamsDialogHandler}>Zespoły Sędziowskie</Button>
-                <Button class="w-full sm:w-auto" onclick={saveForm}>Zapisz</Button>
-            </span>
+            <div class="flex flex-col gap-1">
+                <span class="text-xs text-muted-foreground">Edytor formularza</span>
+                <h1 class="text-xl font-semibold tracking-tight sm:text-2xl">Problem {problem}</h1>
+            </div>
+            <div class="flex flex-col gap-2 sm:flex-row">
+                <Button variant="outline" onclick={judgeTeamsDialogHandler}>
+                    <UsersIcon/>
+                    Zespoły sędziowskie
+                </Button>
+                <Button onclick={saveForm} disabled={formSaveMutation.isPending}>
+                    <SaveIcon/>
+                    {formSaveMutation.isPending ? 'Zapisywanie...' : 'Zapisz'}
+                </Button>
+            </div>
         </div>
 
         <div class="flex gap-1 overflow-x-auto rounded-lg bg-muted p-1 w-full sm:w-fit [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -95,8 +110,6 @@
         </div>
 
         {#if activeTab === 'editor'}
-            <Separator.Root/>
-
             <div class="flex flex-col gap-6">
                 <ScoringCard
                         title="Punktacja długoterminowa"

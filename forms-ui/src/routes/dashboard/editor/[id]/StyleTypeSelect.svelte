@@ -7,7 +7,7 @@
     }
 
     const styleTypeLabels = {
-        PREDEFINED: 'Predefniowany',
+        PREDEFINED: 'Predefiniowany',
         FREE_TEAM_CHOICE: 'Wolny wybór drużyny'
     };
 
@@ -17,7 +17,7 @@
 <SelectWithLabel 
     label="Typ stylu" 
     bind:value={value} 
-    flexClass="flex-[0_0_auto]"
+    flexClass="sm:w-52"
     triggerContent={() => styleTypeLabels[value] || " "}
 >
     <Select.Group>
