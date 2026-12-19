@@ -14,6 +14,7 @@ class SubjectiveRangesTest {
         delimiter = '|',
         textBlock = """
         ONE_TO_FIVE         | 1-5  | 2 | 5  | 2, 3, 4, 5
+        ONE_TO_SEVEN        | 1-7  | 2 | 7  | 2, 3, 5, 6
         ONE_TO_EIGHT        | 1-8  | 2 | 8  | 2, 3, 5, 7
         ONE_TO_TEN          | 1-10 | 3 | 10 | 3, 5, 7, 9
         ONE_TO_FIFTEEN      | 1-15 | 4 | 15 | 4, 7, 10, 13

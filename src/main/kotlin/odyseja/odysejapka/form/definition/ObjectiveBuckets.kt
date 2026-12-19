@@ -12,6 +12,18 @@ enum class ObjectiveBuckets(
         "0, 5",
         listOf(0, 5)
     ),
+    ZERO_FIVE_TEN(
+        "0, 5, 10",
+        listOf(0, 5, 10)
+    ),
+    ZERO_TEN(
+        "0, 10",
+        listOf(0, 10)
+    ),
+    ZERO_TEN_TWENTY(
+        "0, 10, 20",
+        listOf(0, 10, 20)
+    ),
     ZERO_FIVE_TEN_FIFTEEN(
         "0, 5, 10, 15",
         listOf(0, 5, 10, 15)

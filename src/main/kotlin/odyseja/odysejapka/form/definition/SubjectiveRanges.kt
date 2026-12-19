@@ -10,6 +10,11 @@ enum class SubjectiveRanges(
         FoRanges(2, 5),
         FrValues(listOf(2, 3, 4, 5))
     ),
+    ONE_TO_SEVEN(
+        "1-7",
+        FoRanges(2, 7),
+        FrValues(listOf(2, 3, 5, 6))
+    ),
     ONE_TO_EIGHT(
         "1-8",
         FoRanges(2, 8),
