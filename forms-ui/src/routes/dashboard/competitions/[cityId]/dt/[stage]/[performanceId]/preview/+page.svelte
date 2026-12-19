@@ -6,9 +6,18 @@
     import DownloadIcon from "@lucide/svelte/icons/download";
     import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
     import FileTextIcon from "@lucide/svelte/icons/file-text";
+    import {createOdysejaQuery} from "$lib/queries";
+    import type {TeamSheetView} from "$lib/utils/form-results";
 
     let performanceId = $derived(Number(page.params.performanceId));
-    let performanceIdParam = $derived(page.params.performanceId);
+    let performanceIdParam = $derived(String(page.params.performanceId));
+
+    let teamFormQuery = $derived(
+        createOdysejaQuery<TeamSheetView>({
+            queryKey: ['teamForm', performanceIdParam],
+            path: `/api/v1/form/${performanceIdParam}/result`
+        })
+    );
 
     let activeTab = $state<'polish' | 'english'>('polish');
     let pdfUrl = $state<string | null>(null);
@@ -76,20 +85,20 @@
     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div class="flex items-start gap-4">
             <div class="flex items-center justify-center size-12 rounded-xl bg-primary/10 shrink-0">
-                <FileTextIcon class="size-6 text-primary" />
+                <FileTextIcon class="size-6 text-primary"/>
             </div>
             <div>
                 <h1 class="text-2xl font-semibold tracking-tight">Podgląd formularza</h1>
-                <p class="text-sm text-muted-foreground">Drużyna {performanceId}</p>
+                <p class="text-sm text-muted-foreground">Drużyna {teamFormQuery.data?.sheet.performance.teamName}</p>
             </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
             <Button variant="outline" size="sm" onclick={downloadPdf}>
-                <DownloadIcon class="size-4" />
+                <DownloadIcon class="size-4"/>
                 Pobierz PDF
             </Button>
             <Button size="sm" onclick={() => window.history.back()}>
-                <ArrowLeftIcon class="size-4" />
+                <ArrowLeftIcon class="size-4"/>
                 Powrót
             </Button>
         </div>
@@ -97,20 +106,20 @@
 
     <div class="flex gap-1 rounded-lg bg-muted p-1 w-fit">
         <button
-            class="rounded-md px-3 py-1.5 text-sm font-medium transition-colors no-underline cursor-pointer
+                class="rounded-md px-3 py-1.5 text-sm font-medium transition-colors no-underline cursor-pointer
                 {activeTab === 'polish'
                     ? 'bg-background text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'}"
-            onclick={() => switchTab('polish')}
+                onclick={() => switchTab('polish')}
         >
             Polski
         </button>
         <button
-            class="rounded-md px-3 py-1.5 text-sm font-medium transition-colors no-underline cursor-pointer
+                class="rounded-md px-3 py-1.5 text-sm font-medium transition-colors no-underline cursor-pointer
                 {activeTab === 'english'
                     ? 'bg-background text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'}"
-            onclick={() => switchTab('english')}
+                onclick={() => switchTab('english')}
         >
             Angielski
         </button>
@@ -125,7 +134,7 @@
         {:else if error}
             <div class="flex flex-col items-center justify-center h-full gap-3">
                 <div class="flex items-center justify-center size-12 rounded-xl bg-destructive/10">
-                    <FileTextIcon class="size-6 text-destructive" />
+                    <FileTextIcon class="size-6 text-destructive"/>
                 </div>
                 <div class="text-center">
                     <p class="font-medium text-destructive">Błąd ładowania PDF</p>
@@ -134,9 +143,9 @@
             </div>
         {:else if pdfUrl}
             <iframe
-                src={pdfUrl}
-                class="w-full h-full border-0"
-                title="Team Form Preview"
+                    src={pdfUrl}
+                    class="w-full h-full border-0"
+                    title="Team Form Preview"
             ></iframe>
         {/if}
     </div>
