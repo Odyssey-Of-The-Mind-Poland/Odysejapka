@@ -38,6 +38,7 @@ ARTISTIC = {3, 5}  # jak ProblemType.of
 # Wartości 0/5/10/15… -> ObjectiveBuckets
 BUCKETS = {
     (0, 3): "ZERO_THREE",
+    (0, 4): "ZERO_FOUR"
     (0, 5): "ZERO_FIVE",
     (0, 5, 10): "ZERO_FIVE_TEN",
     (0, 10): "ZERO_TEN",

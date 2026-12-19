@@ -8,6 +8,10 @@ enum class ObjectiveBuckets(
         "0, 3",
         listOf(0, 3)
     ),
+    ZERO_FOUR(
+        "0, 4",
+        listOf(0, 4)
+    ),
     ZERO_FIVE(
         "0, 5",
         listOf(0, 5)
