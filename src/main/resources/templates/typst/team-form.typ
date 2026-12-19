@@ -14,9 +14,6 @@
 #set page(
   paper: "a4",
   margin: (x: 12mm, top: 11mm, bottom: 14mm),
-  footer: text(size: 7.5pt, fill: muted-fg)[
-    #d.cityName #h(1fr) #L.footer
-  ],
 )
 #set text(font: "Ubuntu", size: 9.5pt, fill: fg, lang: "pl", hyphenate: false)
 #set par(leading: 0.5em, spacing: 0.6em)

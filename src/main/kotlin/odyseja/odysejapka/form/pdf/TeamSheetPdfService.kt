@@ -71,7 +71,7 @@ class TeamSheetPdfService(
         val sumDt: String, val sumStyle: String, val sumPenalties: String,
         val performanceAt: String, val duration: String, val minutes: String,
         val problem: String, val ageGroup: String, val noElement: String, val yes: String,
-        val comment: String, val footer: String,
+        val comment: String
     ) {
         fun toMap() = mapOf(
             "dt" to dt, "style" to style, "penalties" to penalties,
@@ -79,19 +79,19 @@ class TeamSheetPdfService(
             "possiblePenalty" to possiblePenalty, "givenPenalty" to givenPenalty,
             "sumDt" to sumDt, "sumStyle" to sumStyle, "sumPenalties" to sumPenalties,
             "performanceAt" to performanceAt, "duration" to duration, "minutes" to minutes,
-            "problem" to problem, "ageGroup" to ageGroup, "comment" to comment, "footer" to footer,
+            "problem" to problem, "ageGroup" to ageGroup, "comment" to comment
         )
 
         companion object {
             val PL = Labels(
-                dt = "Długoterminowe (DT)", style = "Styl", penalties = "Punkty karne",
-                entry = "Wpis", possiblePoints = "Możliwe punkty", receivedPoints = "Otrzymane punkty",
-                possiblePenalty = "Możliwa kara", givenPenalty = "Naliczona kara",
+                dt = "Punktacja", style = "Styl", penalties = "Punkty karne",
+                entry = "Wpis", possiblePoints = "Możliwa ocena", receivedPoints = "Otrzymane punkty",
+                possiblePenalty = "Możliwa kara", givenPenalty = "Otrzymana kara",
                 sumDt = "SUMA PUNKTÓW ZA ROZWIĄZANIE PROBLEMU", sumStyle = "SUMA PUNKTÓW ZA STYL",
                 sumPenalties = "SUMA PUNKTÓW KARNYCH",
                 performanceAt = "Godzina występu", duration = "Czas trwania", minutes = "min",
                 problem = "Problem", ageGroup = "Grupa wiekowa", noElement = "brak elementu", yes = "tak",
-                comment = "Komentarz", footer = "FORMULARZ",
+                comment = "Komentarz"
             )
             val EN = Labels(
                 dt = "Long-term (LT)", style = "Style", penalties = "Penalties",
@@ -100,7 +100,7 @@ class TeamSheetPdfService(
                 sumDt = "LONG-TERM TOTAL", sumStyle = "STYLE TOTAL", sumPenalties = "PENALTIES TOTAL",
                 performanceAt = "Performance time", duration = "Duration", minutes = "min",
                 problem = "Problem", ageGroup = "Age division", noElement = "no element", yes = "yes",
-                comment = "Comment", footer = "SCORE SHEET",
+                comment = "Comment"
             )
         }
     }

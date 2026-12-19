@@ -15,8 +15,8 @@ data class TeamSheetPdfRows(
     val penalties: List<Row>,
 ) {
     /**
-     * [possible] is what the judges could give for the row (`"3–10"`, `"0, 5, 10"`).
-     * [comment] is the judges' explanation. A `null` [score] means nothing was entered.
+     * [possible] is what is specified in the scoring brackets. It should reflect the actual scoring in the problem.
+     * [comment] is the judges' explanation for penalties. A `null` [score] means nothing was entered.
      */
     data class Row(
         val name: String,
@@ -31,7 +31,7 @@ data class TeamSheetPdfRows(
 
     companion object {
         private const val MINUS = "−"
-        private const val STYLE_RANGE = "1–10"
+        private const val STYLE_RANGE = "1 do 10 punktów"
 
         /**
          * DT entries are flattened:
@@ -58,7 +58,7 @@ data class TeamSheetPdfRows(
                     is DtSheetEntry.Scoring -> listOf(
                         Row(
                             label, entry.score, noElement = entry.noElement,
-                            possible = possible(entry.scoring, isFo),
+                            possible = possible(entry.scoring),
                             comment = entry.noElementComment?.takeIf { entry.noElement && it.isNotBlank() },
                         )
                     )
@@ -105,15 +105,15 @@ data class TeamSheetPdfRows(
         private fun overtimePossible(rule: OvertimeRule, english: Boolean): String {
             val seconds = number(rule.seconds)
             val max = "$MINUS${OvertimeRule.MAX_POINTS}"
-            return if (english) "$MINUS${rule.points} per started $seconds s (max $max)"
-            else "$MINUS${rule.points} za każde rozpoczęte $seconds s (maks. $max)"
+            return if (english) "$MINUS${rule.points} for every $seconds seconds or fraction thereof over 8 minutes (max $max)"
+            else "$MINUS${rule.points} za każde napoczęte $seconds sekundy powyżej 8 minut (maks. $max)"
         }
 
-        private fun possible(rule: ScoringRule, isFo: Boolean): String = when (rule.scoringType) {
-            ScoringType.OBJECTIVE -> rule.objectiveBucket?.buckets?.joinToString(", ").orEmpty()
-            ScoringType.SUBJECTIVE -> rule.subjectiveRange?.let {
-                if (isFo) "${it.foRanges.min}–${it.foRanges.max}" else it.frValues.values.joinToString(", ")
-            }.orEmpty()
+        private fun possible(rule: ScoringRule): String = when (rule.scoringType) {
+            ScoringType.OBJECTIVE -> rule.objectiveBucket?.buckets?.joinToString(", ")
+                ?.replace(Regex(", ([^,]*)$"), " albo $1 punktów").orEmpty()
+            ScoringType.SUBJECTIVE -> rule.subjectiveRange?.displayName
+                ?.replace(Regex("-([0-9]+)"), " do $1 punktów").orEmpty()
         }
 
         private fun maxPossible(rule: ScoringRule, isFo: Boolean): Int = when (rule.scoringType) {
@@ -131,9 +131,9 @@ data class TeamSheetPdfRows(
         }
 
         private fun possible(entry: PenaltyEntry, english: Boolean): String = when (entry) {
-            is PenaltyEntry.Range -> "$MINUS${number(entry.penaltyRange.min)} ${if (english) "to" else "do"} $MINUS${number(entry.penaltyRange.max)}"
+            is PenaltyEntry.Range -> "$MINUS${number(entry.penaltyRange.min)} ${if (english) "to" else "do"} $MINUS${number(entry.penaltyRange.max)} punktów"
             is PenaltyEntry.Discrete -> entry.penaltyDiscrete.values.joinToString(", ") { "$MINUS${number(it)}" }
-            is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)}"
+            is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)} punktów"
             is PenaltyEntry.ZeroBalsa -> ""
             is PenaltyEntry.Overtime -> overtimePossible(entry.penaltyOvertime, english)
         }
