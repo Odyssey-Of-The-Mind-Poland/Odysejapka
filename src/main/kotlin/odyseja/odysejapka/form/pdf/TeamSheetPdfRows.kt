@@ -110,8 +110,8 @@ data class TeamSheetPdfRows(
         }
 
         private fun possible(rule: ScoringRule): String = when (rule.scoringType) {
-            ScoringType.OBJECTIVE -> rule.objectiveBucket?.buckets?.joinToString(", ")
-                ?.replace(Regex(", ([^,]*)$"), " albo $1 punktów").orEmpty()
+            ScoringType.OBJECTIVE -> rule.objectiveBucket?.buckets?.joinToString("; ")
+                ?.replace(Regex("; ([^;]*)$"), " albo $1 punktów").orEmpty()
             ScoringType.SUBJECTIVE -> rule.subjectiveRange?.displayName
                 ?.replace(Regex("-([0-9]+)"), " do $1 punktów").orEmpty()
         }
@@ -132,7 +132,7 @@ data class TeamSheetPdfRows(
 
         private fun possible(entry: PenaltyEntry, english: Boolean): String = when (entry) {
             is PenaltyEntry.Range -> "$MINUS${number(entry.penaltyRange.min)} ${if (english) "to" else "do"} $MINUS${number(entry.penaltyRange.max)} punktów"
-            is PenaltyEntry.Discrete -> entry.penaltyDiscrete.values.joinToString(", ") { "$MINUS${number(it)}" }
+            is PenaltyEntry.Discrete -> entry.penaltyDiscrete.values.joinToString("; ") { "$MINUS${number(it)}" }
             is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)} punktów"
             is PenaltyEntry.ZeroBalsa -> ""
             is PenaltyEntry.Overtime -> overtimePossible(entry.penaltyOvertime, english)
