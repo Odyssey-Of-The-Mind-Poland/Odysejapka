@@ -22,7 +22,7 @@ SET results = jsonb_set(
         '{penalties}',
         COALESCE((SELECT jsonb_object_agg(p.key, p.list)
                   FROM (SELECT t.key,
-                               (SELECT jsonb_agg(CASE WHEN i ? 'id' THEN i
+                               (SELECT jsonb_agg(CASE WHEN jsonb_exists(i, 'id') THEN i
                                                       ELSE i || jsonb_build_object('id', md5(random()::text || clock_timestamp()::text)::uuid::text)
                                                  END ORDER BY x.ord)
                                 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(t.value) = 'array' THEN t.value
