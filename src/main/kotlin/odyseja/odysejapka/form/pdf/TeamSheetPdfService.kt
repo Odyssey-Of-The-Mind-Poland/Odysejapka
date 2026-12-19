@@ -21,7 +21,7 @@ class TeamSheetPdfService(
         val format = formatter(english)
         val labels = if (english) Labels.EN else Labels.PL
 
-        fun row(row: TeamSheetPdfRows.Row, penalty: Boolean = false): Map<String, Any?> {
+        fun row(row: TeamSheetPdfRows.Row, penalty: Boolean = false, number: Int? = null): Map<String, Any?> {
             val received = when {
                 row.isSectionHeader -> ""
                 row.noElement -> labels.noElement
@@ -31,7 +31,7 @@ class TeamSheetPdfService(
                 else -> format(row.score)
             }
             return mapOf(
-                "name" to row.name,
+                "name" to if (number != null) "$number. ${row.name}" else row.name,
                 "possible" to row.possible,
                 "score" to received,
                 "section" to row.isSectionHeader,
@@ -50,9 +50,9 @@ class TeamSheetPdfService(
             "performanceTime" to sheet.performanceTime.takeUnless { it.isZero() }?.toString().orEmpty(),
             "dt" to rows.dt.map { row(it) },
             "dtSum" to format(scores.dt),
-            "style" to rows.style.map { row(it) },
+            "style" to rows.style.mapIndexed { i, it -> row(it, number = i + 1) },
             "styleSum" to format(scores.style),
-            "penalties" to rows.penalties.map { row(it, penalty = true) },
+            "penalties" to rows.penalties.mapIndexed { i, it -> row(it, penalty = true, number = i + 1) },
             "penaltySum" to (if (scores.penalty > 0) "−" else "") + format(scores.penalty),
         )
     }

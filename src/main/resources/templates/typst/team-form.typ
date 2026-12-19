@@ -32,13 +32,14 @@
   else { text(weight: "bold", fill: color)[#r.score] },
 )
 
-#let part(title, color, possible-label, received-label, rows, sum-label, sum) = block(breakable: false, {
+// Parts are lettered like on the paper form: D long-term, E penalties, F style.
+#let part(letter, title, color, possible-label, received-label, rows, sum-label, sum) = block(breakable: false, {
   table(
     columns: (1fr, 36mm, 28mm),
     stroke: (x, y) => (bottom: 0.4pt + line-color),
     inset: (x: 5pt, y: 3.6pt),
     table.header(
-      table.cell(fill: color, text(fill: white, weight: "bold", size: 9pt)[#upper(title)]),
+      table.cell(fill: color, text(fill: white, weight: "bold", size: 9pt)[#letter. #upper(title)]),
       table.cell(fill: color, align: right + horizon, text(fill: white, weight: "medium", size: 7.5pt)[#possible-label]),
       table.cell(fill: color, align: right + horizon, text(fill: white, weight: "medium", size: 7.5pt)[#received-label]),
     ),
@@ -86,11 +87,11 @@
   line(length: 100%, stroke: 1.6pt + primary)
   v(5pt)
 
-  part(L.dt, primary, L.possiblePoints, L.receivedPoints, d.dt, L.sumDt, d.dtSum)
+  part("D", L.dt, primary, L.possiblePoints, L.receivedPoints, d.dt, L.sumDt, d.dtSum)
   v(11pt)
-  part(L.style, secondary, L.possiblePoints, L.receivedPoints, d.style, L.sumStyle, d.styleSum)
+  part("E", L.penalties, destructive, L.possiblePenalty, L.givenPenalty, d.penalties, L.sumPenalties, d.penaltySum)
   v(11pt)
-  part(L.penalties, destructive, L.possiblePenalty, L.givenPenalty, d.penalties, L.sumPenalties, d.penaltySum)
+  part("F", L.style, secondary, L.possiblePoints, L.receivedPoints, d.style, L.sumStyle, d.styleSum)
 }
 
 // One page, always: if the content is taller than the page it is scaled down to fit.
