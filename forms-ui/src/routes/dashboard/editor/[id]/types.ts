@@ -7,18 +7,6 @@ export type FormData = {
 /** OVERTIME exists for artistic problems only, is added by the backend and cannot be added or removed in the editor. */
 export type PenaltyType = 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME';
 
-export type JudgeTeam = {
-	problem: number;
-	cityId: number;
-	judgeCount: JudgeCount;
-}
-
-export type JudgeCount = {
-	dtA: number;
-	dtB: number;
-	style: number;
-}
-
 export type FormEntryType = {
 	id: number | null;
 	name: string;

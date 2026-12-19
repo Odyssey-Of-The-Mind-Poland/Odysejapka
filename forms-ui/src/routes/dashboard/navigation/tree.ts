@@ -161,6 +161,7 @@ export const nav: Record<string, SectionNode> = {
         icon: IconForms,
         requiredRoles: ['ADMINISTRATOR'],
         children: {
+            'judge-teams': {label: "Zespoły sędziowskie"},
             '[id]': {label: ({params}) => `Problem ${params.id}`},
         },
     },

@@ -1,10 +1,9 @@
 package odyseja.odysejapka.form
 
+import odyseja.odysejapka.competitor.CompetitorGroupService
 import odyseja.odysejapka.dashboard.PerformanceAccessService
 import odyseja.odysejapka.dashboard.UserAccessService
 import odyseja.odysejapka.form.definition.JudgeCount
-import odyseja.odysejapka.form.definition.JudgeTeam
-import odyseja.odysejapka.form.definition.JudgeTeamService
 import odyseja.odysejapka.form.definition.ObjectiveBucketDto
 import odyseja.odysejapka.form.definition.ObjectiveBuckets
 import odyseja.odysejapka.form.definition.ProblemForm
@@ -37,7 +36,7 @@ import org.springframework.web.server.ResponseStatusException
 @RequestMapping("/api/v1/form")
 class FormController(
     private val problemFormService: ProblemFormService,
-    private val judgeTeamService: JudgeTeamService,
+    private val competitorGroupService: CompetitorGroupService,
     private val teamSheetService: TeamSheetService,
     private val teamSheetPdfService: TeamSheetPdfService,
     private val performanceAccessService: PerformanceAccessService,
@@ -57,21 +56,9 @@ class FormController(
         return problemFormService.getForm(problem)
     }
 
-    @GetMapping("/{problem}/judge-count")
-    fun getJudgeCount(@PathVariable problem: Int, @RequestParam cityId: Int): JudgeCount {
-        return judgeTeamService.getJudgeCountByProblemAndCity(problem, cityId)
-    }
-
-    @PreAuthorize("hasAuthority('ROLE_ADMINISTRATOR')")
-    @PutMapping("/{problem}/judge-teams")
-    fun setJudgeTeams(@PathVariable problem: Int, @RequestBody judgeTeams: List<JudgeTeam>) {
-        judgeTeamService.setJudgeTeamsForProblem(problem, judgeTeams)
-    }
-
-    @PreAuthorize("hasAuthority('ROLE_ADMINISTRATOR')")
-    @GetMapping("/{problem}/judge-teams")
-    fun getJudgeTeams(@PathVariable problem: Int): List<JudgeTeam> {
-        return judgeTeamService.getJudgeTeamsByProblem(problem)
+    @GetMapping("/{performanceId}/judge-count")
+    fun getJudgeCount(@PathVariable performanceId: Int): JudgeCount {
+        return competitorGroupService.getJudgeCount(performanceService.getPerformanceEntity(performanceId))
     }
 
     @PutMapping("/{performanceId}/result")

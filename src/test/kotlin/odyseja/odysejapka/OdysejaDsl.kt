@@ -2,6 +2,7 @@ package odyseja.odysejapka
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import odyseja.odysejapka.city.CityController
+import odyseja.odysejapka.competitor.CompetitorGroupController
 import odyseja.odysejapka.city.CityEntity
 import odyseja.odysejapka.city.CreateCityRequest
 import odyseja.odysejapka.city.KonkursLevel
@@ -37,6 +38,7 @@ class OdysejaDsl {
     lateinit var cityClient: CityController
     lateinit var timeTableClient: TimeTableController
     lateinit var spontanClient: SpontanController
+    lateinit var competitorGroupClient: CompetitorGroupController
 
     @Autowired
     lateinit var controllerClientFactory: ControllerClientFactory
@@ -51,6 +53,7 @@ class OdysejaDsl {
         cityClient = controllerClientFactory.create(CityController::class.java)
         timeTableClient = controllerClientFactory.create(TimeTableController::class.java)
         spontanClient = controllerClientFactory.create(SpontanController::class.java)
+        competitorGroupClient = controllerClientFactory.create(CompetitorGroupController::class.java)
     }
 
     private fun ensureTestUserExists() {

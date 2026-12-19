@@ -1,7 +1,7 @@
 package odyseja.odysejapka.spontan
 
 import jakarta.persistence.EntityNotFoundException
-import odyseja.odysejapka.city.CityService
+import odyseja.odysejapka.competitor.CompetitorGroupService
 import odyseja.odysejapka.timetable.PerformanceService
 import odyseja.odysejapka.timetable.TimeTableService
 import org.springframework.stereotype.Service
@@ -10,11 +10,11 @@ import org.springframework.transaction.annotation.Transactional
 @Service
 class SpontanGroupAssignmentService(
     private val spontanGroupAssignmentRepository: SpontanGroupAssignmentRepository,
-    private val cityService: CityService,
+    private val competitorGroupService: CompetitorGroupService,
     private val performanceService: PerformanceService
 ) {
     fun getAssignmentEntity(cityId: Int, problem: Int, age: Int, league: String): SpontanGroupAssignmentEntity {
-        return spontanGroupAssignmentRepository.findByCityIdAndProblemAndAgeAndLeague(cityId, problem, age, league)
+        return spontanGroupAssignmentRepository.findByCompetitorGroupCityIdAndCompetitorGroupProblemAndCompetitorGroupAgeAndCompetitorGroupLeague(cityId, problem, age, league)
             ?: throw EntityNotFoundException("Problem $problem, Grupa $age, Liga $league nie ma przypisanego spontana")
     }
 
@@ -38,11 +38,11 @@ class SpontanGroupAssignmentService(
     }
 
     fun getAssignmentEntitiesByCity(cityId: Int): List<SpontanGroupAssignmentEntity> {
-        return spontanGroupAssignmentRepository.findByCityId(cityId)
+        return spontanGroupAssignmentRepository.findByCompetitorGroupCityId(cityId)
     }
 
     fun getAssignmentEntitiesByUser(cityId: Int, spontanUserId: Long): List<SpontanGroupAssignmentEntity> {
-        return spontanGroupAssignmentRepository.findByCityIdAndSpontanUserId(cityId, spontanUserId)
+        return spontanGroupAssignmentRepository.findByCompetitorGroupCityIdAndSpontanUserId(cityId, spontanUserId)
     }
 
     fun getAssignmentEntitiesByDefinition(spontanDefinitionId: Long): List<SpontanGroupAssignmentEntity> {
@@ -51,7 +51,7 @@ class SpontanGroupAssignmentService(
 
     @Transactional
     fun deleteAssignmentEntitiesByCity(cityId: Int) {
-        spontanGroupAssignmentRepository.deleteByCityId(cityId)
+        spontanGroupAssignmentRepository.deleteByCompetitorGroupCityId(cityId)
     }
 
     @Transactional
@@ -60,14 +60,11 @@ class SpontanGroupAssignmentService(
     }
 
     fun getOrCreateAssignment(cityId: Int, groupId: GroupId): SpontanGroupAssignmentEntity {
-        return spontanGroupAssignmentRepository.findByCityIdAndProblemAndAgeAndLeague(
+        return spontanGroupAssignmentRepository.findByCompetitorGroupCityIdAndCompetitorGroupProblemAndCompetitorGroupAgeAndCompetitorGroupLeague(
             cityId, groupId.problem, groupId.age, groupId.league
         )
             ?: SpontanGroupAssignmentEntity().apply {
-                this.city = cityService.getCity(cityId)
-                this.problem = groupId.problem
-                this.age = groupId.age
-                this.league = groupId.league
+                this.competitorGroup = competitorGroupService.getOrCreate(cityId, groupId)
             }
     }
 }

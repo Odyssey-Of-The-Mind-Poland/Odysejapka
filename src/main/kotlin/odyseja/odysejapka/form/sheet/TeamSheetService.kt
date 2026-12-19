@@ -2,7 +2,8 @@ package odyseja.odysejapka.form.sheet
 
 import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.form.definition.JudgeCount
-import odyseja.odysejapka.form.definition.JudgeTeamService
+import odyseja.odysejapka.spontan.GroupId
+import odyseja.odysejapka.competitor.CompetitorGroupService
 import odyseja.odysejapka.form.definition.ProblemForm
 import odyseja.odysejapka.form.definition.ProblemFormService
 import odyseja.odysejapka.form.submission.FormState
@@ -41,7 +42,7 @@ data class SheetSummary(
 class TeamSheetService(
     private val teamResultService: TeamResultService,
     private val problemFormService: ProblemFormService,
-    private val judgeTeamService: JudgeTeamService,
+    private val competitorGroupService: CompetitorGroupService,
     private val performanceService: PerformanceService,
 ) {
 
@@ -52,21 +53,20 @@ class TeamSheetService(
         return TeamSheetView(sheet, issues, SheetRules.stateOf(sheet, issues, result.approved), result.approved, result.ranatra)
     }
 
-    /** Summaries of many sheets at once; each problem's form and each judge team are loaded only once. */
+    /** Summaries of many sheets at once; each problem's form and each competitor group are loaded only once. */
     @Transactional
     fun summaries(performanceIds: List<Int>): Map<Int, SheetSummary> {
         if (performanceIds.isEmpty()) return emptyMap()
         val results = teamResultService.getTeamResults(performanceIds).associateBy { it.performanceId }
         val forms = mutableMapOf<Int, ProblemForm>()
-        val judges = mutableMapOf<Pair<Int, Int>, JudgeCount>()
+        val judges = mutableMapOf<Pair<Int, GroupId>, JudgeCount>()
         return performanceService.getPerformanceEntities(performanceIds).associate { performance ->
             val problem = performance.problemEntity.id
-            val cityId = performance.cityEntity.id
             val result = results[performance.id] ?: TeamResultEntity().apply { performanceId = performance.id }
             val sheet = assemble(
                 result, performance,
                 forms.getOrPut(problem) { problemFormService.getForm(problem) },
-                judges.getOrPut(problem to cityId) { judgeTeamService.getJudgeCountByProblemAndCity(problem, cityId) },
+                judges.getOrPut(performance.cityEntity.id to competitorGroupService.groupIdOf(performance)) { competitorGroupService.getJudgeCount(performance) },
             )
             val state = SheetRules.stateOf(sheet, SheetRules.check(sheet), result.approved)
             performance.id to SheetSummary(sheet.scores.takeUnless { sheet.isEmpty() }, state)
@@ -106,7 +106,7 @@ class TeamSheetService(
         return assemble(
             result, performance,
             problemFormService.getForm(problem),
-            judgeTeamService.getJudgeCountByProblemAndCity(problem, performance.cityEntity.id),
+            competitorGroupService.getJudgeCount(performance),
         )
     }
 

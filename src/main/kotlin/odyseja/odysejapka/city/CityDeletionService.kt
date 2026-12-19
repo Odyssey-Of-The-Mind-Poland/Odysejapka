@@ -1,7 +1,7 @@
 package odyseja.odysejapka.city
 
 import odyseja.odysejapka.change.ChangeService
-import odyseja.odysejapka.form.definition.JudgeTeamService
+import odyseja.odysejapka.competitor.CompetitorGroupService
 import odyseja.odysejapka.info.InfoService
 import odyseja.odysejapka.sponsor.SponsorService
 import odyseja.odysejapka.spontan.SpontanGroupAssignmentService
@@ -18,7 +18,7 @@ class CityDeletionService(
     private val changeService: ChangeService,
     private val timeTableService: TimeTableService,
     private val stageService: StageService,
-    private val judgeTeamService: JudgeTeamService,
+    private val competitorGroupService: CompetitorGroupService,
     private val infoService: InfoService,
     private val sponsorService: SponsorService,
     private val spontanGroupAssignmentService: SpontanGroupAssignmentService,
@@ -33,7 +33,7 @@ class CityDeletionService(
         sponsorService.deleteSponsorsByCity(cityId)
         spontanGroupAssignmentService.deleteAssignmentEntitiesByCity(cityId)
         spontanUserService.deleteSpontanUsersByCity(cityId)
-        judgeTeamService.deleteJudgeTeamsByCity(cityId)
+        competitorGroupService.deleteByCity(cityId)
         cityRepository.deleteById(cityId)
 
         changeService.updateVersion()

@@ -224,9 +224,3 @@ data class JudgeCount(
     val style: Int = 1,
 )
 
-/** Judges scoring a problem in one competition (city). */
-data class JudgeTeam(
-    val problem: Int,
-    val cityId: Int,
-    val judgeCount: JudgeCount,
-)

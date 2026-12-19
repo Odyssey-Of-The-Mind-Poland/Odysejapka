@@ -4,7 +4,9 @@ import odyseja.odysejapka.OdysejaDsl
 import odyseja.odysejapka.city.CityEntity
 import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.form.definition.JudgeCount
-import odyseja.odysejapka.form.definition.JudgeTeam
+import odyseja.odysejapka.competitor.GroupJudgeCount
+import odyseja.odysejapka.competitor.SetJudgeCountsRequest
+import odyseja.odysejapka.spontan.GroupId
 import odyseja.odysejapka.form.definition.ProblemForm
 import odyseja.odysejapka.form.sheet.SheetSummary
 import odyseja.odysejapka.form.sheet.TeamSheet
@@ -36,8 +38,15 @@ abstract class FormTestBase : OdysejaDsl() {
     fun city(level: KonkursLevel = KonkursLevel.FINAL): CityEntity =
         createCity("Miasto ${cityCounter.incrementAndGet()}-${System.nanoTime()}", level)
 
-    fun judges(city: CityEntity, dtA: Int = 1, dtB: Int = 1, style: Int = 1, problem: Int = PROBLEM_ID) {
-        formClient.setJudgeTeams(problem, listOf(JudgeTeam(problem, city.id, JudgeCount(dtA, dtB, style))))
+    /** Judge counts of the competitor group that [team] puts its performance in (age 1, no league by default). */
+    fun judges(
+        city: CityEntity, dtA: Int = 1, dtB: Int = 1, style: Int = 1,
+        problem: Int = PROBLEM_ID, age: Int = 1, league: String = "",
+    ) {
+        competitorGroupClient.setJudgeCounts(
+            city.id,
+            SetJudgeCountsRequest(listOf(GroupJudgeCount(GroupId(problem, age, league), JudgeCount(dtA, dtB, style))))
+        )
     }
 
     fun team(city: CityEntity = city(), problem: Int = PROBLEM_ID, name: String = "Sample Team"): Team =

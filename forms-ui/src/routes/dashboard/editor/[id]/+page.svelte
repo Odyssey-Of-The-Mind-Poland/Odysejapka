@@ -4,15 +4,13 @@
     import {createOdysejaQuery, createPutMutation} from "$lib/queries";
     import {Button} from "$lib/components/ui/button";
     import {toast} from "svelte-sonner";
-    import {defaultEntry, type FormEntryType, type FormData, type JudgeTeam, type PenaltyType} from "./types";
+    import {defaultEntry, type FormEntryType, type FormData, type PenaltyType} from "./types";
     import {recalculateSortIndexes} from "./sortIndexUtils";
     import ScoringCard from "./ScoringCard.svelte";
     import StyleCard from "./StyleCard.svelte";
     import PenaltyCard from "./PenaltyCard.svelte";
     import TranslationTab from "./TranslationTab.svelte";
-    import JudgeTeamsDialog from "./JudgeTeamsDialog.svelte";
     import SaveIcon from "@lucide/svelte/icons/save";
-    import UsersIcon from "@lucide/svelte/icons/users";
 
     let activeTab = $state<'editor' | 'translation'>('editor');
     let problem = $derived(String(page.params.id));
@@ -26,7 +24,6 @@
     $effect(() => {
         form = formQuery.data;
     })
-    let openJudgeTeamsDialog = $state(false);
 
     function addEntry(category: 'dtEntries' | 'styleEntries' | 'penaltyEntries', type: 'SCORING' | 'SECTION' | 'SCORING_GROUP' | 'STYLE' | 'PENALTY', penaltyType?: PenaltyType) {
         const newEntry: FormEntryType = defaultEntry(type, penaltyType)
@@ -40,10 +37,6 @@
         if (form) {
             form[category] = recalculateSortIndexes(form[category].filter((_, i) => i !== index));
         }
-    }
-
-    function judgeTeamsDialogHandler() {
-        openJudgeTeamsDialog = true;
     }
 
     let formSaveMutation = $derived(createPutMutation<FormData>({
@@ -77,10 +70,6 @@
                 <h1 class="text-xl font-semibold tracking-tight sm:text-2xl">Problem {problem}</h1>
             </div>
             <div class="flex flex-col gap-2 sm:flex-row">
-                <Button variant="outline" onclick={judgeTeamsDialogHandler}>
-                    <UsersIcon/>
-                    Zespoły sędziowskie
-                </Button>
                 <Button onclick={saveForm} disabled={formSaveMutation.isPending}>
                     <SaveIcon/>
                     {formSaveMutation.isPending ? 'Zapisywanie...' : 'Zapisz'}
@@ -138,6 +127,5 @@
         {:else}
             <TranslationTab bind:form={form} />
         {/if}
-        <JudgeTeamsDialog bind:open={openJudgeTeamsDialog} problem={problem}/>
     </div>
 {/if}

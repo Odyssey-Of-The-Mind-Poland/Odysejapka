@@ -1,34 +1,22 @@
 package odyseja.odysejapka.spontan
 
 import jakarta.persistence.*
-import odyseja.odysejapka.city.CityEntity
+import odyseja.odysejapka.competitor.CompetitorGroupEntity
 import org.hibernate.annotations.OnDelete
 import org.hibernate.annotations.OnDeleteAction
 
 @Entity
-@Table(
-    name = "spontan_group_assignment",
-    uniqueConstraints = [UniqueConstraint(columnNames = ["city_id", "problem", "age", "league"])]
-)
+@Table(name = "spontan_group_assignment")
 class SpontanGroupAssignmentEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long = 0
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "city_id", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "competitor_group_id", nullable = false, unique = true)
     @OnDelete(action = OnDeleteAction.CASCADE)
-    var city: CityEntity? = null
-
-    @Column(nullable = false)
-    var problem: Int = 0
-
-    @Column(nullable = false)
-    var age: Int = 0
-
-    @Column(nullable = false)
-    var league: String = ""
+    var competitorGroup: CompetitorGroupEntity? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "spontan_definition_id")
@@ -41,11 +29,11 @@ class SpontanGroupAssignmentEntity {
     @JoinColumn(name = "spontan_user_id")
     var spontanUser: SpontanUserEntity? = null
 
-    fun toGroupId() = GroupId(problem, age, league)
+    fun toGroupId() = competitorGroup!!.toGroupId()
 
     fun toSpontanGroupAssignment(spontanUserName: String? = null) = SpontanGroupAssignment(
         id = id,
-        cityId = city?.id ?: 0,
+        cityId = competitorGroup?.city?.id ?: 0,
         groupId = toGroupId(),
         spontanDefinitionId = spontanDefinition?.id,
         spontanDefinitionName = spontanDefinition?.name,
