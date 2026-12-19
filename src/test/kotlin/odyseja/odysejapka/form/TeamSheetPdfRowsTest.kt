@@ -104,10 +104,10 @@ class TeamSheetPdfRowsTest {
     }
 
     @Test
-    fun `overtime penalty is the last penalty row`() {
+    fun `overtime penalty row sits where the form defines it`() {
         val sheet = teamSheet {
             penalty("Spóźnienie", 3)
-            overtimePoints = 4
+            overtime(4)
         }
 
         assertThat(sheet.rows().penalties.map { it.name to it.score })
@@ -116,7 +116,24 @@ class TeamSheetPdfRowsTest {
     }
 
     @Test
-    fun `no overtime row when the time was not exceeded`() {
+    fun `overtime row can be moved before other penalties`() {
+        val rows = teamSheet {
+            overtime(4)
+            penalty("Spóźnienie", 3)
+        }.rows()
+
+        assertThat(rows.penalties.map { it.name }).containsExactly("Przekroczenie regulaminowego czasu", "Spóźnienie")
+    }
+
+    @Test
+    fun `overtime row is empty when the time was not exceeded`() {
+        val rows = teamSheet { overtime(null) }.rows()
+
+        assertThat(rows.penalties.map { it.name to it.score }).containsExactly("Przekroczenie regulaminowego czasu" to null)
+    }
+
+    @Test
+    fun `no overtime row for a problem without the overtime penalty`() {
         val rows = teamSheet { penalty("Spóźnienie", 3) }.rows()
 
         assertThat(rows.penalties.map { it.name }).containsExactly("Spóźnienie")

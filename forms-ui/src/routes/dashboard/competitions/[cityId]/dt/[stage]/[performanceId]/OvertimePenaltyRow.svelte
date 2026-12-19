@@ -1,8 +1,9 @@
 <script lang="ts">
-    let {points, number, stale = false}: {
+    let {points, number, name, stale = false}: {
         /** As computed by the backend from the saved performance time. */
-        points: number;
+        points: number | string | null;
         number: number;
+        name: string;
         /** The performance time was changed since the last save. */
         stale?: boolean;
     } = $props();
@@ -13,7 +14,7 @@
         <div class="flex items-start gap-2">
             <span class="text-xs text-muted-foreground font-mono tabular-nums shrink-0 pt-0.5">{number}.</span>
             <div class="flex flex-col gap-0.5">
-                <span class="text-sm font-medium text-foreground">Przekroczenie regulaminowego czasu</span>
+                <span class="text-sm font-medium text-foreground">{name}</span>
             </div>
         </div>
     </div>

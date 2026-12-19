@@ -50,10 +50,12 @@ export type PenaltyEntry = {
     name: string;
     translation?: string | null;
     sortIndex: number;
-    penaltyType: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
+    penaltyType: 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME';
     penaltyRange?: { min: number; max: number };
     penaltyDiscrete?: { values: number[] };
     penaltySingle?: { value: number };
+    /** OVERTIME only: points per every started number of seconds over the regular time. */
+    penaltyOvertime?: { points: number; seconds: number };
 };
 
 
@@ -108,9 +110,8 @@ export type TeamSheet = {
     styleEntries: StyleSheetEntry[];
     /** Penalty types defined in the form; any of them can be added to [penaltyEntries] multiple times. */
     availablePenalties: PenaltyEntry[];
+    /** Given penalties in the order of the form; the overtime one is computed by the backend from the saved performance time. */
     penaltyEntries: PenaltySheetEntry[];
-    /** Penalty for exceeding the regular time, computed by the backend from the saved performance time. */
-    overtimePoints: number | null;
     weightHeld: WeightHeld | null;
     scores: SheetScores;
 };
@@ -203,7 +204,9 @@ export function buildSubmission(sheet: TeamSheet): SubmissionRequest {
             scores: toNumbers(e.scores),
             styleName: blankToNull(e.styleName)
         })),
-        penalties: sheet.penaltyEntries.map((e) => ({
+        penalties: sheet.penaltyEntries
+            .filter((e) => e.entry.penaltyType !== 'OVERTIME')
+            .map((e) => ({
             entryId: e.entry.id,
             id: e.id,
             points: e.entry.penaltyType === 'ZERO_BALSA' ? null : toNumberOrNull(e.points),

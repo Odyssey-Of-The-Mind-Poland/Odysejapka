@@ -15,6 +15,7 @@
         RANGE: 'Zakres',
         DISCRETE: 'Dyskretne wartości',
         ZERO_BALSA: 'Zero punktów za balsę',
+        OVERTIME: 'Przekroczenie czasu',
     };
 </script>
 

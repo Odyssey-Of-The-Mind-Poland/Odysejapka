@@ -2,6 +2,7 @@ package odyseja.odysejapka.form.sheet
 
 import odyseja.odysejapka.form.definition.DtEntry
 import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.PenaltyEntry
 import odyseja.odysejapka.form.definition.ProblemForm
 import odyseja.odysejapka.form.submission.Submission
 
@@ -28,14 +29,21 @@ object TeamSheetAssembler {
             StyleSheetEntry(entry, slots(judges.style, input.scores), input.styleName)
         },
         availablePenalties = form.penaltyEntries,
-        penaltyEntries = form.penaltyEntries.filter { it.id != null }.flatMap { entry ->
-            val input = submission.penalties[entry.id] ?: listOf()
-            input.map { PenaltySheetEntry(it.id, entry, it.points, it.zeroBalsa, it.comment) }
-        },
-        overtimePoints = form.overtime?.pointsFor(performanceTime.toSeconds()),
-        overtimeRule = form.overtime,
+        penaltyEntries = form.penaltyEntries.flatMap { penaltyEntries(it, submission, performanceTime) },
         weightHeld = if (performance.problem == BALSA_PROBLEM) WeightHeld(submission.weightsHeld) else null,
     )
+
+    private fun penaltyEntries(entry: PenaltyEntry, submission: Submission, performanceTime: PerformanceTime) = when {
+        // Not entered by judges: computed from the performance time, and only once it was exceeded.
+        entry is PenaltyEntry.Overtime -> listOfNotNull(
+            entry.penaltyOvertime.pointsFor(performanceTime.toSeconds())
+                ?.let { PenaltySheetEntry("overtime-${entry.id}", entry, it) }
+        )
+        entry.id == null -> emptyList()
+        else -> (submission.penalties[entry.id] ?: listOf()).map {
+            PenaltySheetEntry(it.id, entry, it.points, it.zeroBalsa, it.comment)
+        }
+    }
 
     private fun dtEntry(entry: DtEntry, submission: Submission, judges: JudgeCount): DtSheetEntry? {
         val id = entry.id ?: return null

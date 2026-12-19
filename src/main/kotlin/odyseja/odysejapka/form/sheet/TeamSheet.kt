@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import jakarta.persistence.Embeddable
 import odyseja.odysejapka.form.definition.JudgeCount
-import odyseja.odysejapka.form.definition.OvertimeRule
 import odyseja.odysejapka.form.definition.PenaltyEntry
 import odyseja.odysejapka.form.definition.ScoringRule
 import odyseja.odysejapka.form.definition.StyleEntry
@@ -25,11 +24,8 @@ data class TeamSheet(
     val dtEntries: List<DtSheetEntry> = emptyList(),
     val styleEntries: List<StyleSheetEntry> = emptyList(),
     val availablePenalties: List<PenaltyEntry> = emptyList(),
+    /** Given penalties in the order of the form. The overtime penalty is among them once the time was exceeded. */
     val penaltyEntries: List<PenaltySheetEntry> = emptyList(),
-    /** Penalty for exceeding the regular time, computed from [performanceTime]; `null` when not exceeded or not applicable. */
-    val overtimePoints: Long? = null,
-    /** The rule [overtimePoints] comes from; `null` when the problem has no overtime penalty. */
-    val overtimeRule: OvertimeRule? = null,
     /** Problem 4 only. */
     val weightHeld: WeightHeld? = null,
 ) {
@@ -37,7 +33,7 @@ data class TeamSheet(
         get() = SheetScores(
             dt = dtEntries.sumOf { it.score },
             style = styleEntries.sumOf { it.score ?: 0.0 },
-            penalty = penaltyEntries.sumOf { it.points?.toDouble() ?: 0.0 } + (overtimePoints ?: 0L),
+            penalty = penaltyEntries.sumOf { it.points?.toDouble() ?: 0.0 },
             weight = weightHeld?.weights?.sum(),
         )
 
@@ -178,11 +174,13 @@ data class PenaltySheetEntry(
     val zeroBalsa: Boolean = false,
     val comment: String? = null,
 ) {
+    /** Entered by a judge; the overtime penalty is computed from the performance time, so it never is. */
     @JsonIgnore
-    fun isTouched() = points != null || zeroBalsa
+    fun isTouched() = entry !is PenaltyEntry.Overtime && (points != null || zeroBalsa)
 
     @JsonIgnore
     fun isGiven() = when (entry) {
+        is PenaltyEntry.Overtime -> false
         is PenaltyEntry.ZeroBalsa -> zeroBalsa
         else -> points != null && points != 0L
     }

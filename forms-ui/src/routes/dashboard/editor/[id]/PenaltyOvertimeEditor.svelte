@@ -30,14 +30,14 @@
     }
 </script>
 
-<span class="inline-flex flex-wrap items-center gap-2 leading-8 text-sm">
+<span class="inline-flex flex-wrap items-center gap-2 text-sm lg:h-9">
     <Input
         value={overtimeValue}
         onchange={(e) => {
             overtimeValue = e.currentTarget.value;
             updateValue();
         }}
-        class="h-8 w-16 px-2 text-center"
+        class="w-16 px-2 text-center"
         type="number"
         step="1"
         min="0"
@@ -55,7 +55,7 @@
             overtimeSeconds = e.currentTarget.value;
             updateValue();
         }}
-        class="h-8 w-16 px-2 text-center"
+        class="w-16 px-2 text-center"
         type="number"
         step="1"
         min="1"

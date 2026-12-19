@@ -17,8 +17,6 @@ data class ProblemForm(
     val dtEntries: List<DtEntry> = emptyList(),
     val styleEntries: List<StyleEntry> = emptyList(),
     val penaltyEntries: List<PenaltyEntry> = emptyList(),
-    /** Penalty for exceeding the regular performance time; artistic problems only. */
-    val overtime: OvertimeRule? = null,
 ) {
     fun allDtEntries(): List<DtEntry> = dtEntries.flatMap { listOf(it) + it.descendants() }
 
@@ -115,6 +113,7 @@ data class StyleEntry(
     JsonSubTypes.Type(PenaltyEntry.Discrete::class, name = "DISCRETE"),
     JsonSubTypes.Type(PenaltyEntry.Single::class, name = "SINGLE"),
     JsonSubTypes.Type(PenaltyEntry.ZeroBalsa::class, name = "ZERO_BALSA"),
+    JsonSubTypes.Type(PenaltyEntry.Overtime::class, name = "OVERTIME"),
 )
 sealed interface PenaltyEntry {
     val id: Long?
@@ -160,6 +159,25 @@ sealed interface PenaltyEntry {
         override val translation: String? = null,
         override val sortIndex: Int = 0,
     ) : PenaltyEntry
+
+    /**
+     * Exceeding the regular performance time; artistic problems only, at most one per form. Not entered by judges:
+     * the points are computed from the performance time by [OvertimeRule.pointsFor]. The entry only says where
+     * the row sits among the other penalties and what the rule is.
+     */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    data class Overtime(
+        override val id: Long? = null,
+        override val name: String = DEFAULT_NAME,
+        override val translation: String? = DEFAULT_TRANSLATION,
+        override val sortIndex: Int = 0,
+        val penaltyOvertime: OvertimeRule = OvertimeRule(),
+    ) : PenaltyEntry {
+        companion object {
+            const val DEFAULT_NAME = "Przekroczenie regulaminowego czasu"
+            const val DEFAULT_TRANSLATION = "Over time limit"
+        }
+    }
 
     data class RangeData(val min: Double, val max: Double) {
         init {

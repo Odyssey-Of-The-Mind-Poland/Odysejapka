@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        The overtime penalty is a penalty entry again (penaltyType OVERTIME), so it has a sortIndex and can be moved
+        in the form editor. Forms that hold the form-level "overtime" rule (changeset 024) get it back as the last
+        penalty entry with the next free entry id. Forms without a stored rule get the default entry from
+        ProblemFormService the first time they are read.
+    -->
+    <changeSet id="029-overtime-penalty-entry" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="problem_form"/>
+        </preConditions>
+        <sql splitStatements="false"><![CDATA[
+UPDATE problem_form pf
+SET form_data = (pf.form_data - 'overtime') || jsonb_build_object(
+        'penaltyEntries',
+        CASE WHEN jsonb_typeof(pf.form_data -> 'penaltyEntries') = 'array' THEN pf.form_data -> 'penaltyEntries'
+             ELSE '[]'::jsonb END
+        || jsonb_build_array(jsonb_build_object(
+            'id', x.new_id,
+            'name', 'Przekroczenie regulaminowego czasu',
+            'translation', 'Over time limit',
+            'type', 'PENALTY',
+            'penaltyType', 'OVERTIME',
+            'penaltyOvertime', pf.form_data -> 'overtime',
+            'sortIndex', x.new_sort_index))),
+    next_entry_id = x.new_id + 1
+FROM (SELECT p.id,
+             COALESCE(p.next_entry_id,
+                      (SELECT max((v #>> '{}')::bigint) FROM jsonb_path_query(p.form_data, '$.**.id') AS v) + 1,
+                      1) AS new_id,
+             COALESCE((SELECT max((e ->> 'sortIndex')::int) + 1
+                       FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.form_data -> 'penaltyEntries') = 'array'
+                                                      THEN p.form_data -> 'penaltyEntries' ELSE '[]'::jsonb END) AS e),
+                      0) AS new_sort_index
+      FROM problem_form p) x
+WHERE x.id = pf.id
+  AND jsonb_typeof(pf.form_data -> 'overtime') = 'object';
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>

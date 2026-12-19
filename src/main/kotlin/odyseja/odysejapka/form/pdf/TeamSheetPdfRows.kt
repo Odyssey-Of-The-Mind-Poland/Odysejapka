@@ -30,8 +30,6 @@ data class TeamSheetPdfRows(
     )
 
     companion object {
-        private const val OVERTIME_NAME = "Przekroczenie regulaminowego czasu"
-        private const val OVERTIME_TRANSLATION = "Over time limit"
         private const val MINUS = "−"
         private const val STYLE_RANGE = "1–10"
 
@@ -82,34 +80,26 @@ data class TeamSheetPdfRows(
                 name = name(entry.name, entry.translation),
                 score = given?.let { if (entry is PenaltyEntry.ZeroBalsa) null else it.points?.toDouble() },
                 possible = possible(entry, english),
-                comment = given?.comment?.takeIf { it.isNotBlank() },
+                comment = if (entry is PenaltyEntry.Overtime) given?.points?.let { overtimeComment(sheet, english) }
+                else given?.comment?.takeIf { it.isNotBlank() },
                 flagged = given?.zeroBalsa == true,
             )
 
             val availableIds = sheet.availablePenalties.mapNotNull { it.id }.toSet()
             val fromDefinition = sheet.availablePenalties.flatMap { available ->
-                val given = sheet.penaltyEntries.filter { it.entry.id == available.id && it.isTouched() }
+                val given = sheet.penaltyEntries.filter {
+                    it.entry.id == available.id && (it.isTouched() || it.entry is PenaltyEntry.Overtime)
+                }
                 if (given.isEmpty()) listOf(row(available, null)) else given.map { row(available, it) }
             }
-            val others = sheet.penaltyEntries.filter { it.entry.id !in availableIds }.map { row(it.entry, it) }
-            val overtime = overtimeRow(sheet, english, name(OVERTIME_NAME, OVERTIME_TRANSLATION))
-            return fromDefinition + others + listOfNotNull(overtime)
+            val others = sheet.penaltyEntries.filter { it.entry.id !in availableIds && it.entry !is PenaltyEntry.Overtime }.map { row(it.entry, it) }
+            return fromDefinition + others
         }
 
-        private fun overtimeRow(sheet: TeamSheet, english: Boolean, name: String): Row? {
-            val rule = sheet.overtimeRule
-            val points = sheet.overtimePoints
-            if (rule == null && points == null) return null
-            val comment = points?.let {
-                val over = sheet.performanceTime.toSeconds() - OvertimeRule.REGULAR_SECONDS
-                if (english) "Performance time ${sheet.performanceTime}, $over s over the limit"
-                else "Czas występu ${sheet.performanceTime}, przekroczenie o $over s"
-            }
-            return Row(
-                name, points?.toDouble(),
-                possible = rule?.let { overtimePossible(it, english) }.orEmpty(),
-                comment = comment,
-            )
+        private fun overtimeComment(sheet: TeamSheet, english: Boolean): String {
+            val over = sheet.performanceTime.toSeconds() - OvertimeRule.REGULAR_SECONDS
+            return if (english) "Performance time ${sheet.performanceTime}, $over s over the limit"
+            else "Czas występu ${sheet.performanceTime}, przekroczenie o $over s"
         }
 
         private fun overtimePossible(rule: OvertimeRule, english: Boolean): String {
@@ -145,6 +135,7 @@ data class TeamSheetPdfRows(
             is PenaltyEntry.Discrete -> entry.penaltyDiscrete.values.joinToString(", ") { "$MINUS${number(it)}" }
             is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)}"
             is PenaltyEntry.ZeroBalsa -> ""
+            is PenaltyEntry.Overtime -> overtimePossible(entry.penaltyOvertime, english)
         }
 
         private fun number(value: Double): String =

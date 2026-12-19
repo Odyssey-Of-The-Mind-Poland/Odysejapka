@@ -121,13 +121,12 @@ class FormDefinitionBuilder : DtEntriesBuilder() {
         penaltyEntries += PenaltyEntry.ZeroBalsa(id, name, null, penaltyEntries.size)
     }
 
-    private var overtime: OvertimeRule? = null
-
-    fun overtime(points: Int = 1, seconds: Double = 2.0) {
-        overtime = OvertimeRule(points, seconds)
+    /** The overtime penalty row, placed among the other penalties where it is called. */
+    fun overtime(points: Int = 1, seconds: Double = 2.0, id: Long? = null) {
+        penaltyEntries += PenaltyEntry.Overtime(id, sortIndex = penaltyEntries.size, penaltyOvertime = OvertimeRule(points, seconds))
     }
 
-    fun build() = ProblemForm(buildDtEntries(), styleEntries.toList(), penaltyEntries.toList(), overtime)
+    fun build() = ProblemForm(buildDtEntries(), styleEntries.toList(), penaltyEntries.toList())
 }
 
 fun ProblemForm.idOf(name: String): Long {
@@ -304,11 +303,17 @@ class TeamSheetBuilder(ids: IdSequence) : DtSheetEntriesBuilder(ids) {
     var age = 1
     var performanceAt = "10:00"
     var performanceTime = PerformanceTime(8, 0)
-    var overtimePoints: Long? = null
     var weightsHeld: List<Double>? = null
 
     private val styleEntries = mutableListOf<StyleSheetEntry>()
     private val penaltyEntries = mutableListOf<PenaltySheetEntry>()
+    private val availablePenalties = mutableListOf<PenaltyEntry>()
+    /** The problem has an overtime penalty row; [points] are what the time over the limit came to. */
+    fun overtime(points: Long?, rule: OvertimeRule = OvertimeRule()) {
+        val entry = PenaltyEntry.Overtime(ids.next(), sortIndex = availablePenalties.size, penaltyOvertime = rule)
+        availablePenalties += entry
+        if (points != null) penaltyEntries += PenaltySheetEntry("overtime-${entry.id}", entry, points)
+    }
 
     fun style(name: String, vararg scores: Long?, translation: String? = null) {
         val entry = StyleEntry(ids.next(), name, translation, sortIndex = styleEntries.size)
@@ -317,6 +322,7 @@ class TeamSheetBuilder(ids: IdSequence) : DtSheetEntriesBuilder(ids) {
 
     fun penalty(name: String, points: Long?, translation: String? = null) {
         val entry = PenaltyEntry.Range(ids.next(), name, translation, penaltyEntries.size)
+        availablePenalties += entry
         penaltyEntries += PenaltySheetEntry("penalty-${entry.id}", entry, points)
     }
 
@@ -327,8 +333,8 @@ class TeamSheetBuilder(ids: IdSequence) : DtSheetEntriesBuilder(ids) {
         performanceTime = performanceTime,
         dtEntries = buildDtEntries(),
         styleEntries = styleEntries.toList(),
+        availablePenalties = availablePenalties.toList(),
         penaltyEntries = penaltyEntries.toList(),
-        overtimePoints = overtimePoints,
         weightHeld = weightsHeld?.let { WeightHeld(it) },
     )
 }

@@ -21,18 +21,21 @@ class ProblemFormService(
         return problemForm
     }
 
-    /** Artistic problems always have an overtime penalty (the default one until set), other problems never. */
-    fun getForm(problem: Int): ProblemForm {
-        val form = findByProblem(problem).form ?: ProblemForm.EMPTY
-        val overtime = if (ProblemType.of(problem) == ProblemType.ARTISTIC) form.overtime ?: OvertimeRule() else null
-        return form.copy(overtime = overtime)
+    fun getForm(problem: Int): ProblemForm = withOvertime(problem, findByProblem(problem).form ?: ProblemForm.EMPTY)
+
+    private fun withOvertime(problem: Int, form: ProblemForm): ProblemForm {
+        val others = form.penaltyEntries.filter { it !is PenaltyEntry.Overtime }
+        if (ProblemType.of(problem) != ProblemType.ARTISTIC) return form.copy(penaltyEntries = others)
+        val overtime = form.penaltyEntries.filterIsInstance<PenaltyEntry.Overtime>().firstOrNull()
+            ?: PenaltyEntry.Overtime(sortIndex = (form.penaltyEntries.maxOfOrNull { it.sortIndex } ?: -1) + 1)
+        return form.copy(penaltyEntries = (others + overtime).sortedBy { it.sortIndex })
     }
 
     @Transactional
     fun setForm(problem: Int, form: ProblemForm) {
         val entity = findByProblem(problem)
         val ids = EntryIds(entity.nextEntryId ?: firstFreeId(entity.form, form))
-        entity.form = ids.assign(form)
+        entity.form = ids.assign(withOvertime(problem, form))
         entity.nextEntryId = ids.next
         problemFormRepository.save(entity)
         changeService.updateVersion()
@@ -63,6 +66,7 @@ private class EntryIds(var next: Long) {
         is PenaltyEntry.Discrete -> entry.copy(id = entry.id ?: take())
         is PenaltyEntry.Single -> entry.copy(id = entry.id ?: take())
         is PenaltyEntry.ZeroBalsa -> entry.copy(id = entry.id ?: take())
+        is PenaltyEntry.Overtime -> entry.copy(id = entry.id ?: take())
     }
 
     private fun take() = next++

@@ -8,20 +8,30 @@
     import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
     import PlusIcon from "@lucide/svelte/icons/plus";
 
-    let { entries = $bindable(), available = [], issues = [], overtimePoints = null, overtimeStale = false }: {
+    let { entries = $bindable(), available = [], issues = [], overtimeStale = false }: {
         entries: PenaltySheetEntry[];
         available?: PenaltyEntry[];
         issues?: Issue[];
-        overtimePoints?: number | null;
+        /** The performance time was changed since the last save, so the overtime penalty is out of date. */
         overtimeStale?: boolean;
     } = $props();
 
-    let count = $derived(entries.length + (overtimePoints !== null ? 1 : 0));
+    let count = $derived(entries.length);
+
+    // Rows in the order of the form (the backend puts the computed overtime penalty among the given ones);
+    // penalties of the same type keep the order they were added in.
+    let rows = $derived(
+        entries
+            .map((entry, index) => ({ entry, index }))
+            .sort((a, b) => a.entry.entry.sortIndex - b.entry.entry.sortIndex)
+    );
 
     // Zero balsa is a flag, adding it twice means nothing.
     let addable = $derived(
         [...available]
             .sort((a, b) => a.sortIndex - b.sortIndex)
+            // The overtime penalty is computed from the performance time, judges do not add it.
+            .filter((p) => p.penaltyType !== 'OVERTIME')
             .filter((p) => p.penaltyType !== 'ZERO_BALSA' || !entries.some((e) => e.entry.id === p.id))
     );
 
@@ -40,7 +50,7 @@
     }
 </script>
 
-{#if available.length > 0 || count > 0}
+{#if addable.length > 0 || count > 0}
     <div class="flex flex-col gap-3">
         <div class="flex items-center gap-2.5">
             <div class="flex items-center justify-center size-8 rounded-lg bg-destructive/10">
@@ -72,12 +82,23 @@
         </div>
         {#if count > 0}
             <div class="rounded-xl border bg-card shadow-sm overflow-hidden divide-y divide-border">
-                {#each entries as penalty, i (penalty.id)}
-                    <PenaltyEntryRow bind:penaltyEntry={entries[i]} number={i + 1} {issues} onRemove={() => remove(i)} />
+                {#each rows as row, position (row.entry.id)}
+                    {#if row.entry.entry.penaltyType === 'OVERTIME'}
+                        <OvertimePenaltyRow
+                            points={row.entry.points}
+                            number={position + 1}
+                            name={row.entry.entry.name}
+                            stale={overtimeStale}
+                        />
+                    {:else}
+                        <PenaltyEntryRow
+                            bind:penaltyEntry={entries[row.index]}
+                            number={position + 1}
+                            {issues}
+                            onRemove={() => remove(row.index)}
+                        />
+                    {/if}
                 {/each}
-                {#if overtimePoints !== null}
-                    <OvertimePenaltyRow points={overtimePoints} number={entries.length + 1} stale={overtimeStale} />
-                {/if}
             </div>
         {:else}
             <div class="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">

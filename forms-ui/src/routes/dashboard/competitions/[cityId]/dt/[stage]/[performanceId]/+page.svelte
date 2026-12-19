@@ -294,7 +294,6 @@
 				bind:entries={formData.penaltyEntries}
 				available={formData.availablePenalties ?? []}
 				{issues}
-				overtimePoints={teamFormQuery.data?.sheet.overtimePoints ?? null}
 				overtimeStale={isPerformanceTimeChanged}
 			/>
 

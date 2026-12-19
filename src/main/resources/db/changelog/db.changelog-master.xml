@@ -26,5 +26,6 @@
     <include file="db/changelog/026-performance-time-columns.xml"/>
     <include file="db/changelog/027-problem-form-drop-legacy-judge-teams.xml"/>
     <include file="db/changelog/028-multiple-penalties.xml"/>
+    <include file="db/changelog/029-overtime-penalty-entry.xml"/>
 
 </databaseChangeLog>

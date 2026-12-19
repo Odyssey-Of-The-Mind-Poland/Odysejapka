@@ -57,8 +57,8 @@ Swagger: `/swagger-ui/index.html`. Health: `/actuator/health`.
 ### Liquibase / schemat bazy
 
 - **Nigdy nie edytuj changesetu, który mógł już zostać uruchomiony** (dev baza użytkownika, prod). Zmiana
-  checksumu = błąd startu. Każda zmiana schematu/danych to nowy changeset z kolejnym numerem (po `028`
-  następny to `029`). Przed ruszeniem istniejącego: `select id, md5sum from databasechangelog` (read-only).
+  checksumu = błąd startu. Każda zmiana schematu/danych to nowy changeset z kolejnym numerem (po `029`
+  następny to `030`). Przed ruszeniem istniejącego: `select id, md5sum from databasechangelog` (read-only).
 - Migracje sprawdzaj na kopii (`pg_dump` do kontenera jednorazowego), nie na bazie użytkownika.
 - W `sql`/`changeSet` unikaj gołego `?` (operator jsonb) — Liquibase/JDBC traktuje go jako parametr; użyj
   `jsonb_exists(...)` lub funkcji (to wywaliło migrację 028, commit 23dc737).

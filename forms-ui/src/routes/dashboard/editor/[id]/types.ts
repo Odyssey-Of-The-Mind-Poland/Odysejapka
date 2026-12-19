@@ -2,11 +2,10 @@ export type FormData = {
 	dtEntries: FormEntryType[];
 	styleEntries: FormEntryType[];
 	penaltyEntries: FormEntryType[];
-	/** Penalty for exceeding the regular performance time; set for artistic problems only. */
-	overtime?: OvertimeData | null;
 };
 
-export type PenaltyType = 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA';
+/** OVERTIME exists for artistic problems only, is added by the backend and cannot be added or removed in the editor. */
+export type PenaltyType = 'RANGE' | 'DISCRETE' | 'SINGLE' | 'ZERO_BALSA' | 'OVERTIME';
 
 export type JudgeTeam = {
 	problem: number;
@@ -32,6 +31,8 @@ export type FormEntryType = {
 	penaltyRange?: RangeData | null;
 	penaltyDiscrete?: DiscreteData | null;
 	penaltySingle?: SingleData | null;
+	/** Rule of the OVERTIME penalty: points per every started number of seconds over the regular time. */
+	penaltyOvertime?: OvertimeData | null;
 	entries: FormEntryType[];
 	sortIndex: number;
 };

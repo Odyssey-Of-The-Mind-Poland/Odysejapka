@@ -54,7 +54,7 @@ class TeamSheetPdfServiceTest {
     @Test
     fun `an empty sheet renders`() {
         val empty = sheet().copy(dtEntries = emptyList(), styleEntries = emptyList(), penaltyEntries = emptyList(),
-            availablePenalties = emptyList(), overtimePoints = null, overtimeRule = null, performanceAt = "")
+            availablePenalties = emptyList(), performanceAt = "")
 
         assertThat(pages(service.generatePdf(empty))).isEqualTo(1)
     }
@@ -72,6 +72,7 @@ class TeamSheetPdfServiceTest {
             PenaltyEntry.Range(2, "Niesportowe Zachowanie (każde przewinienie)", null, 1, PenaltyEntry.RangeData(1.0, 30.0)),
             PenaltyEntry.Single(3, "Nieprawidłowość Znaku Drużynowego", null, 2, PenaltyEntry.SingleData(2.0)),
             PenaltyEntry.Discrete(4, "Przekroczenie limitu kosztów", null, 3, PenaltyEntry.DiscreteData(listOf(1.0, 5.0, 10.0))),
+            PenaltyEntry.Overtime(5, sortIndex = 4),
         )
         return TeamSheet(
             performance = PerformanceInfo(1, "Szkoła Podstawowa nr 12 w Kielcach", "Kielce", 4, 2, isFo = true),
@@ -92,9 +93,9 @@ class TeamSheetPdfServiceTest {
             penaltyEntries = listOf(
                 PenaltySheetEntry("p1", available[0], 5, comment = "Zmiana zasad po rozpoczęciu występu"),
                 PenaltySheetEntry("p2", available[0], 3, comment = "Druga przewina"),
+                PenaltySheetEntry("overtime-5", available[4], 14),
             ),
-            overtimePoints = 14,
-            overtimeRule = OvertimeRule(),
+
         )
     }
 

@@ -219,7 +219,8 @@ class FormDefinitionTest : FormTestBase() {
 
         assertThat(form.dtEntries).isEmpty()
         assertThat(form.styleEntries).isEmpty()
-        assertThat(form.penaltyEntries).isEmpty()
+        // Problem 5 is artistic, so it still has the default overtime penalty.
+        assertThat(form.penaltyEntries.map { it::class }).containsExactly(PenaltyEntry.Overtime::class)
     }
 
     @Test

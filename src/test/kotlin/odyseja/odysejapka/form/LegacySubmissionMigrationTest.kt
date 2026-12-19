@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import javax.sql.DataSource
 import odyseja.odysejapka.form.definition.OvertimeRule
+import odyseja.odysejapka.form.definition.PenaltyEntry
 
 class LegacySubmissionMigrationTest : FormTestBase() {
 
@@ -30,6 +31,9 @@ class LegacySubmissionMigrationTest : FormTestBase() {
         dataSource.runChangeSet("028-multiple-penalties.xml", "028-team-results-penalty-instances")
 
     private fun runChangeSet(id: String): Int = dataSource.runChangeSet("024-form-submission-format.xml", id)
+
+    private fun runOvertimeEntryChangeSet(): Int =
+        dataSource.runChangeSet("029-overtime-penalty-entry.xml", "029-overtime-penalty-entry")
 
     private fun storeFormJson(problem: Int, json: String) {
         getForm(problem)
@@ -140,7 +144,7 @@ class LegacySubmissionMigrationTest : FormTestBase() {
     }
 
     @Test
-    fun `moves the overtime penalty entry to the form's overtime rule`() {
+    fun `overtime penalty entry goes to the form-level rule and back to an entry`() {
         storeFormJson(
             5, """
             {"dtEntries": [], "styleEntries": [],
@@ -155,9 +159,15 @@ class LegacySubmissionMigrationTest : FormTestBase() {
         try {
             runChangeSet("024-problem-form-overtime-rule")
 
+            // Other forms in the shared database may hold an overtime rule too.
+            assertThat(runOvertimeEntryChangeSet()).isGreaterThanOrEqualTo(1)
+
             val form = getForm(5)
-            assertThat(form.penaltyEntries.map { it.name }).containsExactly("Spóźnienie")
-            assertThat(form.overtime).isEqualTo(OvertimeRule(points = 2, seconds = 5.0))
+            assertThat(form.penaltyEntries.map { it.name })
+                .containsExactly("Spóźnienie", PenaltyEntry.Overtime.DEFAULT_NAME)
+            val overtime = form.penaltyEntries.filterIsInstance<PenaltyEntry.Overtime>().single()
+            assertThat(overtime.penaltyOvertime).isEqualTo(OvertimeRule(points = 2, seconds = 5.0))
+            assertThat(overtime.sortIndex).isEqualTo(1)
         } finally {
             // Other tests expect problem 5 to have no form.
             deleteForm(5)
