@@ -12,11 +12,11 @@ class CityService(
 ) {
 
   fun getCities(): MutableIterable<CityEntity?> {
-    return cityRepository.findAll()
+    return cityRepository.findAllByDeletedFalse().toMutableList()
   }
 
   fun getFinals(): CityEntity {
-    return cityRepository.findFirstByLevel(KonkursLevel.FINAL)
+    return cityRepository.findFirstByLevelAndDeletedFalse(KonkursLevel.FINAL)
       ?: throw EntityNotFoundException("Nie znaleziono konkursu ogólnopolskiego")
   }
 
@@ -37,7 +37,9 @@ class CityService(
     return cityRepository.save(updatedCity)
   }
 
+  fun getCityOrNull(cityId: Int): CityEntity? = cityRepository.findFirstByIdAndDeletedFalse(cityId)
+
   fun getCity(cityId: Int): CityEntity {
-    return cityRepository.findFirstById(cityId) ?: throw EntityNotFoundException("Nie znaleziono miasta o ID $cityId")
+    return cityRepository.findFirstByIdAndDeletedFalse(cityId) ?: throw EntityNotFoundException("Nie znaleziono miasta o ID $cityId")
   }
 }

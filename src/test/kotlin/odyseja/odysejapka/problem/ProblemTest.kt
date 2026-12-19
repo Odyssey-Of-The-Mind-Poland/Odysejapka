@@ -3,6 +3,8 @@ package odyseja.odysejapka.problem
 import odyseja.odysejapka.OdysejaDsl
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.BeforeEach
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.security.test.context.support.WithMockUser
 import ovh.snet.grzybek.controller.client.core.RespondingControllerClient
 import kotlin.test.Test
@@ -13,8 +15,13 @@ class ProblemTest: OdysejaDsl() {
     lateinit var problems: List<ProblemEntity>
     lateinit var problemRespondingClient: RespondingControllerClient<ProblemController>
 
+    @Autowired
+    lateinit var jdbcTemplate: JdbcTemplate
+
     @BeforeEach
     fun problemTestSetUp() {
+        // Soft-deleted cities keep their performances, which would block deleting a problem; start from a clean slate.
+        jdbcTemplate.execute("TRUNCATE city CASCADE")
         problemClient = controllerClientFactory.create(ProblemController::class.java)
         problemRespondingClient = controllerClientFactory.respondingClient(ProblemController::class.java)
         problems = mutableListOf(

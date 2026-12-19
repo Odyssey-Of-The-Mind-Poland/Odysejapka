@@ -27,12 +27,12 @@ class CityAccessService(
 
         val stageUser = stageUserService.getStageUserOrNullByUserId(user.id!!)
         if (stageUser != null) {
-            return listOfNotNull(cityService.getCity(stageUser.cityId))
+            return listOfNotNull(cityService.getCityOrNull(stageUser.cityId))
         }
 
         val spontanUser = spontanUserService.getSpontanUserOrNullByUserId(user.id!!)
         if (spontanUser != null) {
-            return listOfNotNull(cityService.getCity(spontanUser.cityId))
+            return listOfNotNull(cityService.getCityOrNull(spontanUser.cityId))
         }
 
         return emptyList()

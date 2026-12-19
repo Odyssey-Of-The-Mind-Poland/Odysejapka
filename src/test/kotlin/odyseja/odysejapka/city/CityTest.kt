@@ -3,11 +3,15 @@ package odyseja.odysejapka.city
 import odyseja.odysejapka.OdysejaDsl
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.BeforeEach
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.security.test.context.support.WithMockUser
 import kotlin.test.Test
 
 @WithMockUser(username = "testuser", roles = ["ADMIN"])
 class CityTest : OdysejaDsl() {
+
+    @Autowired
+    lateinit var cityRepository: CityRepository
 
     @BeforeEach
     fun cityTestSetUp() {
@@ -62,6 +66,22 @@ class CityTest : OdysejaDsl() {
 
         val response = getCityWithRespondingClient(cityId)
         Assertions.assertThat(response.status).isEqualTo(404)
+    }
+
+    @Test
+    fun `should only mark city as deleted and hide it with its data`() {
+        val city = createCity("Miękkie Usuwanie")
+        val other = createCity("Zostaje")
+        val performanceId = createPerformance(city.id)
+        createPerformance(other.id)
+
+        cityClient.deleteCity(city.id)
+
+        Assertions.assertThat(cityRepository.findById(city.id).get().deleted).isTrue()
+        Assertions.assertThat(cityClient.getCities().map { it!!.id }).containsExactly(other.id)
+        Assertions.assertThat(getCityWithRespondingClient(city.id).status).isEqualTo(404)
+        Assertions.assertThat(timeTableClient.getPerformances(city.id).size).isZero()
+        Assertions.assertThat(timeTableClient.getPerformanceGroups(null).map { it.group.city }).doesNotContain(city.name)
     }
 
     @Test

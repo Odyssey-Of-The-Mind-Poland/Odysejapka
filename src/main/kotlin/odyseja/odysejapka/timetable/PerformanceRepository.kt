@@ -10,4 +10,8 @@ interface PerformanceRepository : CrudRepository<PerformanceEntity?, Int?> {
     fun deleteByCityEntity(cityEntity: CityEntity)
     fun findFirstById(id: Int): PerformanceEntity?
     fun findAllByCityEntityId(cityId: Int): List<PerformanceEntity>
+    fun findAllByCityEntityIdAndCityEntityDeletedFalse(cityId: Int): List<PerformanceEntity>
+    fun findFirstByIdAndCityEntityDeletedFalse(id: Int): PerformanceEntity?
+    fun findAllByIdInAndCityEntityDeletedFalse(ids: Collection<Int>): List<PerformanceEntity>
+    fun findAllByCityEntityDeletedFalse(): List<PerformanceEntity>
 }

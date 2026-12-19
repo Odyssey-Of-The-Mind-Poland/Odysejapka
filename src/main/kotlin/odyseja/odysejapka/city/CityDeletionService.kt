@@ -1,51 +1,30 @@
 package odyseja.odysejapka.city
 
 import odyseja.odysejapka.change.ChangeService
-import odyseja.odysejapka.competitor.CompetitorGroupService
-import odyseja.odysejapka.info.InfoService
-import odyseja.odysejapka.sponsor.SponsorService
-import odyseja.odysejapka.spontan.SpontanGroupAssignmentService
-import odyseja.odysejapka.spontan.SpontanUserService
-import odyseja.odysejapka.stage.StageService
-import odyseja.odysejapka.timetable.TimeTableService
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
+/**
+ * Soft delete: a city is only marked as deleted. Its timetable, stages, info, sponsors, spontan and results stay in
+ * the database; they are hidden because every lookup goes through the city (or filters on `city.deleted`).
+ */
 @Service
 class CityDeletionService(
     private val cityService: CityService,
     private val cityRepository: CityRepository,
-    private val changeService: ChangeService,
-    private val timeTableService: TimeTableService,
-    private val stageService: StageService,
-    private val competitorGroupService: CompetitorGroupService,
-    private val infoService: InfoService,
-    private val sponsorService: SponsorService,
-    private val spontanGroupAssignmentService: SpontanGroupAssignmentService,
-    private val spontanUserService: SpontanUserService
+    private val changeService: ChangeService
 ) {
     @Transactional
     fun deleteCity(cityId: Int) {
-
-        timeTableService.clearTimetableByCity(cityId)
-        stageService.deleteStagesByCity(cityId)
-        infoService.deleteInfoByCity(cityId)
-        sponsorService.deleteSponsorsByCity(cityId)
-        spontanGroupAssignmentService.deleteAssignmentEntitiesByCity(cityId)
-        spontanUserService.deleteSpontanUsersByCity(cityId)
-        competitorGroupService.deleteByCity(cityId)
-        cityRepository.deleteById(cityId)
-
+        val city = cityService.getCity(cityId)
+        city.deleted = true
+        cityRepository.save(city)
         changeService.updateVersion()
     }
 
     @Transactional
     fun clearCities() {
-        val cities = cityService.getCities()
-        cities.forEach {
-            deleteCity(it!!.id)
-        }
-
+        cityService.getCities().forEach { cityRepository.save(it!!.also { c -> c.deleted = true }) }
         changeService.updateVersion()
     }
 }

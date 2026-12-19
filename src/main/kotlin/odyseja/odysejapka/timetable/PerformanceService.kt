@@ -15,7 +15,7 @@ class PerformanceService (
     }
 
     fun getPerformanceEntity(performanceId: Int): PerformanceEntity {
-        val performance = performanceRepository.findFirstById(performanceId)
+        val performance = performanceRepository.findFirstByIdAndCityEntityDeletedFalse(performanceId)
             ?: throw EntityNotFoundException("Nie znaleziono przedstawienia o ID $performanceId")
         return performance
     }
@@ -25,15 +25,15 @@ class PerformanceService (
     }
 
     fun getPerformanceEntitiesByCity(cityId: Int): List<PerformanceEntity> {
-        return performanceRepository.findAllByCityEntityId(cityId)
+        return performanceRepository.findAllByCityEntityIdAndCityEntityDeletedFalse(cityId)
     }
 
     fun getPerformanceEntities(performanceIds: List<Int>): List<PerformanceEntity> {
-        return performanceRepository.findAllById(performanceIds).filterNotNull()
+        return performanceRepository.findAllByIdInAndCityEntityDeletedFalse(performanceIds)
     }
 
     fun getAllPerformanceEntities(): Iterable<PerformanceEntity?> {
-        return performanceRepository.findAll()
+        return performanceRepository.findAllByCityEntityDeletedFalse()
     }
 
     @Transactional
@@ -55,8 +55,8 @@ class PerformanceService (
     }
 
     @Transactional
-    fun deleteAllPerformances() {
-        performanceRepository.deleteAll()
+    fun deleteAllPerformances() { // soft-deleted cities keep their performances
+        performanceRepository.deleteAll(performanceRepository.findAllByCityEntityDeletedFalse())
     }
 
     @Transactional

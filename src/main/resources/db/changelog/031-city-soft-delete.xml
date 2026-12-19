@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Soft delete of cities: the row stays, `deleted` hides it (and everything tied to it) from reads. -->
+    <changeSet id="031-city-soft-delete" author="odysejapka">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <tableExists tableName="city"/>
+            <not><columnExists tableName="city" columnName="deleted"/></not>
+        </preConditions>
+        <sql>ALTER TABLE city ADD COLUMN deleted boolean NOT NULL DEFAULT false</sql>
+    </changeSet>
+</databaseChangeLog>

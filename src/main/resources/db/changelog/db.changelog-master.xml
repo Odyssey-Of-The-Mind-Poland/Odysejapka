@@ -28,5 +28,6 @@
     <include file="db/changelog/028-multiple-penalties.xml"/>
     <include file="db/changelog/029-overtime-penalty-entry.xml"/>
     <include file="db/changelog/030-competitor-group.xml"/>
+    <include file="db/changelog/031-city-soft-delete.xml"/>
 
 </databaseChangeLog>

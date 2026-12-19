@@ -116,13 +116,14 @@ class CompetitorGroupTest : FormTestBase() {
     }
 
     @Test
-    fun `competitor groups are removed together with their city`() {
+    fun `competitor groups are kept but hidden when their city is deleted`() {
         val city = city()
         createPerformance(city.id)
         judges(city, dtA = 2)
 
         cityClient.deleteCity(city.id)
 
-        assertThat(competitorGroupRepository.findAll().map { it.city?.id }).doesNotContain(city.id)
+        assertThat(competitorGroupRepository.findAll().map { it.city?.id }).contains(city.id)
+        assertThat(getCityWithRespondingClient(city.id).status).isEqualTo(404)
     }
 }

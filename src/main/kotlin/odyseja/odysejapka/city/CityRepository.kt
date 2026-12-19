@@ -4,6 +4,7 @@ import org.springframework.data.repository.CrudRepository
 
 interface CityRepository : CrudRepository<CityEntity?, Int?> {
 
-  fun findFirstById(cityId: Int): CityEntity?
-  fun findFirstByLevel(level: KonkursLevel): CityEntity?
+  fun findAllByDeletedFalse(): List<CityEntity>
+  fun findFirstByIdAndDeletedFalse(cityId: Int): CityEntity?
+  fun findFirstByLevelAndDeletedFalse(level: KonkursLevel): CityEntity?
 }

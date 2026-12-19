@@ -94,3 +94,31 @@ allOpen {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// Testy zgodności z legacy arkuszami Google (parity-tests.md). Osobny zestaw: NIE wchodzą w `test` ani `check`.
+//   ./gradlew parityTest                          – wszystko
+//   ./gradlew parityTest -Dparity.only=2026-FO    – tylko arkusze, których ścieżka zawiera ten fragment
+sourceSets {
+    parityTest {
+        kotlin.srcDir 'src/parityTest/kotlin'
+        resources.srcDir 'src/parityTest/resources'
+        compileClasspath += sourceSets.main.output + sourceSets.test.output
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
+configurations {
+    parityTestImplementation.extendsFrom testImplementation
+    parityTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+tasks.register('parityTest', Test) {
+    description = 'Porównuje wyniki systemu z legacy arkuszami Google (osobno od `test`).'
+    group = 'verification'
+    testClassesDirs = sourceSets.parityTest.output.classesDirs
+    classpath = sourceSets.parityTest.runtimeClasspath
+    useJUnitPlatform()
+    shouldRunAfter tasks.named('test')
+    systemProperty 'parity.only', System.getProperty('parity.only', '')
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
