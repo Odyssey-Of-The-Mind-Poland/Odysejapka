@@ -46,6 +46,20 @@ class FormDefinitionTest : FormTestBase() {
     }
 
     @Test
+    fun `story multiple penalties results`() {
+        val form = defineForm {
+            subjective("Kreatywność", range = SubjectiveRanges.ONE_TO_TWENTY, judges = JudgesType.A_PLUS_B)
+            objective("Pomiar", bucket = ObjectiveBuckets.ZERO_FIVE_TEN_FIFTEEN, judges = JudgesType.B, noElement = true)
+            style("Kostiumy")
+            freeStyle("Wolny wybór")
+            penalty("Spóźnienie", min = 1.0, max = 5.0)
+            discretePenalty("Bałagan", 5.0, 10.0)
+            singlePenalty("Niesportowe zachowanie", 25.5)
+            zeroBalsa("Zero balsy")
+        }
+    }
+
+    @Test
     fun `stores nested sections and scoring groups`() {
         val form = defineForm {
             section("Pojazd") {

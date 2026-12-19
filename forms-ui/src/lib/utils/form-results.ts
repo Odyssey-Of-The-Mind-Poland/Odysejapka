@@ -67,7 +67,9 @@ export type StyleSheetEntry = {
     score: number | null;
 };
 
+/** One given penalty; a penalty type can be given several times, [id] tells them apart. */
 export type PenaltySheetEntry = {
+    id: string;
     entry: PenaltyEntry;
     points: number | string | null;
     zeroBalsa: boolean;
@@ -104,6 +106,8 @@ export type TeamSheet = {
     performanceTime: PerformanceTime;
     dtEntries: DtSheetEntry[];
     styleEntries: StyleSheetEntry[];
+    /** Penalty types defined in the form; any of them can be added to [penaltyEntries] multiple times. */
+    availablePenalties: PenaltyEntry[];
     penaltyEntries: PenaltySheetEntry[];
     /** Penalty for exceeding the regular time, computed by the backend from the saved performance time. */
     overtimePoints: number | null;
@@ -112,8 +116,11 @@ export type TeamSheet = {
 };
 
 export type Issue = {
-    field: 'ENTRY' | 'PERFORMANCE_AT' | 'PERFORMANCE_TIME' | 'WEIGHT_HELD';
+    field: 'ENTRY' | 'PENALTY' | 'PERFORMANCE_AT' | 'PERFORMANCE_TIME' | 'WEIGHT_HELD';
+    /** For PENALTY the penalty's type. */
     entryId: number | null;
+    /** Set for PENALTY only. */
+    penaltyId?: string | null;
     rule: string;
     message: string;
     severity: 'ERROR' | 'ANOMALY';
@@ -141,7 +148,7 @@ export type SubmissionRequest = {
         comment: string | null;
     }>;
     style: Array<{ entryId: number; scores: Record<number, number | null>; styleName: string | null }>;
-    penalties: Array<{ entryId: number; points: number | null; zeroBalsa: boolean; comment: string | null }>;
+    penalties: Array<{ entryId: number; id: string; points: number | null; zeroBalsa: boolean; comment: string | null }>;
     weightsHeld: number[];
 };
 
@@ -149,7 +156,11 @@ export function issuesOf(issues: Issue[], entryId: number, severity: Issue['seve
     return issues.filter((i) => i.field === 'ENTRY' && i.entryId === entryId && i.severity === severity);
 }
 
-export function fieldIssue(issues: Issue[], field: Exclude<Issue['field'], 'ENTRY'>): Issue | undefined {
+export function penaltyIssuesOf(issues: Issue[], penaltyId: string, severity: Issue['severity']): Issue[] {
+    return issues.filter((i) => i.field === 'PENALTY' && i.penaltyId === penaltyId && i.severity === severity);
+}
+
+export function fieldIssue(issues: Issue[], field: Exclude<Issue['field'], 'ENTRY' | 'PENALTY'>): Issue | undefined {
     return issues.find((i) => i.field === field);
 }
 
@@ -194,6 +205,7 @@ export function buildSubmission(sheet: TeamSheet): SubmissionRequest {
         })),
         penalties: sheet.penaltyEntries.map((e) => ({
             entryId: e.entry.id,
+            id: e.id,
             points: e.entry.penaltyType === 'ZERO_BALSA' ? null : toNumberOrNull(e.points),
             zeroBalsa: e.entry.penaltyType === 'ZERO_BALSA' && e.zeroBalsa,
             comment: blankToNull(e.comment)

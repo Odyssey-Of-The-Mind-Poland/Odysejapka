@@ -24,7 +24,10 @@ class LegacySubmissionMigrationTest : FormTestBase() {
         }
     }
 
-    private fun migrate(): Int = runChangeSet("024-team-results-submission-format")
+    private fun migrate(): Int = runChangeSet("024-team-results-submission-format") + migratePenalties()
+
+    private fun migratePenalties(): Int =
+        dataSource.runChangeSet("028-multiple-penalties.xml", "028-team-results-penalty-instances")
 
     private fun runChangeSet(id: String): Int = dataSource.runChangeSet("024-form-submission-format.xml", id)
 
@@ -108,6 +111,35 @@ class LegacySubmissionMigrationTest : FormTestBase() {
     }
 
     @Test
+    fun `turns single penalties into lists of identified penalties and drops empty ones`() {
+        val form = defineForm {
+            penalty("Spóźnienie")
+            penalty("Wylana soda")
+            zeroBalsa("Zero balsy")
+        }
+        val team = team()
+        fun id(name: String) = form.idOf(name)
+        storeLegacyResults(
+            team, """
+            {"penalties": {
+              "${id("Spóźnienie")}": {"points": 2, "zeroBalsa": false, "comment": "Po czasie"},
+              "${id("Wylana soda")}": {"points": null, "zeroBalsa": false, "comment": null},
+              "${id("Zero balsy")}": {"points": null, "zeroBalsa": true, "comment": null}
+            }}
+            """
+        )
+
+        assertThat(migratePenalties()).isEqualTo(1)
+
+        val sheet = team.sheet()
+        assertThat(sheet.penaltyEntries.map { it.entry.name }).containsExactlyInAnyOrder("Spóźnienie", "Zero balsy")
+        assertThat(sheet.penalty("Spóźnienie").points).isEqualTo(2L)
+        assertThat(sheet.penalty("Spóźnienie").comment).isEqualTo("Po czasie")
+        assertThat(sheet.penalty("Zero balsy").zeroBalsa).isTrue()
+        assertThat(team.sheet().penaltyEntries.map { it.id }).isEqualTo(sheet.penaltyEntries.map { it.id })
+    }
+
+    @Test
     fun `moves the overtime penalty entry to the form's overtime rule`() {
         storeFormJson(
             5, """
@@ -120,10 +152,24 @@ class LegacySubmissionMigrationTest : FormTestBase() {
             """
         )
 
-        runChangeSet("024-problem-form-overtime-rule")
+        try {
+            runChangeSet("024-problem-form-overtime-rule")
 
-        val form = getForm(5)
-        assertThat(form.penaltyEntries.map { it.name }).containsExactly("Spóźnienie")
-        assertThat(form.overtime).isEqualTo(OvertimeRule(points = 2, seconds = 5.0))
+            val form = getForm(5)
+            assertThat(form.penaltyEntries.map { it.name }).containsExactly("Spóźnienie")
+            assertThat(form.overtime).isEqualTo(OvertimeRule(points = 2, seconds = 5.0))
+        } finally {
+            // Other tests expect problem 5 to have no form.
+            deleteForm(5)
+        }
+    }
+
+    private fun deleteForm(problem: Int) {
+        dataSource.connection.use { connection ->
+            connection.prepareStatement("DELETE FROM problem_form WHERE problem = ?").use {
+                it.setInt(1, problem)
+                it.executeUpdate()
+            }
+        }
     }
 }

@@ -23,6 +23,7 @@ data class TeamSheet(
     val performanceTime: PerformanceTime = PerformanceTime.ZERO,
     val dtEntries: List<DtSheetEntry> = emptyList(),
     val styleEntries: List<StyleSheetEntry> = emptyList(),
+    val availablePenalties: List<PenaltyEntry> = emptyList(),
     val penaltyEntries: List<PenaltySheetEntry> = emptyList(),
     /** Penalty for exceeding the regular time, computed from [performanceTime]; `null` when not exceeded or not applicable. */
     val overtimePoints: Long? = null,
@@ -166,7 +167,9 @@ data class StyleSheetEntry(
     val score: Double? get() = scores.values.filterNotNull().takeIf { it.isNotEmpty() }?.average()
 }
 
+/** One given penalty of type [entry]; [id] identifies it among other penalties of the same type. */
 data class PenaltySheetEntry(
+    val id: String,
     val entry: PenaltyEntry,
     val points: Long? = null,
     val zeroBalsa: Boolean = false,

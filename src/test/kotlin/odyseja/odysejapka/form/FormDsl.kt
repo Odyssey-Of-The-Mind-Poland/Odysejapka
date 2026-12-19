@@ -55,11 +55,23 @@ open class DtEntriesBuilder {
     ) = scoring(name, ScoringRule(ScoringType.OBJECTIVE, noElement, judges, objectiveBucket = bucket), translation, id)
 
     fun section(name: String, translation: String? = null, id: Long? = null, block: DtEntriesBuilder.() -> Unit) {
-        dtEntries += DtEntry.Section(id, name, translation, dtEntries.size, DtEntriesBuilder().apply(block).buildDtEntries())
+        dtEntries += DtEntry.Section(
+            id,
+            name,
+            translation,
+            dtEntries.size,
+            DtEntriesBuilder().apply(block).buildDtEntries()
+        )
     }
 
     fun group(name: String, translation: String? = null, id: Long? = null, block: DtEntriesBuilder.() -> Unit) {
-        dtEntries += DtEntry.Group(id, name, translation, dtEntries.size, DtEntriesBuilder().apply(block).buildDtEntries())
+        dtEntries += DtEntry.Group(
+            id,
+            name,
+            translation,
+            dtEntries.size,
+            DtEntriesBuilder().apply(block).buildDtEntries()
+        )
     }
 
     internal fun buildDtEntries(): List<DtEntry> = dtEntries.toList()
@@ -82,11 +94,23 @@ class FormDefinitionBuilder : DtEntriesBuilder() {
     }
 
     fun penalty(name: String, min: Double = 0.0, max: Double = 10.0, translation: String? = null, id: Long? = null) {
-        penaltyEntries += PenaltyEntry.Range(id, name, translation, penaltyEntries.size, PenaltyEntry.RangeData(min, max))
+        penaltyEntries += PenaltyEntry.Range(
+            id,
+            name,
+            translation,
+            penaltyEntries.size,
+            PenaltyEntry.RangeData(min, max)
+        )
     }
 
     fun discretePenalty(name: String, vararg values: Double, id: Long? = null) {
-        penaltyEntries += PenaltyEntry.Discrete(id, name, null, penaltyEntries.size, PenaltyEntry.DiscreteData(values.toList()))
+        penaltyEntries += PenaltyEntry.Discrete(
+            id,
+            name,
+            null,
+            penaltyEntries.size,
+            PenaltyEntry.DiscreteData(values.toList())
+        )
     }
 
     fun singlePenalty(name: String, value: Double, id: Long? = null) {
@@ -137,7 +161,7 @@ class ResultsBuilder(private val form: ProblemForm) {
 
     private val dt = linkedMapOf<Long, SubmissionRequest.DtResult>()
     private val style = linkedMapOf<Long, SubmissionRequest.StyleResult>()
-    private val penalties = linkedMapOf<Long, SubmissionRequest.PenaltyResult>()
+    private val penalties = linkedMapOf<Long, List<SubmissionRequest.PenaltyResult>>()
     private var weightsHeld = emptyList<Double>()
 
     // Every call replaces what was set earlier for the same entry, so a test can start from a
@@ -149,7 +173,8 @@ class ResultsBuilder(private val form: ProblemForm) {
     /** Scores of DT B judges, in judge order. `null` leaves that judge empty. */
     fun dtB(entry: String, vararg scores: Long?) = updateDt(entry) { it.copy(b = scores.toList().toJudgeMap()) }
 
-    fun noElement(entry: String, comment: String? = null) = updateDt(entry) { it.copy(noElement = true, comment = comment) }
+    fun noElement(entry: String, comment: String? = null) =
+        updateDt(entry) { it.copy(noElement = true, comment = comment) }
 
     fun style(entry: String, vararg scores: Long?, styleName: String? = null) {
         val id = form.idOf(entry)
@@ -158,12 +183,16 @@ class ResultsBuilder(private val form: ProblemForm) {
 
     fun penalty(entry: String, points: Long, comment: String? = null) {
         val id = form.idOf(entry)
-        penalties[id] = SubmissionRequest.PenaltyResult(id, points = points, comment = comment)
+        addPenalty(id, SubmissionRequest.PenaltyResult(id, points = points, comment = comment))
     }
 
     fun zeroBalsa(entry: String, comment: String? = null) {
         val id = form.idOf(entry)
-        penalties[id] = SubmissionRequest.PenaltyResult(id, zeroBalsa = true, comment = comment)
+        addPenalty(id, SubmissionRequest.PenaltyResult(id, zeroBalsa = true, comment = comment))
+    }
+
+    fun addPenalty(id: Long, result: SubmissionRequest.PenaltyResult) {
+        penalties[id] = penalties[id]?.plus(result) ?: listOf(result)
     }
 
     fun weightsHeld(vararg kg: Double) {
@@ -175,7 +204,7 @@ class ResultsBuilder(private val form: ProblemForm) {
         performanceTime = performanceTime,
         dt = dt.values.toList(),
         style = style.values.toList(),
-        penalties = penalties.values.toList(),
+        penalties = penalties.values.toList().flatten(),
         weightsHeld = weightsHeld,
     )
 
@@ -194,19 +223,26 @@ fun TeamSheet.dtEntry(name: String): DtSheetEntry = allDtEntries().single { it.n
 fun TeamSheet.dt(name: String): DtSheetEntry.Scoring = dtEntry(name) as DtSheetEntry.Scoring
 fun TeamSheet.style(name: String): StyleSheetEntry = styleEntries.single { it.entry.name == name }
 fun TeamSheet.penalty(name: String): PenaltySheetEntry = penaltyEntries.single { it.entry.name == name }
+fun TeamSheet.penalties(name: String): List<PenaltySheetEntry> = penaltyEntries.filter { it.entry.name == name }
 fun TeamSheet.scoringEntries(): List<DtSheetEntry.Scoring> = allDtEntries().filterIsInstance<DtSheetEntry.Scoring>()
 
-/** Errors as `entry name to rule`; issues outside the entries use their field, e.g. `PERFORMANCE_AT`. */
+/** Errors as `entry name to rule` (a penalty's type name for penalties); issues outside the entries use their field, e.g. `PERFORMANCE_AT`. */
 fun TeamSheetView.errors(): List<Pair<String, String>> = issues(Issue.Severity.ERROR)
 
 fun TeamSheetView.anomalies(): List<Pair<String, String>> = issues(Issue.Severity.ANOMALY)
 
 private fun TeamSheetView.issues(severity: Issue.Severity): List<Pair<String, String>> {
     val names = sheet.allDtEntries().associate { it.id to it.name } +
-            sheet.styleEntries.associate { it.entry.id to it.entry.name } +
-            sheet.penaltyEntries.associate { it.entry.id to it.entry.name }
+            sheet.styleEntries.associate { it.entry.id to it.entry.name }
+    val penaltyNames = sheet.penaltyEntries.associate { it.id to it.entry.name }
     return issues.filter { it.severity == severity }
-        .map { (if (it.field == Issue.Field.ENTRY) names.getValue(it.entryId) else it.field.name) to it.rule }
+        .map {
+            when (it.field) {
+                Issue.Field.ENTRY -> names.getValue(it.entryId)
+                Issue.Field.PENALTY -> penaltyNames.getValue(it.penaltyId!!)
+                else -> it.field.name
+            } to it.rule
+        }
 }
 
 // ---------------------------------------------------------------------------
@@ -239,11 +275,23 @@ open class DtSheetEntriesBuilder(protected val ids: IdSequence) {
     }
 
     fun section(name: String, translation: String? = null, block: DtSheetEntriesBuilder.() -> Unit) {
-        dtEntries += DtSheetEntry.Section(ids.next(), name, translation, dtEntries.size, DtSheetEntriesBuilder(ids).apply(block).buildDtEntries())
+        dtEntries += DtSheetEntry.Section(
+            ids.next(),
+            name,
+            translation,
+            dtEntries.size,
+            DtSheetEntriesBuilder(ids).apply(block).buildDtEntries()
+        )
     }
 
     fun group(name: String, translation: String? = null, block: DtSheetEntriesBuilder.() -> Unit) {
-        dtEntries += DtSheetEntry.Group(ids.next(), name, translation, dtEntries.size, DtSheetEntriesBuilder(ids).apply(block).buildDtEntries())
+        dtEntries += DtSheetEntry.Group(
+            ids.next(),
+            name,
+            translation,
+            dtEntries.size,
+            DtSheetEntriesBuilder(ids).apply(block).buildDtEntries()
+        )
     }
 
     internal fun buildDtEntries() = dtEntries.toList()
@@ -269,7 +317,7 @@ class TeamSheetBuilder(ids: IdSequence) : DtSheetEntriesBuilder(ids) {
 
     fun penalty(name: String, points: Long?, translation: String? = null) {
         val entry = PenaltyEntry.Range(ids.next(), name, translation, penaltyEntries.size)
-        penaltyEntries += PenaltySheetEntry(entry, points)
+        penaltyEntries += PenaltySheetEntry("penalty-${entry.id}", entry, points)
     }
 
     fun build() = TeamSheet(

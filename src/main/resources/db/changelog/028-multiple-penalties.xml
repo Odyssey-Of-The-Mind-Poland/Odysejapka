@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        A penalty type can now be given several times, so team_results.results.penalties changes
+        from {"<entryId>": {...}} to {"<entryId>": [{"id": "<uuid>", ...}]}. The old UI saved every penalty type,
+        so empty ones (no points, no zero balsa, no comment) are dropped instead of becoming penalties.
+        Lists saved before penalties had ids only get the missing ids.
+    -->
+    <changeSet id="028-team-results-penalty-instances" author="odysejapka">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="team_results"/>
+        </preConditions>
+        <sql splitStatements="false"><![CDATA[
+UPDATE team_results
+SET results = jsonb_set(
+        results,
+        '{penalties}',
+        COALESCE((SELECT jsonb_object_agg(p.key, p.list)
+                  FROM (SELECT t.key,
+                               (SELECT jsonb_agg(CASE WHEN i ? 'id' THEN i
+                                                      ELSE i || jsonb_build_object('id', md5(random()::text || clock_timestamp()::text)::uuid::text)
+                                                 END ORDER BY x.ord)
+                                FROM jsonb_array_elements(CASE WHEN jsonb_typeof(t.value) = 'array' THEN t.value
+                                                               ELSE jsonb_build_array(t.value) END) WITH ORDINALITY AS x(i, ord)
+                                WHERE jsonb_typeof(t.value) = 'array'
+                                   OR COALESCE((i ->> 'points')::bigint, 0) <> 0
+                                   OR COALESCE((i ->> 'zeroBalsa')::boolean, false)
+                                   OR NULLIF(btrim(i ->> 'comment'), '') IS NOT NULL) AS list
+                        FROM jsonb_each(results -> 'penalties') AS t) p
+                  WHERE p.list IS NOT NULL), '{}'::jsonb))
+WHERE jsonb_typeof(results -> 'penalties') = 'object'
+  AND jsonb_path_exists(results, 'lax $.penalties.*[*] ? (!exists(@.id))');
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>

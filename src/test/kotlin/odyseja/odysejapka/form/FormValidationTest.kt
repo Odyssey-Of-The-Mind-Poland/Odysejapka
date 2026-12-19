@@ -228,6 +228,22 @@ class FormValidationTest : FormTestBase() {
     }
 
     @Test
+    fun `issues belong to the given penalty, not to its type`() {
+        val team = team()
+
+        team.submit {
+            scoreEverything()
+            penalty("Spóźnienie", 3, comment = "Po czasie")
+            penalty("Spóźnienie", 2)
+        }
+
+        val view = team.view()
+        val uncommented = view.sheet.penalties("Spóźnienie").single { it.comment == null }
+        assertThat(view.issues.filter { it.rule == "penalty-comment-required" }.map { it.penaltyId })
+            .containsExactly(uncommented.id)
+    }
+
+    @Test
     fun `zero penalty needs no comment`() {
         val team = team()
 

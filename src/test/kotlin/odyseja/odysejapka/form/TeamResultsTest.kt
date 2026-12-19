@@ -4,6 +4,7 @@ import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.form.definition.JudgeCount
 import odyseja.odysejapka.form.definition.JudgesType
 import odyseja.odysejapka.form.sheet.PerformanceTime
+import odyseja.odysejapka.form.submission.SubmissionRequest
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.entry
 import org.junit.jupiter.api.BeforeEach
@@ -26,6 +27,7 @@ class TeamResultsTest : FormTestBase() {
             style("Kostiumy")
             freeStyle("Wolny wybór")
             penalty("Spóźnienie")
+            penalty("Wylana soda")
             zeroBalsa("Zero balsy")
         }
     }
@@ -37,10 +39,10 @@ class TeamResultsTest : FormTestBase() {
         assertThat(sheet.dtNames())
             .containsExactly("Kreatywność", "Pomiar", "Pojazd", "Wygląd", "Przejazd", "Start", "Meta")
         assertThat(sheet.styleEntries.map { it.entry.name }).containsExactly("Kostiumy", "Wolny wybór")
-        assertThat(sheet.penaltyEntries.map { it.entry.name }).containsExactly("Spóźnienie", "Zero balsy")
+        assertThat(sheet.availablePenalties.map { it.name }).containsExactly("Spóźnienie", "Wylana soda", "Zero balsy")
+        assertThat(sheet.penaltyEntries).isEmpty()
         assertThat(sheet.dt("Kreatywność").a).containsExactly(entry(1, null))
         assertThat(sheet.style("Kostiumy").scores).containsExactly(entry(1, null))
-        assertThat(sheet.penalty("Spóźnienie").points).isNull()
     }
 
     @Test
@@ -143,6 +145,49 @@ class TeamResultsTest : FormTestBase() {
     }
 
     @Test
+    fun `store multiple penalties of same type`() {
+        val team = team()
+
+        team.submit {
+            penalty("Wylana soda", 3, comment = "Na wykładzine")
+            penalty("Wylana soda", 5, comment = "Na sędziego")
+        }
+
+        val sheet = team.sheet()
+        val penalties = sheet.penalties("Wylana soda")
+        assertThat(penalties).hasSize(2)
+        assertThat(penalties[0].points).isEqualTo(3L)
+        assertThat(penalties[0].comment).isEqualTo("Na wykładzine")
+        assertThat(penalties[1].points).isEqualTo(5L)
+        assertThat(penalties[1].comment).isEqualTo("Na sędziego")
+        assertThat(penalties.map { it.id }).doesNotHaveDuplicates()
+    }
+
+    @Test
+    fun `penalty keeps the id sent by the client`() {
+        val team = team()
+        val id = getForm(team.problem).idOf("Wylana soda")
+
+        team.submit { addPenalty(id, SubmissionRequest.PenaltyResult(id, id = "client-id", points = 3, comment = "x")) }
+
+        assertThat(team.sheet().penalty("Wylana soda").id).isEqualTo("client-id")
+    }
+
+    @Test
+    fun `should return available penalties`() {
+        val team = team()
+
+        team.submit {
+            penalty("Wylana soda", 3, comment = "Na wykładzine")
+            penalty("Wylana soda", 5, comment = "Na sędziego")
+        }
+
+        val sheet = team.sheet()
+        val penalties = sheet.availablePenalties
+        assertThat(penalties).hasSize(3)
+    }
+
+    @Test
     fun `resubmitting replaces previous results`() {
         val city = city()
         judges(city, dtA = 2)
@@ -158,7 +203,7 @@ class TeamResultsTest : FormTestBase() {
         val sheet = team.sheet()
         assertThat(sheet.dt("Kreatywność").a).containsExactly(entry(1, 9L), entry(2, null))
         assertThat(sheet.style("Kostiumy").scores).containsExactly(entry(1, null))
-        assertThat(sheet.penalty("Spóźnienie").points).isNull()
+        assertThat(sheet.penaltyEntries).isEmpty()
     }
 
     @Test
@@ -185,7 +230,7 @@ class TeamResultsTest : FormTestBase() {
         val sheet = team.sheet()
         assertThat(sheet.scoringEntries().flatMap { it.a.values + it.b.values }).containsOnlyNulls()
         assertThat(sheet.styleEntries.flatMap { it.scores.values }).containsOnlyNulls()
-        assertThat(sheet.penaltyEntries.map { it.points }).containsOnlyNulls()
+        assertThat(sheet.penaltyEntries).isEmpty()
     }
 
     @Test

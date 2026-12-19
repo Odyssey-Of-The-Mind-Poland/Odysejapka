@@ -1,6 +1,7 @@
 package odyseja.odysejapka.form.submission
 
 import odyseja.odysejapka.form.sheet.PerformanceTime
+import java.util.UUID
 
 /**
  * What the judges entered for one performance, keyed by form entry id. Stored as jsonb in `team_results`,
@@ -10,7 +11,7 @@ import odyseja.odysejapka.form.sheet.PerformanceTime
 data class Submission(
     val dt: Map<Long, DtInput> = emptyMap(),
     val style: Map<Long, StyleInput> = emptyMap(),
-    val penalties: Map<Long, PenaltyInput> = emptyMap(),
+    val penalties: Map<Long, List<PenaltyInput>> = emptyMap(),
     val weightsHeld: List<Double> = emptyList(),
 ) {
     data class DtInput(
@@ -25,7 +26,9 @@ data class Submission(
         val styleName: String? = null,
     )
 
+    /** One given penalty; a penalty type can be given several times, [id] tells them apart. */
     data class PenaltyInput(
+        val id: String = UUID.randomUUID().toString(),
         val points: Long? = null,
         val zeroBalsa: Boolean = false,
         val comment: String? = null,
@@ -60,15 +63,25 @@ data class SubmissionRequest(
 
     data class PenaltyResult(
         val entryId: Long,
+        /** Set by the client to keep the penalty's identity across saves; a new one is generated when missing. */
+        val id: String? = null,
         val points: Long? = null,
         val zeroBalsa: Boolean = false,
         val comment: String? = null,
     )
 
     fun toSubmission() = Submission(
-        dt = dt.associate { it.entryId to Submission.DtInput(it.a.filled(), it.b.filled(), it.noElement, it.comment.orNull()) },
+        dt = dt.associate {
+            it.entryId to Submission.DtInput(
+                it.a.filled(),
+                it.b.filled(),
+                it.noElement,
+                it.comment.orNull()
+            )
+        },
         style = style.associate { it.entryId to Submission.StyleInput(it.scores.filled(), it.styleName.orNull()) },
-        penalties = penalties.associate { it.entryId to Submission.PenaltyInput(it.points, it.zeroBalsa, it.comment.orNull()) },
+        penalties = penalties.groupBy { it.entryId }
+            .mapValues { it.value.map { s -> Submission.PenaltyInput(s.id ?: UUID.randomUUID().toString(), s.points, s.zeroBalsa, s.comment.orNull()) } },
         weightsHeld = weightsHeld,
     )
 

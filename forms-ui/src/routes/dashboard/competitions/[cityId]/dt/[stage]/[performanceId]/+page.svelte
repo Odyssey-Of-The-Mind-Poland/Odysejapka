@@ -280,12 +280,13 @@
 			<StyleEntriesTable bind:entries={formData.styleEntries} judgeCount={formData.judges.style} {issues} />
 			<PenaltyEntriesTable
 				bind:entries={formData.penaltyEntries}
+				available={formData.availablePenalties ?? []}
 				{issues}
 				overtimePoints={teamFormQuery.data?.sheet.overtimePoints ?? null}
 				overtimeStale={isPerformanceTimeChanged}
 			/>
 
-			{#if formData.dtEntries.length === 0 && formData.styleEntries.length === 0 && formData.penaltyEntries.length === 0 && !formData.weightHeld}
+			{#if formData.dtEntries.length === 0 && formData.styleEntries.length === 0 && (formData.availablePenalties ?? []).length === 0 && !formData.weightHeld}
 				<div class="rounded-lg border border-dashed p-12 text-center">
 					<FileTextIcon class="text-muted-foreground/40 mx-auto mb-3 size-10" />
 					<p class="text-muted-foreground font-medium">Nie znaleziono wpisów</p>

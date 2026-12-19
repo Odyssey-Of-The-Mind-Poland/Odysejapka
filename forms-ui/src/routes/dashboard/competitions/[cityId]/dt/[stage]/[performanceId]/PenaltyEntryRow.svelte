@@ -1,25 +1,31 @@
 <script lang="ts">
     import * as Input from "$lib/components/ui/input/index.js";
-    import {issuesOf, type Issue, type PenaltySheetEntry} from "$lib/utils/form-results";
+    import {penaltyIssuesOf, type Issue, type PenaltySheetEntry} from "$lib/utils/form-results";
     import RangePenaltyInput from "./RangePenaltyInput.svelte";
     import DiscretePenaltyInput from "./DiscretePenaltyInput.svelte";
     import SinglePenaltyInput from "./SinglePenaltyInput.svelte";
     import ZeroBalsaPenaltyInput from "./ZeroBalsaPenaltyInput.svelte";
     import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
     import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
+    import TrashIcon from "@lucide/svelte/icons/trash-2";
+    import { Button } from "$lib/components/ui/button/index.js";
 
     let {
         penaltyEntry = $bindable(),
+        number,
         issues = [],
+        onRemove,
     }: {
         penaltyEntry: PenaltySheetEntry;
+        number: number;
         issues?: Issue[];
+        onRemove: () => void;
     } = $props();
 
-    let entryErrors = $derived(issuesOf(issues, penaltyEntry.entry.id, 'ERROR'));
+    let entryErrors = $derived(penaltyIssuesOf(issues, penaltyEntry.id, 'ERROR'));
     let hasError = $derived(entryErrors.length > 0);
 
-    let entryAnomalies = $derived(issuesOf(issues, penaltyEntry.entry.id, 'ANOMALY'));
+    let entryAnomalies = $derived(penaltyIssuesOf(issues, penaltyEntry.id, 'ANOMALY'));
     let hasAnomaly = $derived(entryAnomalies.length > 0);
 
     const isCommentEnabled = $derived.by(() => {
@@ -41,7 +47,7 @@
     <div class="min-w-0 lg:flex-1">
         <div class="flex items-start gap-2">
             <span class="text-xs text-muted-foreground font-mono tabular-nums shrink-0 pt-0.5">
-                {penaltyEntry.entry.sortIndex + 1}.
+                {number}.
             </span>
             <div class="flex flex-col gap-0.5">
                 <span class="text-sm font-medium text-foreground">
@@ -105,5 +111,9 @@
                 </div>
             {/if}
         </div>
+
+        <Button variant="ghost" size="icon" class="self-end text-muted-foreground hover:text-destructive sm:self-start" aria-label="Usuń karne" onclick={onRemove}>
+            <TrashIcon class="size-4" />
+        </Button>
     </div>
 </div>

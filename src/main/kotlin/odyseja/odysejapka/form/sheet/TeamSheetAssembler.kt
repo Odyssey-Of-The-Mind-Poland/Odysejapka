@@ -27,9 +27,10 @@ object TeamSheetAssembler {
             val input = submission.style[entry.id] ?: Submission.StyleInput()
             StyleSheetEntry(entry, slots(judges.style, input.scores), input.styleName)
         },
-        penaltyEntries = form.penaltyEntries.filter { it.id != null }.map { entry ->
-            val input = submission.penalties[entry.id] ?: Submission.PenaltyInput()
-            PenaltySheetEntry(entry, input.points, input.zeroBalsa, input.comment)
+        availablePenalties = form.penaltyEntries,
+        penaltyEntries = form.penaltyEntries.filter { it.id != null }.flatMap { entry ->
+            val input = submission.penalties[entry.id] ?: listOf()
+            input.map { PenaltySheetEntry(it.id, entry, it.points, it.zeroBalsa, it.comment) }
         },
         overtimePoints = form.overtime?.pointsFor(performanceTime.toSeconds()),
         weightHeld = if (performance.problem == BALSA_PROBLEM) WeightHeld(submission.weightsHeld) else null,
@@ -49,10 +50,12 @@ object TeamSheetAssembler {
                     noElementComment = input.comment.takeIf { input.noElement },
                 )
             }
+
             is DtEntry.Section -> DtSheetEntry.Section(
                 id, entry.name, entry.translation, entry.sortIndex,
                 entry.entries.mapNotNull { dtEntry(it, submission, judges) }
             )
+
             is DtEntry.Group -> DtSheetEntry.Group(
                 id, entry.name, entry.translation, entry.sortIndex,
                 entry.entries.mapNotNull { dtEntry(it, submission, judges) }
