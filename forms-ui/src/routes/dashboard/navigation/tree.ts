@@ -170,3 +170,8 @@ export const nav: Record<string, SectionNode> = {
         requiredRoles: ['ADMINISTRATOR'],
     },
 };
+
+// SvelteKit route groups such as `(tabs)` only shape layouts; they are not URL segments.
+export function withoutRouteGroups(routeId: string | null): string | null {
+    return routeId?.replace(/\/\([^/]+\)(?=\/|$)/g, '') ?? null;
+}

@@ -22,6 +22,8 @@
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import { currentUser } from '$lib/userStore';
+	import RequirePermission from '$lib/components/RequirePermission.svelte';
+	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import { Switch } from '$lib/components/ui/switch/index.js';
 	import ChatBubble from './ChatBubble.svelte';
 	import ChatPanel from './ChatPanel.svelte';
@@ -127,6 +129,16 @@
 </script>
 
 <div class="flex flex-col gap-8 pb-20 sm:pb-0">
+	{#if problemNumber != null}
+		<div class="-mb-4 flex justify-end">
+			<RequirePermission role="ADMINISTRATOR">
+				<Button variant="outline" size="sm" href={`/dashboard/editor/${problemNumber}`}>
+					<PencilIcon class="mr-1.5 size-4" />
+					Edytuj formularz
+				</Button>
+			</RequirePermission>
+		</div>
+	{/if}
 	<!-- Header -->
 	<div class="bg-card overflow-hidden rounded-xl border shadow-sm">
 		<div

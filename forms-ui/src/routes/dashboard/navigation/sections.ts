@@ -1,5 +1,5 @@
 import type {Role} from "$lib/userStore";
-import {CITY_SEGMENT, DASHBOARD_ROOT, nav, type Icon} from "./tree";
+import {CITY_SEGMENT, DASHBOARD_ROOT, nav, withoutRouteGroups, type Icon} from "./tree";
 
 // Top-level sections as the sidebar and tab bars see them.
 
@@ -49,7 +49,7 @@ export function cityTabUrl(section: NavItem, cityId: number, tabId = section.tab
 
 // Tab segment of a route like `/dashboard/lappka/[cityId]/info`.
 export function activeTabId(routeId: string | null): string | undefined {
-    const [, , , citySegment, tab] = routeId?.split('/') ?? [];
+    const [, , , citySegment, tab] = withoutRouteGroups(routeId)?.split('/') ?? [];
     return citySegment === CITY_SEGMENT ? tab : undefined;
 }
 

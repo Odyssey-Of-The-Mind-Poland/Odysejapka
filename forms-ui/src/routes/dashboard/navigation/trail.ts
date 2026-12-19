@@ -1,5 +1,5 @@
 import type {Role} from "$lib/userStore";
-import {DASHBOARD_ROOT, nav, type LabelContext, type NavNode} from "./tree";
+import {DASHBOARD_ROOT, nav, withoutRouteGroups, type LabelContext, type NavNode} from "./tree";
 
 type TrailStep = { node: NavNode; segments: string[] };
 
@@ -7,7 +7,8 @@ export type Crumb = { name: string; href: string; current: boolean };
 
 // Nodes matched by a SvelteKit route id such as
 // `/dashboard/competitions/[cityId]/dt/[stage]`, outermost first.
-export function trail(routeId: string | null): TrailStep[] {
+export function trail(rawRouteId: string | null): TrailStep[] {
+    const routeId = withoutRouteGroups(rawRouteId);
     if (!routeId?.startsWith(`${DASHBOARD_ROOT}/`)) return [];
     const segments = routeId.slice(DASHBOARD_ROOT.length + 1).split('/');
     const steps: TrailStep[] = [];
