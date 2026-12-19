@@ -23,7 +23,7 @@ class CityResultsService(
     private val teamResultService: TeamResultService,
     private val spontanResultService: SpontanResultService,
     private val cityService: CityService,
-    private val latexGeneratorService: LatexGeneratorService,
+    private val resultsPdfService: ResultsPdfService,
     private val performanceService: PerformanceService,
     private val teamSheetService: TeamSheetService,
 ) {
@@ -52,7 +52,7 @@ class CityResultsService(
         val city = cityService.getCity(cityId)
         val isRegion = !city.name.equals("finał", ignoreCase = true)
         val teams = buildTeamsFromDb(cityId, city.name)
-        return latexGeneratorService.generatePdf(teams, isRegion, city.name)
+        return resultsPdfService.generatePdf(teams, isRegion, city.name)
     }
 
     private fun buildTeamsFromDb(cityId: Int, cityName: String): List<Team> {

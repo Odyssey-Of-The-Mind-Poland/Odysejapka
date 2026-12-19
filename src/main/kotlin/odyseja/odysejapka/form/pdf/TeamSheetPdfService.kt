@@ -1,89 +1,107 @@
 package odyseja.odysejapka.form.pdf
 
-import com.samskivert.mustache.Mustache
 import odyseja.odysejapka.form.sheet.TeamSheet
-import odyseja.odysejapka.rak.TexapiClient
-import org.springframework.core.io.ClassPathResource
+import odyseja.odysejapka.pdf.TypstRenderer
 import org.springframework.stereotype.Service
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 @Service
 class TeamSheetPdfService(
-    private val texapiClient: TexapiClient
+    private val typst: TypstRenderer
 ) {
 
-    fun generatePdf(sheet: TeamSheet, english: Boolean = false): ByteArray {
-        val context = mustacheContext(sheet, english)
-        val templateName = if (english) "team-form-en.tex" else "team-form.tex"
-        val latex = renderTemplate(context, templateName)
-        val fontFiles = loadFontFiles()
-        require(fontFiles.any { it.first == "Ubuntu-Regular.ttf" }) {
-            "Ubuntu fonts required for LaTeX PDF. Add static/fonts/Ubuntu-Regular.ttf to resources."
-        }
-        return texapiClient.compileFilesToPdf(latex, fontFiles)
-    }
+    fun generatePdf(sheet: TeamSheet, english: Boolean = false): ByteArray =
+        typst.render("team-form.typ", data(sheet, english))
 
-    private fun renderTemplate(context: Map<String, Any>, templateName: String): String {
-        val templateSource = ClassPathResource("templates/latex/$templateName").inputStream.reader().readText()
-        return Mustache.compiler()
-            .withDelims("<% %>")
-            .escapeHTML(false)
-            .compile(templateSource)
-            .execute(context)
-    }
-
-    private fun formatScore(value: Double?): String {
-        if (value == null) return "---"
-        return "%.2f".format(Locale.ENGLISH, value)
-    }
-
-    private fun mustacheContext(sheet: TeamSheet, english: Boolean): Map<String, Any> {
+    private fun data(sheet: TeamSheet, english: Boolean): Map<String, Any?> {
         val rows = TeamSheetPdfRows.of(sheet, english)
         val scores = sheet.scores
-        fun rowsContext(rows: List<TeamSheetPdfRows.Row>) = rows.map { row ->
-            mapOf(
-                "name" to escapeLatex(row.name),
-                "score" to if (row.isSectionHeader) "---" else formatScore(row.score),
-                "noElement" to row.noElement,
-                "isSectionHeader" to row.isSectionHeader
+        val format = formatter(english)
+        val labels = if (english) Labels.EN else Labels.PL
+
+        fun row(row: TeamSheetPdfRows.Row, penalty: Boolean = false): Map<String, Any?> {
+            val received = when {
+                row.isSectionHeader -> ""
+                row.noElement -> labels.noElement
+                row.flagged -> labels.yes
+                row.score == null -> "—"
+                penalty && row.score != 0.0 -> "−" + format(row.score)
+                else -> format(row.score)
+            }
+            return mapOf(
+                "name" to row.name,
+                "possible" to row.possible,
+                "score" to received,
+                "section" to row.isSectionHeader,
+                "muted" to (row.noElement || row.score == null && !row.flagged),
+                "comment" to row.comment,
             )
         }
+
         return mapOf(
-            "teamName" to escapeLatex(sheet.performance.teamName),
-            "cityName" to escapeLatex(sheet.performance.cityName),
-            "problem" to sheet.performance.problem.toString(),
-            "age" to sheet.performance.age.toString(),
+            "labels" to labels.toMap(),
+            "teamName" to sheet.performance.teamName,
+            "cityName" to sheet.performance.cityName,
+            "problem" to sheet.performance.problem,
+            "age" to sheet.performance.age,
             "performanceAt" to sheet.performanceAt,
             "performanceTime" to sheet.performanceTime.takeUnless { it.isZero() }?.toString().orEmpty(),
-            "dtEntries" to rowsContext(rows.dt),
-            "dtSum" to formatScore(scores.dt),
-            "styleEntries" to rowsContext(rows.style),
-            "styleSum" to formatScore(scores.style),
-            "penaltyEntries" to rowsContext(rows.penalties),
-            "penaltySum" to formatScore(scores.penalty),
-            "totalSum" to formatScore(scores.total)
+            "dt" to rows.dt.map { row(it) },
+            "dtSum" to format(scores.dt),
+            "style" to rows.style.map { row(it) },
+            "styleSum" to format(scores.style),
+            "penalties" to rows.penalties.map { row(it, penalty = true) },
+            "penaltySum" to (if (scores.penalty > 0) "−" else "") + format(scores.penalty),
         )
     }
 
-    private fun escapeLatex(s: String): String {
-        return s
-            .replace("\\", "\\\\")
-            .replace("{", "\\{")
-            .replace("}", "\\}")
-            .replace("&", "\\&")
-            .replace("#", "\\#")
-            .replace("$", "\\$")
-            .replace("%", "\\%")
-            .replace("_", "\\_")
-            .replace("~", "\\textasciitilde{}")
+    /** Polish sheets use the decimal comma, English ones the point. */
+    private fun formatter(english: Boolean): (Double) -> String {
+        val symbols = DecimalFormatSymbols(if (english) Locale.ENGLISH else Locale.forLanguageTag("pl-PL"))
+        val decimal = DecimalFormat("0.00", symbols)
+        return { value -> decimal.format(value) }
     }
 
-    private fun loadFontFiles(): List<Pair<String, ByteArray>> {
-        val fontNames = listOf("Ubuntu-Regular.ttf", "Ubuntu-Bold.ttf", "Ubuntu-Italic.ttf", "Ubuntu-BoldItalic.ttf", "UbuntuCondensed-Regular.ttf")
-        return fontNames.mapNotNull { name ->
-            val resource = ClassPathResource("static/fonts/$name")
-            if (!resource.exists()) return@mapNotNull null
-            resource.inputStream.use { it.readBytes() }.takeIf { it.isNotEmpty() }?.let { name to it }
+    private class Labels(
+        val dt: String, val style: String, val penalties: String,
+        val entry: String, val possiblePoints: String, val receivedPoints: String,
+        val possiblePenalty: String, val givenPenalty: String,
+        val sumDt: String, val sumStyle: String, val sumPenalties: String,
+        val performanceAt: String, val duration: String, val minutes: String,
+        val problem: String, val ageGroup: String, val noElement: String, val yes: String,
+        val comment: String, val footer: String,
+    ) {
+        fun toMap() = mapOf(
+            "dt" to dt, "style" to style, "penalties" to penalties,
+            "entry" to entry, "possiblePoints" to possiblePoints, "receivedPoints" to receivedPoints,
+            "possiblePenalty" to possiblePenalty, "givenPenalty" to givenPenalty,
+            "sumDt" to sumDt, "sumStyle" to sumStyle, "sumPenalties" to sumPenalties,
+            "performanceAt" to performanceAt, "duration" to duration, "minutes" to minutes,
+            "problem" to problem, "ageGroup" to ageGroup, "comment" to comment, "footer" to footer,
+        )
+
+        companion object {
+            val PL = Labels(
+                dt = "Długoterminowe (DT)", style = "Styl", penalties = "Punkty karne",
+                entry = "Wpis", possiblePoints = "Możliwe punkty", receivedPoints = "Otrzymane punkty",
+                possiblePenalty = "Możliwa kara", givenPenalty = "Naliczona kara",
+                sumDt = "SUMA PUNKTÓW ZA ROZWIĄZANIE PROBLEMU", sumStyle = "SUMA PUNKTÓW ZA STYL",
+                sumPenalties = "SUMA PUNKTÓW KARNYCH",
+                performanceAt = "Godzina występu", duration = "Czas trwania", minutes = "min",
+                problem = "Problem", ageGroup = "Grupa wiekowa", noElement = "brak elementu", yes = "tak",
+                comment = "Komentarz", footer = "FORMULARZ",
+            )
+            val EN = Labels(
+                dt = "Long-term (LT)", style = "Style", penalties = "Penalties",
+                entry = "Entry", possiblePoints = "Possible points", receivedPoints = "Points awarded",
+                possiblePenalty = "Possible penalty", givenPenalty = "Penalty given",
+                sumDt = "LONG-TERM TOTAL", sumStyle = "STYLE TOTAL", sumPenalties = "PENALTIES TOTAL",
+                performanceAt = "Performance time", duration = "Duration", minutes = "min",
+                problem = "Problem", ageGroup = "Age division", noElement = "no element", yes = "yes",
+                comment = "Comment", footer = "SCORE SHEET",
+            )
         }
     }
 }

@@ -21,7 +21,7 @@ class RakController(
     private val csvService: CsvService,
     private val htmlGeneratorService: HtmlGeneratorService,
     private val pdfGeneratorService: PdfGeneratorService,
-    private val latexGeneratorService: LatexGeneratorService,
+    private val resultsPdfService: ResultsPdfService,
     private val mockedPdfService: MockedPdfService,
     private val rakCommandService: RakCommandService,
     private val sheetAdapter: SheetAdapter
@@ -111,7 +111,7 @@ class RakController(
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
         val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
-        val pdfBytes = latexGeneratorService.generatePdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
+        val pdfBytes = resultsPdfService.generatePdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results-latex.pdf\"")
             .contentType(MediaType.APPLICATION_PDF)
@@ -127,7 +127,7 @@ class RakController(
         val zspId = GoogleIdExtractor.extractGoogleId(request.zspId)
         rakCommandService.saveCommand(zspId, request.contestName, cityId)
         val sheetsAdapter = ZspSheetsAdapter(sheetAdapter, zspId)
-        val pdfBytes = latexGeneratorService.generateShortPdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
+        val pdfBytes = resultsPdfService.generateShortPdf(sheetsAdapter.getAllTeams(), isRegion, request.contestName)
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"results-latex.pdf\"")
             .contentType(MediaType.APPLICATION_PDF)

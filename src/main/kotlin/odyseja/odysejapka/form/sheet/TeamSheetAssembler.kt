@@ -33,6 +33,7 @@ object TeamSheetAssembler {
             input.map { PenaltySheetEntry(it.id, entry, it.points, it.zeroBalsa, it.comment) }
         },
         overtimePoints = form.overtime?.pointsFor(performanceTime.toSeconds()),
+        overtimeRule = form.overtime,
         weightHeld = if (performance.problem == BALSA_PROBLEM) WeightHeld(submission.weightsHeld) else null,
     )
 

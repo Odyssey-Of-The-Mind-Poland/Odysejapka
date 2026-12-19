@@ -63,11 +63,6 @@ sentry:
 google:
   enabled: ${GOOGLE_API_ENABLED:true}
 
-# Texapi – LaTeX to PDF compilation (https://texapi.ovh/docs)
-texapi:
-  base-url: https://texapi.ovh
-  api-key: ${TEXAPI_API_KEY:}
-
 #-------------------------------------------------------------------------------------------------
 # ZSP Configuration
 #-------------------------------------------------------------------------------------------------

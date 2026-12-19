@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import jakarta.persistence.Embeddable
 import odyseja.odysejapka.form.definition.JudgeCount
+import odyseja.odysejapka.form.definition.OvertimeRule
 import odyseja.odysejapka.form.definition.PenaltyEntry
 import odyseja.odysejapka.form.definition.ScoringRule
 import odyseja.odysejapka.form.definition.StyleEntry
@@ -27,6 +28,8 @@ data class TeamSheet(
     val penaltyEntries: List<PenaltySheetEntry> = emptyList(),
     /** Penalty for exceeding the regular time, computed from [performanceTime]; `null` when not exceeded or not applicable. */
     val overtimePoints: Long? = null,
+    /** The rule [overtimePoints] comes from; `null` when the problem has no overtime penalty. */
+    val overtimeRule: OvertimeRule? = null,
     /** Problem 4 only. */
     val weightHeld: WeightHeld? = null,
 ) {
