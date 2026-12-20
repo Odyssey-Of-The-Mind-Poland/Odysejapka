@@ -113,6 +113,7 @@
                     <ObjectiveJudgeInput
                         objectiveBucketName={scoring.objectiveBucket}
                         label={columnLabel(column)}
+                        navColumn={`${column.type}${column.judge}`}
                         bind:value={slots[column.judge]}
                         disabled={entry.noElement}
                     />
@@ -121,6 +122,7 @@
                         subjectiveRangeName={scoring.subjectiveRange}
                         {isFo}
                         label={columnLabel(column)}
+                        navColumn={`${column.type}${column.judge}`}
                         bind:value={slots[column.judge]}
                         disabled={entry.noElement}
                     />

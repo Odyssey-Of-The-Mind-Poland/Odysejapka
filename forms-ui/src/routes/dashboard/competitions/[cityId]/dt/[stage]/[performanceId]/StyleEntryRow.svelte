@@ -42,9 +42,9 @@
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:items-center lg:gap-4 lg:shrink-0">
         {#each judgeColumns as judge}
             {#if styleEntry.entry.styleType === 'PREDEFINED'}
-                <PredefinedStyleInput bind:value={styleEntry.scores[judge]} />
+                <PredefinedStyleInput bind:value={styleEntry.scores[judge]} navColumn={`style${judge}`} />
             {:else}
-                <FreeTeamChoiceInput bind:value={styleEntry.scores[judge]} />
+                <FreeTeamChoiceInput bind:value={styleEntry.scores[judge]} navColumn={`style${judge}`} />
             {/if}
         {/each}
     </div>

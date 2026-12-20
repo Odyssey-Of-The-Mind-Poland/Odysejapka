@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { Input } from '$lib/components/ui/input/index.js';
-	import * as Select from '$lib/components/ui/select/index.js';
+	import ChoiceCombobox from './ChoiceCombobox.svelte';
 	import type { SpontanType } from '$lib/utils/spontan';
+	import { enterToNext } from '$lib/utils/enter-nav';
 
 	type SpontanFieldDef = {
 		name: string;
@@ -67,26 +68,22 @@
 	{#each manualFields as field}
 		<td class="border-l px-1 py-1 text-center">
 			{#if field.fieldType === 'BOOLEAN'}
-				<Select.Root
-					type="single"
+				<ChoiceCombobox
+					options={[
+						{ value: 'TAK', label: field.trueResponse ?? 'Tak' },
+						{ value: 'NIE', label: field.falseResponse ?? 'Nie' }
+					]}
 					value={manualEntries[field.name] ? 'TAK' : 'NIE'}
-					onValueChange={(v) => {
+					onchange={(v) => {
 						manualEntries[field.name] = v === 'TAK' ? 1 : 0;
 					}}
-				>
-					<Select.Trigger class="mx-auto h-8 w-auto min-w-20 text-sm">
-						{manualEntries[field.name]
-							? (field.trueResponse ?? 'Tak')
-							: (field.falseResponse ?? 'Nie')}
-					</Select.Trigger>
-					<Select.Content>
-						<Select.Item value="TAK">{field.trueResponse ?? 'Tak'}</Select.Item>
-						<Select.Item value="NIE">{field.falseResponse ?? 'Nie'}</Select.Item>
-					</Select.Content>
-				</Select.Root>
+				/>
 			{:else}
 				<Input
 					type="number"
+					data-nav="row"
+					onkeydown={enterToNext}
+					onfocus={(e) => e.currentTarget.select()}
 					class="mx-auto h-8 w-20 text-center text-sm"
 					bind:value={manualEntries[field.name]}
 				/>
@@ -98,6 +95,9 @@
 			<td class="border-l px-1 py-1 text-center">
 				<Input
 					type="number"
+					data-nav="row"
+					onkeydown={enterToNext}
+					onfocus={(e) => e.currentTarget.select()}
 					class="mx-auto h-8 w-20 text-center text-sm"
 					bind:value={verbalEntries[ji].creative}
 				/>
@@ -105,6 +105,9 @@
 			<td class="px-1 py-1 text-center">
 				<Input
 					type="number"
+					data-nav="row"
+					onkeydown={enterToNext}
+					onfocus={(e) => e.currentTarget.select()}
 					class="mx-auto h-8 w-20 text-center text-sm"
 					bind:value={verbalEntries[ji].common}
 				/>
@@ -113,6 +116,9 @@
 			<td class="border-l px-1 py-1 text-center">
 				<Input
 					type="number"
+					data-nav="row"
+					onkeydown={enterToNext}
+					onfocus={(e) => e.currentTarget.select()}
 					class="mx-auto h-8 w-20 text-center text-sm"
 					bind:value={manualJudgeEntries[ji].creativity}
 				/>
@@ -120,6 +126,9 @@
 			<td class="px-1 py-1 text-center">
 				<Input
 					type="number"
+					data-nav="row"
+					onkeydown={enterToNext}
+					onfocus={(e) => e.currentTarget.select()}
 					class="mx-auto h-8 w-20 text-center text-sm"
 					bind:value={manualJudgeEntries[ji].teamwork}
 				/>

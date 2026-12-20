@@ -13,6 +13,7 @@
 	} from '$lib/utils/form-results';
 	import * as Input from '$lib/components/ui/input/index.js';
 	import * as Label from '$lib/components/ui/label/index.js';
+	import PerformanceTimeFields from './PerformanceTimeFields.svelte';
 	import DtEntriesTable from './DtEntriesTable.svelte';
 	import StyleEntriesTable from './StyleEntriesTable.svelte';
 	import PenaltyEntriesTable from './PenaltyEntriesTable.svelte';
@@ -230,54 +231,12 @@
 		</div>
 	{:else if formData}
 		<div class="flex flex-col gap-8">
-			<!-- Performance time and duration at top -->
-			<div class="bg-card rounded-xl border p-4 shadow-sm sm:p-6">
-				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-					<div class="flex flex-col gap-2">
-						<Label.Root for="performanceAt">Godzina występu</Label.Root>
-						<Input.Input
-							id="performanceAt"
-							type="time"
-							class={performanceAtError ? 'border-destructive focus-visible:ring-destructive' : ''}
-							bind:value={formData.performanceAt}
-						/>
-						{#if performanceAtError}
-							<p class="text-destructive text-sm">{performanceAtError.message}</p>
-						{/if}
-					</div>
-					<div class="flex flex-col gap-2">
-						<Label.Root for="performanceTimeMinutes">Czas trwania</Label.Root>
-						<div class="flex items-center gap-2">
-							<Input.Input
-								id="performanceTimeMinutes"
-								type="number"
-								min="0"
-								inputmode="numeric"
-								placeholder="8"
-								aria-label="Minuty"
-								class="w-20 {performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}"
-								bind:value={formData.performanceTime.minutes}
-							/>
-							<span class="text-muted-foreground text-sm">min</span>
-							<Input.Input
-								id="performanceTimeSeconds"
-								type="number"
-								min="0"
-								max="59"
-								inputmode="numeric"
-								placeholder="00"
-								aria-label="Sekundy"
-								class="w-20 {performanceTimeError ? 'border-destructive focus-visible:ring-destructive' : ''}"
-								bind:value={formData.performanceTime.seconds}
-							/>
-							<span class="text-muted-foreground text-sm">s</span>
-						</div>
-						{#if performanceTimeError}
-							<p class="text-destructive text-sm">{performanceTimeError.message}</p>
-						{/if}
-					</div>
-				</div>
-			</div>
+			<PerformanceTimeFields
+				bind:performanceAt={formData.performanceAt}
+				bind:time={formData.performanceTime}
+				atError={performanceAtError?.message}
+				timeError={performanceTimeError?.message}
+			/>
 
 			<DtEntriesTable
 				bind:entries={formData.dtEntries}

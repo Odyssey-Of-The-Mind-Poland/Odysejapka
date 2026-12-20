@@ -1,5 +1,5 @@
 <script lang="ts">
-    import PointsSelect from "./PointsSelect.svelte";
+    import PointsCombobox from "./PointsCombobox.svelte";
     import {createOdysejaQuery} from "$lib/queries";
 
     type SubjectiveRange = {
@@ -22,9 +22,10 @@
         value?: number | string | null;
         disabled?: boolean;
         label?: string;
+        navColumn?: string;
     }
 
-    let { subjectiveRangeName, isFo, value = $bindable(), disabled = false, label }: Props = $props();
+    let { subjectiveRangeName, isFo, value = $bindable(), disabled = false, label, navColumn }: Props = $props();
 
     let rangesQuery = createOdysejaQuery<SubjectiveRange[]>({
         queryKey: ['subjective-ranges'],
@@ -50,4 +51,4 @@
 
 <!-- Below `lg` the shared judge-badge header is hidden, so each field
      has to name its own judge; from `lg` up the badge row does it. -->
-<PointsSelect options={availableValues} bind:value {disabled} label={label ?? 'Punkty'} wideLabel="Punkty" placeholder="Punkty"/>
+<PointsCombobox options={availableValues} bind:value {disabled} label={label ?? 'Punkty'} wideLabel="Punkty" placeholder="Punkty" {navColumn}/>

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import PointsSelect from "./PointsSelect.svelte";
+    import PointsCombobox from "./PointsCombobox.svelte";
 
     let {value = $bindable(), min, max, disabled = false}: {
         value?: number | string | null;
@@ -16,4 +16,4 @@
     });
 </script>
 
-<PointsSelect options={options} bind:value {disabled} label="Wartość" placeholder="Wybierz"/>
+<PointsCombobox options={options} bind:value {disabled} label="Wartość" placeholder="Wybierz"/>
