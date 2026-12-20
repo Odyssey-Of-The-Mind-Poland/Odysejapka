@@ -1,0 +1,146 @@
+{
+ "source": {
+  "id": "1H7K2tY70vVeoAUb2K0KPeeOAHmef3tYoHysu9f9iqRw",
+  "title": "P5G2 - Łódź - B - Zwierzę na wieżę",
+  "tab": "Arkusz1"
+ },
+ "name": "Zwierzę na wieżę",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 0.4,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie struktury spoczywa figurka zwierza?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 16.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 43.7333
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 18.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 9.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 39.2667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 19.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 43.9333
+  }
+ ]
+}

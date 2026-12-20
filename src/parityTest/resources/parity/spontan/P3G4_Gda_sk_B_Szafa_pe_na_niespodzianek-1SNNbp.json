@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1SNNbpQ9Yfd-ixH9c8Ab3TDjh25f67ay0CZDlOsiF7qk",
+  "title": "P3G4 - Gdańsk - B - Szafa pełna niespodzianek"
+ },
+ "problem": 3,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Akademia Sztuk Pięknych - Gdańsk",
+   "entries": [
+    {
+     "creative": 32.0,
+     "common": 3.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 30.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 144.3333
+  }
+ ]
+}

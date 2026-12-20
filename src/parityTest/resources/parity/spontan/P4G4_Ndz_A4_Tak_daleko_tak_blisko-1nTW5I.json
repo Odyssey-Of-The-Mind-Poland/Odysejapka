@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1nTW5I6_1WshS0m9bLZisyTGpYmilxrRK1drTt6fURYQ",
+  "title": "P4G4 - Ndz - A4 - Tak daleko - tak blisko"
+ },
+ "problem": 4,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Stowarzyszenie INSTYTUT WSPANIAŁOŚCI - Gdańsk",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

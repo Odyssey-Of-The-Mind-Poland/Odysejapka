@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "1yDP4IGJgruZ6ed8CuiIrwhnZ8pE3kX-wwkMvroOFmwQ",
+  "title": "P3G2 - Trzebnica - B - Lekcja wymyślania"
+ },
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 4 - Bolesławiec",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 30.0,
+     "common": 5.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 97.6667
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 73.6667
+  },
+  {
+   "name": "Stowarzyszenie BIAŁORUSKI ZWIĄZEK SOLIDARNOŚCI - Wrocław",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  }
+ ]
+}

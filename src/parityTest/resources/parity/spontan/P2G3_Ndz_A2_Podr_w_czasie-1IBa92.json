@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "1IBa928X6ChXQjoimBI_D6AY8mwkQ_ZX2F8xEK2EKvqA",
+  "title": "P2G3 - Ndz - A2 - Podróż w czasie"
+ },
+ "problem": 2,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkół Centrum Kształcenia Zawodowego - Grubno",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 95.0
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 17.0
+    },
+    {
+     "creative": 11.0,
+     "common": 21.0
+    },
+    {
+     "creative": 25.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 100.0
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "XVI Liceum Ogólnokształcące - Wrocław",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 16.0
+    },
+    {
+     "creative": 12.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 94.6667
+  }
+ ]
+}

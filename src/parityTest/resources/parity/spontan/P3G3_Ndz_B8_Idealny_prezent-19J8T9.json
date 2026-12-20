@@ -1,0 +1,317 @@
+{
+ "source": {
+  "id": "19J8T9g7WYvMb_Yrbe1v26Cn0Hqu6ZT1u9NYEwQHlv-0",
+  "title": "P3G3 - Ndz - B8 - Idealny prezent"
+ },
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Kartuskie Centrum Kultury - Kartuzy",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 14.0
+    },
+    {
+     "creative": 13.0,
+     "common": 21.0
+    },
+    {
+     "creative": 19.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 103.3333
+  },
+  {
+   "name": "II Liceum Ogólnokształcące - Olsztyn",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  },
+  {
+   "name": "IV Liceum Ogólnokształcące - Sosnowiec",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Zespół Szkół nr 2 - Dzierżoniów",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 29.0,
+     "common": 6.0
+    }
+   ],
+   "legacyTotal": 117.6667
+  },
+  {
+   "name": "Niepubliczne Liceum Ogólnokształcące PRACOWNIA - Łódź",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 14 - Bydgoszcz",
+   "entries": [
+    {
+     "creative": 27.0,
+     "common": 8.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 129.6667
+  },
+  {
+   "name": "Zespół Szkół Zawodowych i Ogólnokształcących - Kartuzy",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Autorskie Liceum NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 95.0
+  },
+  {
+   "name": "II Liceum Ogólnokształcące - Tomaszów Mazowiecki",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 119.0
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Fundacja EDUKACYJNA FERAJNA - Poznań",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 105.6667
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 96.3333
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Bytów",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 111.0
+  },
+  {
+   "name": "Towarzystwo Przyjaciół Szkoły BUDOWLANKA - Kościerzyna",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 115.0
+  }
+ ]
+}

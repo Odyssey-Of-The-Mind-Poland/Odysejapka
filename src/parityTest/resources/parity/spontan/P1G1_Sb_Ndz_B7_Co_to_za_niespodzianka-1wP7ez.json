@@ -1,0 +1,461 @@
+{
+ "source": {
+  "id": "1wP7ezj4xvCtQzdjqEWCbksx5wsj6Ps5HnJouD_ySEKE",
+  "title": "P1G1 - Sb/Ndz - B7 - Co to za niespodzianka"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 111.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 19.0
+    },
+    {
+     "creative": 12.0,
+     "common": 22.0
+    },
+    {
+     "creative": 24.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 102.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 87.0
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 91.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 143 - Warszawa",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 28.0
+    },
+    {
+     "creative": 2.0,
+     "common": 31.0
+    },
+    {
+     "creative": 6.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 50.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa AiB - Banino",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 16.0
+    },
+    {
+     "creative": 18.0,
+     "common": 16.0
+    },
+    {
+     "creative": 21.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 110.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA B] - Lublin",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 16.0
+    },
+    {
+     "creative": 11.0,
+     "common": 14.0
+    },
+    {
+     "creative": 14.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 70.3333
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 20.0
+    },
+    {
+     "creative": 6.0,
+     "common": 21.0
+    },
+    {
+     "creative": 8.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 116.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 18.0
+    },
+    {
+     "creative": 6.0,
+     "common": 21.0
+    },
+    {
+     "creative": 10.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  },
+  {
+   "name": "Centrum dla Niewidomych i Słabowidzących - Kraków",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 10.0
+    },
+    {
+     "creative": 11.0,
+     "common": 12.0
+    },
+    {
+     "creative": 16.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "entries": [
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 115.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 22.0,
+     "common": 13.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 112.3333
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa im. Hypatii z Aleksandrii - Zalesie Górne",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 120.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 31.0,
+     "common": 4.0
+    }
+   ],
+   "legacyTotal": 123.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 18.0
+    },
+    {
+     "creative": 18.0,
+     "common": 16.0
+    },
+    {
+     "creative": 15.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 99.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 108.3333
+  },
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  }
+ ]
+}

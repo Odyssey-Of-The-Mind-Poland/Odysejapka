@@ -1,0 +1,155 @@
+{
+ "source": {
+  "id": "1ynUlCLuizApbF1bj4uGDUoAdujrqlZT3UdKv0FksSSo",
+  "title": "P2G2 - Ndz - A3 - Idealny prezent"
+ },
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Młodzieżowy Dom Kultury - Sopot",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 28.0
+    },
+    {
+     "creative": 14.0,
+     "common": 20.0
+    },
+    {
+     "creative": 9.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 72.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 64.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa Integracyjna nr 100 S.T.O. - Warszawa",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 67.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Stęszewie - Stęszew",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 59.0
+  },
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 27.0
+    },
+    {
+     "creative": 5.0,
+     "common": 26.0
+    },
+    {
+     "creative": 8.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 53.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 48.3333
+  }
+ ]
+}

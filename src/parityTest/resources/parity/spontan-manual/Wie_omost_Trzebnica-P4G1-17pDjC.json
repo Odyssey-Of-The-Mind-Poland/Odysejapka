@@ -1,0 +1,235 @@
+{
+ "source": {
+  "id": "17pDjCPF7cc9iqTp2O3UgFwS29HrsWyZYF-AG-7ozP8g",
+  "title": "Wieżomost - Trzebnica",
+  "tab": "P4G1"
+ },
+ "name": "Wieżomost",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy podczas Części II most połączył blaty 2 stołów?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy na koniec Części II most utrzymał piłkę testową?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Stowarzyszenie Edukacji Krytycznej - Wrocław",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 56.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 57.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 40.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa Montessori DCEM - Bielany Wrocławskie",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 78.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 76.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 46.5
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szewcach - Wisznia Mała",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 8.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 37.3333
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 48.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 68.3333
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "source": {
+  "id": "1huHN3wbB9fWpZMUFXF9Sk468FAYYcFe6Nx0Zshqq0Zk",
+  "title": "P4G3 - Trzebnica - D - Zwierzę na wieżę",
+  "tab": "Arkusz1"
+ },
+ "name": "Zwierzę na wieżę",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 0.4,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie struktury spoczywa figurka zwierza?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 60.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 37.6667
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "source": {
+  "id": "1sxAHWtrUq5YqnNSPb_Q0PNVU84kA8-KWIDWB7S3OE3E",
+  "title": "Wieża do podziału - Kosakowo",
+  "tab": "P5G1"
+ },
+ "name": "Wieża do podziału",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość maksi-wieży [w cm]",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 15.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 55.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 68.3333
+  },
+  {
+   "name": "Poradnia Psychologiczno-Pedagogiczna nr 1 - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 30.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 8.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 44.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Kartuzy",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 27.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 56.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 43.4
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 80.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 7.8
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 44.3333
+  },
+  {
+   "name": "Niepubliczna Ogólnokształcąca Szkoła Muzyczna LAS ACADEMY - Sopot",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 56.2
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 62.0
+  },
+  {
+   "name": "Zespół Szkół Ogólnokształcących - Rumia",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 8.8
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 1.0,
+     "teamwork": 1.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 1.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 22.6667
+  },
+  {
+   "name": "Einstein International School - Gdynia",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 26.8
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 2.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.6667
+  }
+ ]
+}

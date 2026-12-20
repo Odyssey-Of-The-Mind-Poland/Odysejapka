@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1GSrrILXcw1uWYQZiu-FNCA8Vglj7Bk9ijhglHbP6VR4",
+  "title": "P3G3 - Gdańsk - B - Szafa pełna niespodzianek"
+ },
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 28.0,
+     "common": 7.0
+    },
+    {
+     "creative": 31.0,
+     "common": 4.0
+    },
+    {
+     "creative": 33.0,
+     "common": 2.0
+    }
+   ],
+   "legacyTotal": 157.6667
+  }
+ ]
+}

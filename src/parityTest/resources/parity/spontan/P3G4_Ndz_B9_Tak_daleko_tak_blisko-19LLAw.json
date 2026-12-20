@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "19LLAwUEQCjRTtmuxhRoPPyC3SMghKl9kVPbghziGeCw",
+  "title": "P3G4 - Ndz - B9 - Tak daleko - tak blisko"
+ },
+ "problem": 3,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  }
+ ]
+}

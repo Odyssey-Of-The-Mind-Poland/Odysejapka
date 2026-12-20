@@ -1,0 +1,155 @@
+{
+ "source": {
+  "id": "1D8s5llF3cG7ztOf0BQYL0hXp0IkkPNqAe6K0nf0Hc5E",
+  "title": "P2G1 - Trzebnica - B - Jak brzmią kolory?",
+  "tab": "Arkusz1"
+ },
+ "name": "Jak brzmią kolory?",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 17.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 16.3333
+  },
+  {
+   "name": "Międzynarodowa Akademia Montessori - Mokronos Górny",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 15.3333
+  }
+ ]
+}

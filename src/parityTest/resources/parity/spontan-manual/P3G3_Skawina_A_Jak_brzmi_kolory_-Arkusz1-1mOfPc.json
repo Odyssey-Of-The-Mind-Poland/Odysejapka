@@ -1,0 +1,81 @@
+{
+ "source": {
+  "id": "1mOfPc1IODJaLOx27KFHpso1U72DsKFKvvn5c3FmKIC4",
+  "title": "P3G3 - Skawina - A - Jak brzmią kolory?",
+  "tab": "Arkusz1"
+ },
+ "name": "Jak brzmią kolory?",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 72.3333
+  }
+ ]
+}

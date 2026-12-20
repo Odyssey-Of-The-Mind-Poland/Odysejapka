@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "17Fah67r7Oe1g-DgdxhWRKv-soovFAaXgdPvXcViaf2k",
+  "title": "P5G3 - Sosnowiec - B - Podoba się pogoda?"
+ },
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "VIII Liceum Ogólnokształcące im. Marii Skłodowskiej-Curie - Katowice",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 20.0
+    },
+    {
+     "creative": 12.0,
+     "common": 21.0
+    },
+    {
+     "creative": 17.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 89.0
+  }
+ ]
+}

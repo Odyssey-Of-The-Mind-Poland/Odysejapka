@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1qACGiG5eAx0Zu3ukOjbUqKJfH1gRvIF6Md1z9n9N-o4",
+  "title": "P1G3 - Trzebnica - A - Żywioł w działaniu"
+ },
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Liceum Ogólnokształcące im. Olimpijczyków Polskich - Długołęka",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 10.0
+    },
+    {
+     "creative": 20.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 90.6667
+  }
+ ]
+}

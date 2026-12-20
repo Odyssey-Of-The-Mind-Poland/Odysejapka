@@ -1,0 +1,146 @@
+{
+ "source": {
+  "id": "14ZdQlFd05CEDEzakdoPtUF79bzWOurPgePd8Prlr6ag",
+  "title": "P3G1 - Pomorze - B - Zwierzę na wieżę",
+  "tab": "Arkusz1"
+ },
+ "name": "Zwierzę na wieżę",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 0.4,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie struktury spoczywa figurka zwierza?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa im. płk Stanisława Dąbka - Sychowo",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 7.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 10.8
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 3 - Gdynia",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 25.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 39.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 - Wejherowo",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 29.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 20.2667
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 27.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 19.4667
+  }
+ ]
+}

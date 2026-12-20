@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "15EK9xx19eq5z3yHE3xeYuzTuJkXRn1gNHj7wqCp4UNs",
+  "title": "P1G1 - Gdańsk - A - Podoba się pogoda?"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Chrześcijańska Szkoła Montessori - Gdańsk",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 17.0
+    },
+    {
+     "creative": 11.0,
+     "common": 16.0
+    },
+    {
+     "creative": 14.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 73.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa AiB - Banino",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 64.3333
+  }
+ ]
+}

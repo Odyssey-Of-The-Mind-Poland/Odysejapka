@@ -1,0 +1,268 @@
+{
+ "source": {
+  "id": "1NMZKpozOarCqaH_rE2gv58OABtjidMPhwFvFmKdcJu8",
+  "title": "Połączcie pola - Poznań",
+  "tab": "P5G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Suma połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia tylko jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia wszystkich pól jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 15.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 50.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 2.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 92.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Wierzonce - Wierzonka",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 50.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 7.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 97.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Montessori ODKRYWCY ŚWIATA [EKIPA A] - Konin",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 0.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 0.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Montessori ODKRYWCY ŚWIATA [EKIPA B] - Konin",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 34.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 6.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 74.3333
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 SPECTO - Poznań",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 50.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 8.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 111.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 46.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 4.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 119.3333
+  },
+  {
+   "name": "Stowarzyszenie EDUKATYWA - Poznań",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 50.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 5.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 87.6667
+  }
+ ]
+}

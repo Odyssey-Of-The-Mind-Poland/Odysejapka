@@ -1,0 +1,103 @@
+{
+ "source": {
+  "id": "1ASVLFk09YHEQAy4upFQC-teyuUU7Ue0-XjCHy7M3NGk",
+  "title": "Połączcie pola - Sosnowiec",
+  "tab": "P5G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Suma połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia tylko jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia wszystkich pól jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 15.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa OMEGA - Katowice",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 46.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 0.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 61.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 45.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 6.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  }
+ ]
+}

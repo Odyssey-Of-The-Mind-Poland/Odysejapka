@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1h2Y5VTQvW_k2WxitPATxqH-dkGHMeh5VbFwFTHgn4v8",
+  "title": "P2G1 - Pomorze - A - Lekcja wymyślania"
+ },
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "entries": [
+    {
+     "creative": 22.0,
+     "common": 13.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  }
+ ]
+}

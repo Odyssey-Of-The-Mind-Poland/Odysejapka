@@ -1,0 +1,83 @@
+{
+ "source": {
+  "id": "1LmN_Cl0VXvdFz1IxqfeQ71L63Sv3-BBjttvmnehvWMI",
+  "title": "P3G2 - Białystok - B - Żywioł w działaniu"
+ },
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 87.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 22.0
+    },
+    {
+     "creative": 7.0,
+     "common": 24.0
+    },
+    {
+     "creative": 5.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 59.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 4 - Białystok",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 23.0
+    },
+    {
+     "creative": 5.0,
+     "common": 29.0
+    },
+    {
+     "creative": 5.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 62.0
+  }
+ ]
+}

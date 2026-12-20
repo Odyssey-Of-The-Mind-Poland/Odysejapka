@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "1ZHB7dbCpJnzaGXn5nV_aQkTEqvvCs77RUhLd86xQChc",
+  "title": "P1G1 - Trzebnica - A - Żywioł w działaniu"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 2 - Oborniki Śląskie",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 27.0
+    },
+    {
+     "creative": 18.0,
+     "common": 16.0
+    },
+    {
+     "creative": 12.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 83.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 13.0
+    },
+    {
+     "creative": 7.0,
+     "common": 9.0
+    },
+    {
+     "creative": 3.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 33.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 19.0
+    },
+    {
+     "creative": 23.0,
+     "common": 8.0
+    },
+    {
+     "creative": 17.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  }
+ ]
+}

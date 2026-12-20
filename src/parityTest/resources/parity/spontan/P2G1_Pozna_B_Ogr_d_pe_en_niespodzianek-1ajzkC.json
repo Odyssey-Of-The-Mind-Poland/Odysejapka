@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1ajzkCuHmEa1m8FFIN7xFNLMegXv_8SjaBRDquLq8_zI",
+  "title": "P2G1 - Poznań - B - Ogród pełen niespodzianek"
+ },
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 29.0,
+     "common": 6.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 116.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  }
+ ]
+}

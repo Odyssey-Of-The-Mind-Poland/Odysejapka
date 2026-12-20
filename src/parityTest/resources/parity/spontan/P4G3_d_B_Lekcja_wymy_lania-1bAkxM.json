@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1bAkxMU2STMt7lVPwZQx5XIe2UzzqPPtLK1f-9YRlyuY",
+  "title": "P4G3 - Łódź - B - Lekcja wymyślania"
+ },
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "II Liceum Ogólnokształcące - Tomaszów Mazowiecki",
+   "entries": [
+    {
+     "creative": 29.0,
+     "common": 6.0
+    },
+    {
+     "creative": 30.0,
+     "common": 5.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 141.6667
+  }
+ ]
+}

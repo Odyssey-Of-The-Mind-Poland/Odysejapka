@@ -1,0 +1,204 @@
+{
+ "source": {
+  "id": "1zM1fKAhZwixPiMThP3DKLymR29R2hyplosGTM1hJjgE",
+  "title": "P5G1 - Warszawa - C - Operacja Segregacja",
+  "tab": "Arkusz1"
+ },
+ "name": "Operacja segregacja",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba śmieci spoczywających w którymkolwiek koszu",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 89.3333
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 357 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 89.3333
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 22.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 2.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 61.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 187 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 2.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.6667
+  }
+ ]
+}

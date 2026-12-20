@@ -1,0 +1,191 @@
+{
+ "source": {
+  "id": "1UFJzM8yAOblBsEv07FAWjLfd39TeRW2383pSHmFvtpc",
+  "title": "P1G2 - Ndz - A1 - Ekstra eksponaty"
+ },
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 13.0
+    },
+    {
+     "creative": 19.0,
+     "common": 14.0
+    },
+    {
+     "creative": 19.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 110.3333
+  },
+  {
+   "name": "Gdyńska Szkoła Społeczna - Gdynia",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 108.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 129.6667
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 33 - Opole",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO [ekipa A] - Wrocław",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 18.0
+    },
+    {
+     "creative": 20.0,
+     "common": 13.0
+    },
+    {
+     "creative": 15.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 99.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 12.0
+    },
+    {
+     "creative": 14.0,
+     "common": 16.0
+    },
+    {
+     "creative": 19.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 98.0
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 23.0,
+     "common": 10.0
+    },
+    {
+     "creative": 25.0,
+     "common": 8.0
+    },
+    {
+     "creative": 26.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 131.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 21.0
+    },
+    {
+     "creative": 16.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 108.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 113.6667
+  }
+ ]
+}

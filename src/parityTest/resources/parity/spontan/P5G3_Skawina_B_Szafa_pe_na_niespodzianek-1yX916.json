@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1yX916mwrahwFESRDWoBilS9kRbBZzu1llzX6iU7IT34",
+  "title": "P5G3 - Skawina - B - Szafa pełna niespodzianek"
+ },
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 108.3333
+  }
+ ]
+}

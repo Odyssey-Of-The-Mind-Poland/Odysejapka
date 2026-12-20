@@ -1,0 +1,202 @@
+{
+ "source": {
+  "id": "1RlaWmCmCvhLkj6VJmwlH4yNMF8WsXJJSmzsE6VyQwCA",
+  "title": "Połączcie pola - Trzebnica",
+  "tab": "P5G2"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Suma połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia tylko jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia wszystkich pól jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 15.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 9.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 2.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 39.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 50.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 5.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 129.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 49.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 3.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 41.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 4.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 113.3333
+  },
+  {
+   "name": "Fundacja TU I TERAZ - Domaszczyn",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 46.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 5.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 128.3333
+  }
+ ]
+}

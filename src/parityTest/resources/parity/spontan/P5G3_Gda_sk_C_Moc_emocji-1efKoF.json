@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "1efKoFK04PfOEPO3AzyGqjxXxUhAeulPCHNvd9v5A23o",
+  "title": "P5G3 - Gdańsk - C - Moc emocji"
+ },
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "entries": [
+    {
+     "creative": 35.0,
+     "common": 0.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 144.3333
+  },
+  {
+   "name": "Ognisko Pracy Pozaszkolnej - Starogard Gdański",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 29.0,
+     "common": 6.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 129.6667
+  }
+ ]
+}

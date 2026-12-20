@@ -1,0 +1,117 @@
+{
+ "source": {
+  "id": "14Cn9iovbpG4UdkwLRjsggTGddKQOF5r-tk-BYTzF2xQ",
+  "title": "P1G2 - Trzebnica - A - Operacja Segregacja",
+  "tab": "Arkusz1"
+ },
+ "name": "Operacja segregacja",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba śmieci spoczywających w którymkolwiek koszu",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.0
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  }
+ ]
+}

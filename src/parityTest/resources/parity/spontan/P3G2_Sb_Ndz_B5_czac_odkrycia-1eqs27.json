@@ -1,0 +1,551 @@
+{
+ "source": {
+  "id": "1eqs276xZItlHE9FZRPaPKv5Zl-8MB9dzcQFXMB5l75s",
+  "title": "P3G2 - Sb-Ndz - B5 - Łączac odkrycia"
+ },
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 17.0
+    },
+    {
+     "creative": 17.0,
+     "common": 11.0
+    },
+    {
+     "creative": 9.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 77.3333
+  },
+  {
+   "name": "Zespół Placówek Oświatowych SCHERZO - Kraków",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 17.0
+    },
+    {
+     "creative": 16.0,
+     "common": 12.0
+    },
+    {
+     "creative": 13.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 81.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 14.0
+    },
+    {
+     "creative": 18.0,
+     "common": 8.0
+    },
+    {
+     "creative": 15.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 86.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 16.0
+    },
+    {
+     "creative": 16.0,
+     "common": 14.0
+    },
+    {
+     "creative": 10.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 83.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 12.0
+    },
+    {
+     "creative": 11.0,
+     "common": 7.0
+    },
+    {
+     "creative": 10.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 54.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 - Wejherowo",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 4.0
+    },
+    {
+     "creative": 9.0,
+     "common": 2.0
+    },
+    {
+     "creative": 8.0,
+     "common": 3.0
+    }
+   ],
+   "legacyTotal": 43.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 19.0
+    },
+    {
+     "creative": 17.0,
+     "common": 12.0
+    },
+    {
+     "creative": 13.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 82.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 15.0
+    },
+    {
+     "creative": 16.0,
+     "common": 12.0
+    },
+    {
+     "creative": 15.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Łochowo",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 7.0
+    },
+    {
+     "creative": 11.0,
+     "common": 4.0
+    },
+    {
+     "creative": 6.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 48.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 84 - Wrocław",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 19.0
+    },
+    {
+     "creative": 16.0,
+     "common": 15.0
+    },
+    {
+     "creative": 14.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 87.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Szczecin",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 15.0
+    },
+    {
+     "creative": 21.0,
+     "common": 13.0
+    },
+    {
+     "creative": 19.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 112.6667
+  },
+  {
+   "name": "Towarzystwo Przyjaciół Ucznia HORYZONT - Sierakowice",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 9.0
+    },
+    {
+     "creative": 16.0,
+     "common": 11.0
+    },
+    {
+     "creative": 15.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 92.3333
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 8 - Starogard Gdański",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 96.3333
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 67.0
+  },
+  {
+   "name": "Fundacja KREATYWNA RODZINA - Poznań",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 11.0
+    },
+    {
+     "creative": 14.0,
+     "common": 8.0
+    },
+    {
+     "creative": 14.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 74.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 2 - Olsztyn",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 11.0
+    },
+    {
+     "creative": 17.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 10.0
+    },
+    {
+     "creative": 14.0,
+     "common": 10.0
+    },
+    {
+     "creative": 15.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 81.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa WOLNO MI - Gliwice",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 19.0
+    },
+    {
+     "creative": 14.0,
+     "common": 18.0
+    },
+    {
+     "creative": 13.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 85.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 267 - Warszawa",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 11.0
+    },
+    {
+     "creative": 19.0,
+     "common": 11.0
+    },
+    {
+     "creative": 15.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 100.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 9 - Gdańsk",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 15.0
+    },
+    {
+     "creative": 16.0,
+     "common": 13.0
+    },
+    {
+     "creative": 9.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 81.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Stęszewie - Stęszew",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 13.0
+    },
+    {
+     "creative": 18.0,
+     "common": 11.0
+    },
+    {
+     "creative": 13.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 91.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 1 - Gdańsk",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 15.0
+    },
+    {
+     "creative": 11.0,
+     "common": 14.0
+    },
+    {
+     "creative": 9.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 65.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 16.0
+    },
+    {
+     "creative": 19.0,
+     "common": 8.0
+    },
+    {
+     "creative": 14.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 5.0
+    },
+    {
+     "creative": 14.0,
+     "common": 3.0
+    },
+    {
+     "creative": 13.0,
+     "common": 4.0
+    }
+   ],
+   "legacyTotal": 69.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 8.0
+    },
+    {
+     "creative": 19.0,
+     "common": 4.0
+    },
+    {
+     "creative": 14.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 87.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa INSPIRACJA - Warszawa",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 62.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa Integracyjna nr 100 S.T.O. - Warszawa",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 13.0
+    },
+    {
+     "creative": 15.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 91.6667
+  },
+  {
+   "name": "Zespół Szkół im. Władysława Reymonta - Stara Łubianka",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 10.0
+    },
+    {
+     "creative": 10.0,
+     "common": 17.0
+    },
+    {
+     "creative": 10.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 15.0
+    },
+    {
+     "creative": 20.0,
+     "common": 14.0
+    },
+    {
+     "creative": 20.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 112.6667
+  }
+ ]
+}

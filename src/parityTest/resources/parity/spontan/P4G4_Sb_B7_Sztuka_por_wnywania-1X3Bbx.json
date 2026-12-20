@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1X3BbxrYPE3BYhFaC-4JOxVcenHuOZrB1iB1bZVu3j_0",
+  "title": "P4G4 - Sb - B7 - Sztuka porównywania"
+ },
+ "problem": 4,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Politechnika Gdańska - Gdańsk",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

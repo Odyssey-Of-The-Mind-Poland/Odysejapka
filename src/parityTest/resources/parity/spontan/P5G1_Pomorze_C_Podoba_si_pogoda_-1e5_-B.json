@@ -1,0 +1,137 @@
+{
+ "source": {
+  "id": "1e5_-BgAVAl5PHcIJLN2qLg3SVuh_eirtFKGy5dD6vwM",
+  "title": "P5G1 - Pomorze - C - Podoba się pogoda?"
+ },
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 25.0
+    },
+    {
+     "creative": 8.0,
+     "common": 24.0
+    },
+    {
+     "creative": 12.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 68.0
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 6 - Gdynia",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 28.0
+    },
+    {
+     "creative": 1.0,
+     "common": 31.0
+    },
+    {
+     "creative": 8.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 49.3333
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa PRYMUS - Kościerzyna",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 26.0
+    },
+    {
+     "creative": 2.0,
+     "common": 26.0
+    },
+    {
+     "creative": 9.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 45.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Kosakowie - Kosakowo",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 31.0
+    },
+    {
+     "creative": 4.0,
+     "common": 29.0
+    },
+    {
+     "creative": 13.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 58.3333
+  },
+  {
+   "name": "Młodzieżowy Dom Kultury - Sopot",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 20.0
+    },
+    {
+     "creative": 4.0,
+     "common": 21.0
+    },
+    {
+     "creative": 5.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 43.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    }
+   ],
+   "legacyTotal": 48.3333
+  }
+ ]
+}

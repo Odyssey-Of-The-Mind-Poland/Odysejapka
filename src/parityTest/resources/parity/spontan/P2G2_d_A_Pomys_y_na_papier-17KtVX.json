@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "17KtVX1IeYaMHyBfpYY76KnFglp3UMaxIg7jLK0hUmOU",
+  "title": "P2G2 - Łódź - A - Pomysły na papier"
+ },
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 92.3333
+  }
+ ]
+}

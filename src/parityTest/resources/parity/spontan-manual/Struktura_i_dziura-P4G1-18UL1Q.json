@@ -1,0 +1,733 @@
+{
+ "source": {
+  "id": "18UL1QK2bXEE6UM_Bo9vSediPIxnnngiYtBPIK4VncP4",
+  "title": "Struktura i dziura",
+  "tab": "P4G1"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 5.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę klocek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę płytę CD?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 15.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę maskotkę?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 20.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę piłkę?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 30.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 18.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 74.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 8.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 17.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa Montessori DCEM - Bielany Wrocławskie",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 12.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 31.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 2.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa B] - Lublin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 15.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa A] - Lublin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 35.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szewcach - Wisznia Mała",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 12.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 75.3333
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 45.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 132.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pogórzu - Kosakowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 35.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "Stowarzyszenie Edukacji Krytycznej - Wrocław",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 47.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 130.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 32.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 8.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 69.0
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 24.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 117.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 13.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 77.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa INSPIRACJA - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 20.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 59.3333
+  }
+ ]
+}

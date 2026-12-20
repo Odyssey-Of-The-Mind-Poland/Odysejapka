@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1_lrZsK9Kvh5W8LO0qffSN9VTdl0QR373DySOKwwZpq0",
+  "title": "P1G3 - Gdańsk - A - Podoba się pogoda?"
+ },
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 107.0
+  }
+ ]
+}

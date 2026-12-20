@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "1usqVn02T8fQx_7Zcgd6Qwrz-3YL3zuMAZCVt76YYpyU",
+  "title": "P1G1 - Opole - A - Lekcja wymyślania"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 28.0,
+     "common": 7.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 125.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Głogówek",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 27.0
+    },
+    {
+     "creative": 2.0,
+     "common": 31.0
+    },
+    {
+     "creative": 4.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 49.0
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "source": {
+  "id": "1WpuAca7g-N18Vogb_uo3Bprefw-nTrOmVxu7Km6ysc0",
+  "title": "P5G3 - Sb - A4 - Kto tu mieszka"
+ },
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  },
+  {
+   "name": "VIII Liceum Ogólnokształcące im. Marii Skłodowskiej-Curie - Katowice",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 131.0
+  },
+  {
+   "name": "III Liceum Ogólnokształcące - Olsztyn",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 105.6667
+  },
+  {
+   "name": "Zespół Szkół Budowlano-Geodezyjnych - Białystok",
+   "entries": [
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 133.6667
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 116.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 128.3333
+  },
+  {
+   "name": "Niepubliczne Liceum Ogólnokształcące ALTUM - Lublin",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 107.0
+  },
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 121.6667
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 115.0
+  },
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 128.3333
+  }
+ ]
+}

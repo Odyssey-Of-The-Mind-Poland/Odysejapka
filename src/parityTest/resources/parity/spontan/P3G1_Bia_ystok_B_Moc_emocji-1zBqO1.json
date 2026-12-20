@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1zBqO1YumYG2wgKbvpUK05wr8oPomrIuaANl83okETz4",
+  "title": "P3G1 - Białystok - B - Moc emocji"
+ },
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 33.0
+    },
+    {
+     "creative": 0.0,
+     "common": 34.0
+    },
+    {
+     "creative": 0.0,
+     "common": 34.0
+    }
+   ],
+   "legacyTotal": 35.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    }
+   ],
+   "legacyTotal": 37.6667
+  }
+ ]
+}

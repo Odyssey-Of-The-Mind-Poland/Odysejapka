@@ -1,0 +1,301 @@
+{
+ "source": {
+  "id": "1RmxqskN2luNAX0RAUmnD-KwGQYGpZqcpJ13CaqspQZg",
+  "title": "Wieża trzyma poziom - Poznań",
+  "tab": "P5G2"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 5.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Montessori ODKRYWCY ŚWIATA - Konin",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła ZARADNI-ODWAŻNI-ORYGINALNI - Środa Wielkopolska",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 33.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 43.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 43.6667
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 38.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.3333
+  },
+  {
+   "name": "Szkoła Podstawowa Stowarzyszenia Edukacyjnego - Gorzów Wielkopolski",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 48.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 59.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 43.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 74.6667
+  },
+  {
+   "name": "Zespół Szkół im. Władysława Reymonta - Stara Łubianka",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 16.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 3.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 21.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 18.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 1.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 2.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.0
+  }
+ ]
+}

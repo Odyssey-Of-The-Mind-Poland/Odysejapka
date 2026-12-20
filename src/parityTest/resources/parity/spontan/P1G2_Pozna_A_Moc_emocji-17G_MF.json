@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "17G_MF7gNHiyS7WAgYJuikaX2ihML2lGrclxO9bpxNSo",
+  "title": "P1G2 - Poznań - A - Moc emocji"
+ },
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 - Poznań",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  },
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 15.0
+    },
+    {
+     "creative": 17.0,
+     "common": 17.0
+    },
+    {
+     "creative": 16.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 103.3333
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 97.6667
+  }
+ ]
+}

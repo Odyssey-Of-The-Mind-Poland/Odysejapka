@@ -1,0 +1,227 @@
+{
+ "source": {
+  "id": "1iPJX_Z7gwGhe7hS3xd42_pqQ4h6wNypWJYoXJUCMexs",
+  "title": "P4G2 - Ndz - A3 - Idealny prezent"
+ },
+ "problem": 4,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 18.0
+    },
+    {
+     "creative": 11.0,
+     "common": 15.0
+    },
+    {
+     "creative": 10.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 64.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 73.6667
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Białystok",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 73.6667
+  },
+  {
+   "name": "Augustowskie Stowarzyszenie Kulturalno-Społeczne - Augustów",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 67.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pogórzu - Kosakowo",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 68.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA B] - Lublin",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 44.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa B] - Łochowo",
+   "entries": [
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    }
+   ],
+   "legacyTotal": 39.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    }
+   ],
+   "legacyTotal": 51.0
+  }
+ ]
+}

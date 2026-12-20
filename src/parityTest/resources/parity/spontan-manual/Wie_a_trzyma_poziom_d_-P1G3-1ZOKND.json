@@ -1,0 +1,103 @@
+{
+ "source": {
+  "id": "1ZOKNDo5gw0XZ_LQRaOhC4Hy9UFYQfOMp05bESD5zok0",
+  "title": "Wieża trzyma poziom - Łódź",
+  "tab": "P1G3"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 40.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+     "value": 5.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 55.6667
+  },
+  {
+   "name": "Technikum Automatyki i Robotyki - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 33.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.6667
+  }
+ ]
+}

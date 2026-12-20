@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1XGf0yTNqutEF3LZbBDAWaoYEyIMk5kBM4fYOF5qJqJY",
+  "title": "P1G2 - Białystok - A - Ogród pełen niespodzianek"
+ },
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 4 - Białystok",
+   "entries": [
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 120.3333
+  }
+ ]
+}

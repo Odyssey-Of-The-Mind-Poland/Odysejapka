@@ -1,0 +1,148 @@
+{
+ "source": {
+  "id": "1ibI76yBY4JJHTc88lCGnALhKKNEMtfELfwVo8Kd7kG8",
+  "title": "Pomysłowe połączenia - Łódź",
+  "tab": "P3G2"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 47.0
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 53.3333
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 54.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa DMUCHAWIEC - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.3333
+  }
+ ]
+}

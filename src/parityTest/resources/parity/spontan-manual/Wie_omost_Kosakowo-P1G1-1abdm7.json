@@ -1,0 +1,301 @@
+{
+ "source": {
+  "id": "1abdm7ujfMK2fvy3yMbGjm2WqVOBhxqafwob95jlrT8A",
+  "title": "Wieżomost - Kosakowo",
+  "tab": "P1G1"
+ },
+ "name": "Wieżomost",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy podczas Części II most połączył blaty 2 stołów?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy na koniec Części II most utrzymał piłkę testową?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 7.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 16.0
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa PRYMUS - Kościerzyna",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 39.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 50.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Kartuzy",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 52.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 58.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 7.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 19.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 59 - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 43.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 53.3333
+  },
+  {
+   "name": "Gdyńska Szkoła Społeczna - Gdynia",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 25.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 26.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Kosakowie - Kosakowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 52.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 60.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 67 - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 7.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 16.0
+  }
+ ]
+}

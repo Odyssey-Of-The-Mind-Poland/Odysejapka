@@ -1,0 +1,1228 @@
+{
+ "source": {
+  "id": "1n-oYxrPxXJNVlXHNCNOkdtrEy0ulGIqJbRErZQKYEKo",
+  "title": "P3G2 - Sb/Ndz - B6 - Sprzątacie na blacie",
+  "tab": "Arkusz1"
+ },
+ "name": "2.0",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów w pojemniku za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów w pojemniku za 4 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów w pojemniku za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów w pojemniku za 7 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 7.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 142.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 144.0
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 92.3333
+  },
+  {
+   "name": "Szkoła RADOSNA - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 2.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 125.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Szczecin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 20.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 198.6667
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 226.3333
+  },
+  {
+   "name": "Towarzystwo Przyjaciół Ucznia HORYZONT - Sierakowice",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 128.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 9.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 121.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 224.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 224.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 224.0
+  },
+  {
+   "name": "Stowarzyszenie BIAŁORUSKI ZWIĄZEK SOLIDARNOŚCI - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 167.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 25.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 205.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 223.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Jerzego Kukuczki - Rybnik",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 27.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 219.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 7.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 116.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 9 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 11.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 159.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Bohaterskich Lotników Polskich - Wiązowna",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 10.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 155.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 6.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 112.0
+  },
+  {
+   "name": "Podstawowa Szkoła  GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 13.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 9.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 98.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 4 - Bolesławiec",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 27.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 216.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 67 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 16.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 4.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 128.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 18.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 196.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 16.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 190.6667
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 13.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 158.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów usuniętych ze stołu, ale nie w pojemniku",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 3 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 4 punkty",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 5 punktów",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów w pojemniku za 7 punktów",
+     "value": 28.0
+    },
+    {
+     "field": "Czy ze stołu sprzątnięto wszystkie przedmioty?",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 228.3333
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "source": {
+  "id": "1RTa5Y4AAQQLH577YpHZt_36nKAX8pEa-YXl1RoE2riM",
+  "title": "Wieżomost - Warszawa",
+  "tab": "P3G2"
+ },
+ "name": "Wieżomost",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy podczas Części II most połączył blaty 2 stołów?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy na koniec Części II most utrzymał piłkę testową?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Prywatna Szkoła Podstawowa EUREKA - Zalesie Górne",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 59.4
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 73.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 69.9
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 73.6667
+  }
+ ]
+}

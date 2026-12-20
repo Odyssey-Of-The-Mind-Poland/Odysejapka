@@ -1,0 +1,3103 @@
+{
+ "source": {
+  "id": "1RQJfoCZKPJbxJfe8PCIv0iWJGqBs1HK9S7uA5IxgT7M",
+  "title": "Kopia P5G1 - Sb/Ndz - A1 - Zagroda dla zwierząt",
+  "tab": "Arkusz1"
+ },
+ "name": "Zagroda dla zwierząt",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Zagroda z korytem",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (D)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (E)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 8.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (F)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 10.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (G)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 14.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (H)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 20.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Zagroda bez koryta",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (J)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (K)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (L)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (M)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (N)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 7.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (O)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 10.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (V)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": -3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Pole (W)",
+   "fieldType": "MULTIPLIER",
+   "multiplier": -10.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 357 - Warszawa",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa Stowarzyszenia Edukacyjnego - Gorzów Wielkopolski",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Podstawowa Szkoła  GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA B] - Lublin",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Białystok",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 29 - Lublin",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Centrum Edukacyjno-Językowe TERAZ TY - Aleksandrów Łódzki",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa PRYMUS - Kościerzyna",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Szczecin",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa KUŹNIA TALENTÓW - Lusówko",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Kosakowie - Kosakowo",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 3 - Brzesko",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 - Poznań",
+   "fields": [
+    {
+     "field": "Zagroda z korytem",
+     "value": 0.0
+    },
+    {
+     "field": "Pole",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (D)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (E)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (F)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (G)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (H)",
+     "value": 0.0
+    },
+    {
+     "field": "Zagroda bez koryta",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (J)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (K)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (L)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (M)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (N)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (O)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (V)",
+     "value": 0.0
+    },
+    {
+     "field": "Pole (W)",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  }
+ ]
+}

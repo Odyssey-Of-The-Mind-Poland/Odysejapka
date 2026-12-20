@@ -1,0 +1,117 @@
+{
+ "source": {
+  "id": "1hJcdE7q77vdfU1pe7SfKyC2ALmHp2HpAQajIv9o88wg",
+  "title": "P5G1 - Łódź - B - Zwierzę na wieżę",
+  "tab": "Arkusz1"
+ },
+ "name": "Zwierzę na wieżę",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 0.4,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie struktury spoczywa figurka zwierza?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Centrum Edukacyjno-Językowe TERAZ TY - Aleksandrów Łódzki",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 9.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.9333
+  },
+  {
+   "name": "Szkoła Podstawowa DMUCHAWIEC - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 12.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 19.0
+  }
+ ]
+}

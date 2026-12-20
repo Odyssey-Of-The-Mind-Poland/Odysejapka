@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "18CDL2FtH5XjdjzdASzNNVT7XWfY6X6xC9shJzkVTROw",
+  "title": "P2G2 - Poznań - B - Ogród pełen niespodzianek"
+ },
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa w Stęszewie - Stęszew",
+   "entries": [
+    {
+     "creative": 27.0,
+     "common": 8.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 120.3333
+  }
+ ]
+}

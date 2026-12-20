@@ -1,0 +1,117 @@
+{
+ "source": {
+  "id": "1-vEQs2ZCDt_14MNaX08pvDqPmw6C-jsQYf4Sz5D9Qyc",
+  "title": "P3G1 - Opole - A - Operacja Segregacja",
+  "tab": "Arkusz1"
+ },
+ "name": "Operacja segregacja",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba śmieci spoczywających w którymkolwiek koszu",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 1 - Głogówek",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 70.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 87.3333
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "source": {
+  "id": "1OpnKUIP_1GF-v18V_VUNS89UvD_93SmF9TqjMkth6wQ",
+  "title": "Pomysłowe połączenia - Skawina",
+  "tab": "P4G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 45.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 80.3333
+  }
+ ]
+}

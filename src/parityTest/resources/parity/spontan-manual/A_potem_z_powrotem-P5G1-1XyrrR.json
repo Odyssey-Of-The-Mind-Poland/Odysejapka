@@ -1,0 +1,900 @@
+{
+ "source": {
+  "id": "1XyrrRGO485FsNYk8JlEjJs73ji1F0o1s4o8duO_iaTs",
+  "title": "A potem z powrotem",
+  "tab": "P5G1"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 186.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Wierzonce - Wierzonka",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 183.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Montessori ODKRYWCY ŚWIATA - Konin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 17.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 13.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 127.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 64.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 184.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 STO - Szczecin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 189.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 183.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 180.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 11.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 102.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 180.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 18.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 167.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Kartuzy",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 18.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 162.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 179.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Głogówek",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 177.6667
+  },
+  {
+   "name": "Katolicka Szkoła Podstawowa - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 43.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 184.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa OMEGA - Katowice",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 18.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 18.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 162.0
+  },
+  {
+   "name": "Szkoła Podstawowa z Oddziałami Mistrzostwa Sportowego - Opoczno",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 16.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 16.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 143.6667
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 SPECTO - Poznań",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 19.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 19.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 172.6667
+  },
+  {
+   "name": "Szkoła Stowarzyszenia Kultury i Edukacji - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 14.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 137.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 182.0
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 182.0
+  },
+  {
+   "name": "Niepubliczna Ogólnokształcąca Szkoła Muzyczna LAS ACADEMY - Sopot",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 110.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa PIĄTKA - Olsztyn",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 14.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 125.6667
+  },
+  {
+   "name": "Poradnia Psychologiczno-Pedagogiczna nr 1 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 17.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 17.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 148.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa B] - Lublin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 184.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa A] - Lublin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 21.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 184.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 136.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów, które w Części I dotarły zza Linii A za Linię B",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba przedmiotów, które w Części II dotarły zza Linii B za Linię A",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 175.6667
+  }
+ ]
+}

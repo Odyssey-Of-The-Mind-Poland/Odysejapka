@@ -1,0 +1,796 @@
+{
+ "source": {
+  "id": "1zbWPlHfTQX5wRDR_RX97UekjTYxO9bgBdor3wrtrRLA",
+  "title": "P5G1B - Sb-Ndz - B7 - Trzy struktury",
+  "tab": "Arkusz1"
+ },
+ "name": "Trzy struktury",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury #1 w centymetrach",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/5)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół Towarzystwa Salezjańskiego - Rumia",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 82.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 112.0
+  },
+  {
+   "name": "Rodzinne Centrum Rozwoju KREATYWNI AKTYWNI - Czarne Błoto",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 78.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 115.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 53.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 4.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 72.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 51 - Wrocław",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 79.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 16.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 117.6667
+  },
+  {
+   "name": "Szkoła ZARADNI-ODWAŻNI-ORYGINALNI - Środa Wielkopolska",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 57.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 9.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 63.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 112.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa B] - Lublin",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 8.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 72.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 75.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 8.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 107.6667
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 53.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 0.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 58.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 83.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 88.0
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 1.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 3.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Piątkowska Szkoła Społeczna - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 1.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 46.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 357 - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 0.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 41.0
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 49.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 0.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 54.3333
+  },
+  {
+   "name": "Szkoła Podstawowa GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 14.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 59.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 109.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 56.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 4.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 72.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 3 - Gdynia",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 37.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 99.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Szczecin",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 67.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 102.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość struktury #1 w centymetrach",
+     "value": 46.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych ponad podłogą przez strukturę #2",
+     "value": 10.0
+    },
+    {
+     "field": "Czy struktura #3 stoi na podłodze na 3 nogach?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 2.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 98.6667
+  }
+ ]
+}

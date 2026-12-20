@@ -1,0 +1,83 @@
+{
+ "source": {
+  "id": "1-E8EAl9OOTIsywCWY2pcSbo9chxjf_81RmT0dVA4o0w",
+  "title": "P5G1 - Skawina - B - Szafa pełna niespodzianek"
+ },
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 3 - Brzesko",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 105.6667
+  }
+ ]
+}

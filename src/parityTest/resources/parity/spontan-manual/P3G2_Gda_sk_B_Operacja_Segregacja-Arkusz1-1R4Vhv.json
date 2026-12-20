@@ -1,0 +1,233 @@
+{
+ "source": {
+  "id": "1R4Vhvlw96bVl20wznJUsFfK1RVTRTMs_77mC-249n0s",
+  "title": "P3G2 - Gdańsk - B - Operacja Segregacja",
+  "tab": "Arkusz1"
+ },
+ "name": "Operacja segregacja",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba śmieci spoczywających w którymkolwiek koszu",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 9 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 92.0
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 83.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 20 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 22.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 87.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 67 - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 22.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 87.3333
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 22.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 90.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 23.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 92.3333
+  }
+ ]
+}

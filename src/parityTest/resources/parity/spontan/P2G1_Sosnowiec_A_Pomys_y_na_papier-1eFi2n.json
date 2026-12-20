@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1eFi2noDNKB6r1n2irqSP8cSF3ukKwvM0GzmCgUfTmpg",
+  "title": "P2G1 - Sosnowiec - A - Pomysły na papier"
+ },
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa ELF - Bielsko-Biała",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 13.0
+    },
+    {
+     "creative": 11.0,
+     "common": 9.0
+    },
+    {
+     "creative": 9.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 56.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa WOLNO MI - Gliwice",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 92.3333
+  }
+ ]
+}

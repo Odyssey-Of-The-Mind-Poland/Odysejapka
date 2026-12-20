@@ -1,0 +1,502 @@
+{
+ "source": {
+  "id": "1QEnpQ9fV1H4aA2VXi6MZVmG_1g8wJO-ZjLUDT2_wzk8",
+  "title": "Pizza Express",
+  "tab": "P1G3"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba żetonów ułożonych na pizzy",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba kawałków, na których są wszystkie poprawne składniki",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba kawałków bez żadnego niepoprawnego składnika",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba sekund do końca Części II",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/10)*1",
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.0
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 62.0
+  },
+  {
+   "name": "Zespół Szkół Centrum Kształcenia Zawodowego - Grubno",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 44.3333
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 32.3333
+  },
+  {
+   "name": "Technikum Automatyki i Robotyki - Łódź",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 18.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 37.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 61.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 19.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 49.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 19.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 19.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.6667
+  },
+  {
+   "name": "Zespół Szkół Elektrycznych - Opole",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 23.0
+  },
+  {
+   "name": "Stowarzyszenie PO PROSTU - Słubice",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 16.6667
+  },
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 111.0
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "fields": [
+    {
+     "field": "Liczba żetonów ułożonych na pizzy",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba kawałków, na których są wszystkie poprawne składniki",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba kawałków bez żadnego niepoprawnego składnika",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba kawałków otoczonych z obu stron przez kawałki bezbłędne",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba sekund do końca Części II",
+     "value": 14.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 27.0
+  }
+ ]
+}

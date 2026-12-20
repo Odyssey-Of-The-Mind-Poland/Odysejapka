@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1IaN2_-vxYbgc71MZKPj1y1FOTaBig3KBFQAe9uA2r2E",
+  "title": "P2G3 - Sosnowiec - A - Pomysły na papier"
+ },
+ "problem": 2,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 105.6667
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "source": {
+  "id": "14R0j6PiGGwAb3fTbXDF9k1XX2-KlXCStCGXXxxa5B44",
+  "title": "Mapa pewnej krainy",
+  "tab": "P2G1"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "VERBAL_MANUAL",
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [],
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa A] - Lublin",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 21.0,
+     "common": 0.0
+    },
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 94.6667
+  },
+  {
+   "name": "Szkoła ZARADNI-ODWAŻNI-ORYGINALNI - Środa Wielkopolska",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 11.0,
+     "common": 10.0
+    },
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 8.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 74.0
+  },
+  {
+   "name": "Szkoła Podstawowa ELF nr 1 - Bielsko-Biała",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 10.0,
+     "common": 8.0
+    },
+    {
+     "creative": 6.0,
+     "common": 12.0
+    },
+    {
+     "creative": 8.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 73.0
+  },
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 24.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 17.0,
+     "common": 4.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 95.6667
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 79.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 24.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 26.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 18.0,
+     "common": 3.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 100.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 7.0
+    },
+    {
+     "creative": 13.0,
+     "common": 8.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 92.6667
+  },
+  {
+   "name": "Gdyńska Szkoła Społeczna - Gdynia",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 5.0,
+     "common": 16.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 69.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 19.0,
+     "common": 2.0
+    },
+    {
+     "creative": 13.0,
+     "common": 8.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 98.3333
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 12.0
+    },
+    {
+     "creative": 10.0,
+     "common": 10.0
+    },
+    {
+     "creative": 11.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 6.0
+    },
+    {
+     "creative": 12.0,
+     "common": 8.0
+    },
+    {
+     "creative": 11.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 87.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 16.0,
+     "common": 5.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    },
+    {
+     "creative": 15.0,
+     "common": 6.0
+    }
+   ],
+   "legacyTotal": 101.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 143 - Warszawa",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 4.0,
+     "common": 17.0
+    },
+    {
+     "creative": 3.0,
+     "common": 18.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 50.6667
+  }
+ ]
+}

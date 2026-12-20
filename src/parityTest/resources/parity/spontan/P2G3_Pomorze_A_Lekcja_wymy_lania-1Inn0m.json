@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1Inn0mNvrFhzPA5U0vkQ5Wi8KMT4IUJMm1imGtusHyC8",
+  "title": "P2G3 - Pomorze - A - Lekcja wymyślania"
+ },
+ "problem": 2,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Powiatowy Zespół Szkół nr 2 - Wejherowo",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 111.0
+  }
+ ]
+}

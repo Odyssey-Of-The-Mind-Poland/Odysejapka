@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "1a8TwOL3X9r-8Qase77BBpZw9QtdzXDlxiF7WQ7-m7Kk",
+  "title": "P1G1 - Białystok - A - Ogród pełen niespodzianek"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 - Białystok",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 112.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 112.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 131.0
+  }
+ ]
+}

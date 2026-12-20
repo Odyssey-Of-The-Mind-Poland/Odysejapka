@@ -1,0 +1,59 @@
+{
+ "source": {
+  "id": "1Tb1SkQncfMxdkpoJbNv10yfJQfQ54MIf2POcb_dn55E",
+  "title": "P5G3 - Białystok - B - Zwierzę na wieżę",
+  "tab": "Arkusz1"
+ },
+ "name": "Zwierzę na wieżę",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 0.4,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie struktury spoczywa figurka zwierza?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół Budowlano-Geodezyjnych - Białystok",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 40.0
+    },
+    {
+     "field": "Czy na szczycie struktury spoczywa figurka zwierza?",
+     "value": 20.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.0
+  }
+ ]
+}

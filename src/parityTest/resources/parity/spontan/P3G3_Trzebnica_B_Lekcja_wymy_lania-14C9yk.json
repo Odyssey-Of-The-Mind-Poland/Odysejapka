@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "14C9ykqtBwYj-nrhOIKtjVGUtny1xvchKOKTsObCRJiU",
+  "title": "P3G3 - Trzebnica - B - Lekcja wymyślania"
+ },
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "X Liceum Ogólnokształcące - Wrocław",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Zespół Szkół nr 2 - Dzierżoniów",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "Autorskie Liceum NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  }
+ ]
+}

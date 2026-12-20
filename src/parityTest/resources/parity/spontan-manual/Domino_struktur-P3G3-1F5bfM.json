@@ -1,0 +1,543 @@
+{
+ "source": {
+  "id": "1F5bfMgie0Jz1a-paYrYcE7QMmNJ8OOgsOp2m4NZjPLw",
+  "title": "Domino struktur",
+  "tab": "P3G3"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "IF(v=0,0,IF(v=1,5,15))",
+   "trueValue": 0.0
+  },
+  {
+   "name": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "IF(v=0,0,IF(v=1,10,30))",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #1 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*1",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #2 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #3 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*3",
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 26.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 8.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 119.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 154.3333
+  },
+  {
+   "name": "II Liceum Ogólnokształcące - Tomaszów Mazowiecki",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 2.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 24.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 17.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 90.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 150.0
+  },
+  {
+   "name": "Fundacja PRACOWNIA EDUKACYJNA - Łódź",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 38.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 38.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 16.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 83.6667
+  },
+  {
+   "name": "III Liceum Ogólnokształcące - Olsztyn",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 52.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 49.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 14.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.0
+  },
+  {
+   "name": "Autorskie Liceum NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 44.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 26.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 40.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 90.0
+  },
+  {
+   "name": "Zespół Szkół Ogólnokształcących S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 1.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 23.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 29.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 17.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 62.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 2.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 9.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 50.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 22.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 37.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 47.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 61.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 126.6667
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 23.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 22.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 41.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 18.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 24.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 56.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 17.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 2.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 41.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 46.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 19.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 93.3333
+  },
+  {
+   "name": "Ognisko Pracy Pozaszkolnej - Starogard Gdański",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 2.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 57.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 61.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 34.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 134.0
+  }
+ ]
+}

@@ -1,0 +1,1363 @@
+{
+ "source": {
+  "id": "1cgt4yrmF3I123bGFahPYawHFgdt64YHe5YTAnRyKyz8",
+  "title": "Budujcie balans",
+  "tab": "P5G2"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 7.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 10.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 14.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 345.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 11.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 275.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 248.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa B] - Łochowo",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 225.6667
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 362.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 STO - Szczecin",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 312.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 326.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 202.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 2 - Olsztyn",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 251.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 4 - Białystok",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 253.0
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 346.0
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa PRYMUS - Kościerzyna",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 263.0
+  },
+  {
+   "name": "Szkoła Podstawowa Stowarzyszenia Edukacyjnego - Gorzów Wielkopolski",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 221.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 216.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 299.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 198.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 10.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 223.6667
+  },
+  {
+   "name": "Szkoła ZARADNI-ODWAŻNI-ORYGINALNI - Środa Wielkopolska",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 288.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 65 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 321.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Aleksandra Labudy - Strzepcz",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 285.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 308.6667
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 11.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 281.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 258.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 292.3333
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 301.0
+  },
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 263.6667
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 11.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 124.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 334.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 11 - Białystok",
+   "fields": [
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 8.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią, ALE NIE na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba podkładek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba ołówków utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba piłek utrzymywanych przez linijkę ponad przepaścią ORAZ na odcinku premiowanym",
+     "value": 12.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 329.0
+  }
+ ]
+}

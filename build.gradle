@@ -100,8 +100,6 @@ tasks.named('test') {
 //   ./gradlew parityTest -Dparity.only=2026-FO    – tylko arkusze, których ścieżka zawiera ten fragment
 sourceSets {
     parityTest {
-        kotlin.srcDir 'src/parityTest/kotlin'
-        resources.srcDir 'src/parityTest/resources'
         compileClasspath += sourceSets.main.output + sourceSets.test.output
         runtimeClasspath += output + compileClasspath
     }

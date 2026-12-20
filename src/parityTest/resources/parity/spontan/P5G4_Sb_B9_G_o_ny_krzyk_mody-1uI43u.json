@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1uI43uPOBT905gLbajs3_OAE60sy5TkZPq8tp5XWBVEc",
+  "title": "P5G4 - Sb - B9 - Głośny krzyk mody"
+ },
+ "problem": 5,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Uniwersytet Śląski - Katowice",
+   "entries": [
+    {
+     "creative": 29.0,
+     "common": 6.0
+    },
+    {
+     "creative": 28.0,
+     "common": 7.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 145.6667
+  }
+ ]
+}

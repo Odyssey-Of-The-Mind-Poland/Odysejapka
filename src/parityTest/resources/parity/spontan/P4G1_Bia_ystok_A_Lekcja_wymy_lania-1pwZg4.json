@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1pwZg4mMEgeltm9FHxVYTBdG2g9wH7xIhQI_AwfJN-Jk",
+  "title": "P4G1 - Białystok - A - Lekcja wymyślania"
+ },
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 128.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 131.0
+  }
+ ]
+}

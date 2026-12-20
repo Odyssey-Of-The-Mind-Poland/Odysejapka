@@ -1,0 +1,1363 @@
+{
+ "source": {
+  "id": "1gq22sa8y9JZOezteTQVyqf-Ya1NhXOYGkltk_NLqhvA",
+  "title": "P5G2 - Sb/Ndz - A2 - Łańcuch, że łał",
+  "tab": "Arkusz1"
+ },
+ "name": "2.0",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba utrzymanych podkładek",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba utrzymanych kulek",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba utrzymanych ołówków",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba utrzymanych piłek",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 7.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 107.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.3333
+  },
+  {
+   "name": "Zespół Placówek Oświatowych SCHERZO - Kraków",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 68.6667
+  },
+  {
+   "name": "Szkoła ZARADNI-ODWAŻNI-ORYGINALNI - Środa Wielkopolska",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 134.3333
+  },
+  {
+   "name": "Zespół Szkół Towarzystwa Salezjańskiego - Rumia",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 131.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 123.3333
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 8 - Starogard Gdański",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 41.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 92.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 267 - Warszawa",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.3333
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 132.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 148.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 - Białystok",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 84.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa B] - Łochowo",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 134.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 25.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Szczecin",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Stęszewie - Stęszew",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 21.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 77.0
+  },
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 31.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa WOLNO MI - Gliwice",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 133.3333
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 117.0
+  },
+  {
+   "name": "Zespół Szkół Ogólnokształcących - Rumia",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.6667
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 137.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 89 - Gdańsk",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 22.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 11 - Białystok",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 3.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 95.0
+  },
+  {
+   "name": "Niepubliczna Ogólnokształcąca Szkoła Muzyczna LAS ACADEMY - Sopot",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 2.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Stowarzyszenie SZKOŁA PRZYSZŁOŚCI - Chorzów",
+   "fields": [
+    {
+     "field": "Czy łańcuch zaczyna się w polu startowym i wykracza poza jego obręb?",
+     "value": 10.0
+    },
+    {
+     "field": "Czy łańcuch sięga poza krawędź blatu i swobodnie zwisa ze stołu?",
+     "value": 15.0
+    },
+    {
+     "field": "Liczba utrzymanych podkładek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych kulek",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych ołówków",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba utrzymanych piłek",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 44.0
+  }
+ ]
+}

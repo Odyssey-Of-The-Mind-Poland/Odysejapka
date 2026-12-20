@@ -1,0 +1,173 @@
+{
+ "source": {
+  "id": "1pcIPKhMG-VrqTnSGm1VGnmKX6WLJMHhohGbVeyxXQzU",
+  "title": "Pomysłowe połączenia - Kosakowo",
+  "tab": "P3G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 - Wejherowo",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Słupsk",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 60.6667
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 8.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 66.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Kartuzy",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 35.3333
+  }
+ ]
+}

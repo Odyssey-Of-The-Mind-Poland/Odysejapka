@@ -1,0 +1,726 @@
+{
+ "source": {
+  "id": "1LHSyH_GkLJoy583ftejpGMH8j20JmCFxP41F2GmUzvo",
+  "title": "P3G1 - Sb/Ndz - B5 - Od brzegu do brzegu",
+  "tab": "Arkusz1"
+ },
+ "name": "2.0",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Odległość pomiędzy brzegami",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*1",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba materiałów z naklejką na stole",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 47.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 1.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 46.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 77.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 57.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 60.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 51.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szewcach - Wisznia Mała",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 48.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 51 - Wrocław",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 61.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 56.3333
+  },
+  {
+   "name": "Centrum Edukacyjno-Językowe TERAZ TY - Aleksandrów Łódzki",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 25.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 33.6667
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 91.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 74.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 58.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 100.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 68.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 79.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 2.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 55.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 58.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 97.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 66.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 33.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 3 - Gdynia",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 153.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 85.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Głogówek",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 74.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 54.0
+  },
+  {
+   "name": "Leśna Szkoła Podstawowa - Kielce",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 99.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 62.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa PIĄTKA - Olsztyn",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 28.3333
+  },
+  {
+   "name": "Podstawowa Szkoła  GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 34.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 43.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA B] - Lublin",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 69.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 54.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 189.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 1.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 97.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. płk Stanisława Dąbka - Sychowo",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 67.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 267 - Warszawa",
+   "fields": [
+    {
+     "field": "Odległość pomiędzy brzegami",
+     "value": 98.0
+    },
+    {
+     "field": "Liczba materiałów z naklejką na stole",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 67.0
+  }
+ ]
+}

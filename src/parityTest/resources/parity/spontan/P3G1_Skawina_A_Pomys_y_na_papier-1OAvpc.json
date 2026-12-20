@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1OAvpcde657-ku6_jLeco1zvtyk7Bu9aDW1jCgCghWx0",
+  "title": "P3G1 - Skawina - A - Pomysły na papier"
+ },
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Leśna Szkoła Podstawowa - Kielce",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 120.3333
+  }
+ ]
+}

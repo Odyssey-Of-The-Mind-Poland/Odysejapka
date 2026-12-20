@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1bYtcnBVoOI1QGPe9DlxVFIwkbwYV771C_Oj1fmKxKtQ",
+  "title": "P3G3 - Opole - A - Lekcja wymyślania"
+ },
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 16.0
+    },
+    {
+     "creative": 16.0,
+     "common": 16.0
+    },
+    {
+     "creative": 17.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 97.3333
+  }
+ ]
+}

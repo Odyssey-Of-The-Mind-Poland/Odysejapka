@@ -1,0 +1,70 @@
+{
+ "source": {
+  "id": "1ASVLFk09YHEQAy4upFQC-teyuUU7Ue0-XjCHy7M3NGk",
+  "title": "Połączcie pola - Sosnowiec",
+  "tab": "P5G2"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Suma połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia tylko jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Połączenia wszystkich pól jednego koloru",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 15.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "fields": [
+    {
+     "field": "Suma połączeń",
+     "value": 45.0
+    },
+    {
+     "field": "Połączenia tylko jednego koloru",
+     "value": 0.0
+    },
+    {
+     "field": "Połączenia wszystkich pól jednego koloru",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 59.6667
+  }
+ ]
+}

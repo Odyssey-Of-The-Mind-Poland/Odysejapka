@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1tG06PtaBH-fzw2wl4y2M6qL14_8_uhEOVRA0zLmD1rM",
+  "title": "P5G2 - Sosnowiec - B - Podoba się pogoda?"
+ },
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Stowarzyszenie SZKOŁA PRZYSZŁOŚCI - Chorzów",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa WOLNO MI - Gliwice",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 17.0
+    },
+    {
+     "creative": 9.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 70.3333
+  }
+ ]
+}

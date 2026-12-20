@@ -1,0 +1,88 @@
+{
+ "source": {
+  "id": "1gxy5GR1FfuwZi5-MHw1q3cuSHV79UNaVl7map4sZxUw",
+  "title": "P2G1 - Warszawa - A - Co skrywa pokrywa?",
+  "tab": "Arkusz1"
+ },
+ "name": "Co skrywa pokrywa?",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 289 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 12.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 60.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 143 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 35.6667
+  }
+ ]
+}

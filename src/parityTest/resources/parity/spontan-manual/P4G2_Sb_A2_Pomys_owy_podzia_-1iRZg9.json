@@ -1,0 +1,476 @@
+{
+ "source": {
+  "id": "1iRZg9DBBuUO9Q4uXLJEHhVMFkdDHfrTT-U6UsSbMuiQ",
+  "title": "P4G2 - Sb - A2 - Pomysłowy podział"
+ },
+ "name": "P4G2 - Sb - A2 - Pomysłowy podział",
+ "type": "VERBAL_MANUAL",
+ "problem": 4,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [],
+ "teams": [
+  {
+   "name": "Centrum Rozwoju DLA SMYKA - Środa Wielkopolska",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 10.0,
+     "common": 18.0
+    },
+    {
+     "creative": 12.0,
+     "common": 16.0
+    },
+    {
+     "creative": 9.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 80.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    }
+   ]
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 5 - Gdynia",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 113.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    }
+   ]
+  },
+  {
+   "name": "Fundacja WYOBRAŹ SOBIE - Skawina",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 22.0
+    },
+    {
+     "creative": 16.0,
+     "common": 18.0
+    },
+    {
+     "creative": 12.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 98.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    }
+   ]
+  },
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 13.0,
+     "common": 14.0
+    },
+    {
+     "creative": 15.0,
+     "common": 12.0
+    },
+    {
+     "creative": 14.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 89.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 6.0
+    }
+   ]
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 33 - Opole",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 101.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    }
+   ]
+  },
+  {
+   "name": "Szkoła Podstawowa w Pogórzu - Kosakowo",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 30.0,
+     "common": 5.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 149.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    }
+   ]
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO [ekipa A] - Wrocław",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 103.6667,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    }
+   ]
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa Integracyjna nr 100 S.T.O. - Warszawa",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 92.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    }
+   ]
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa A] - Białystok",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 6.0,
+     "common": 10.0
+    },
+    {
+     "creative": 7.0,
+     "common": 9.0
+    },
+    {
+     "creative": 5.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 48.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    }
+   ]
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 125.6667,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    }
+   ]
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 23.0,
+     "common": 8.0
+    },
+    {
+     "creative": 23.0,
+     "common": 8.0
+    },
+    {
+     "creative": 16.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 126.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 13.0
+    }
+   ]
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 136.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 15.0
+    }
+   ]
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 14.0
+    },
+    {
+     "creative": 17.0,
+     "common": 11.0
+    },
+    {
+     "creative": 13.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 96.0,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 11.0
+    }
+   ]
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa B] - Lublin",
+   "fields": [],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 8.0
+    },
+    {
+     "creative": 16.0,
+     "common": 6.0
+    },
+    {
+     "creative": 15.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 91.3333,
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 10.0
+    }
+   ]
+  }
+ ]
+}

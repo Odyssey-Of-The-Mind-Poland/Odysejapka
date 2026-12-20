@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1w-QrNws4YhlP_TJlRVBYvO76PLdCbeT8UYSUNDhVE_M",
+  "title": "P2G2 - Pomorze - A - Lekcja wymyślania"
+ },
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 119.0
+  },
+  {
+   "name": "Młodzieżowy Dom Kultury - Sopot",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  }
+ ]
+}

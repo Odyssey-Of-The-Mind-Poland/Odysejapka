@@ -1,0 +1,317 @@
+{
+ "source": {
+  "id": "1hOqFI91YklNItjn8WfWTvsHVKfzwv7XM6AjpyPaooVI",
+  "title": "P4G1 - Sb - A3 - Kto tu mieszka"
+ },
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 41.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 65.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    }
+   ],
+   "legacyTotal": 40.3333
+  },
+  {
+   "name": "Stowarzyszenie BIAŁORUSKI ZWIĄZEK SOLIDARNOŚCI - Wrocław",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Bolesława Chrobrego - Żórawina",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 48.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 6 - Olsztyn",
+   "entries": [
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    }
+   ],
+   "legacyTotal": 35.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 53.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA B] - Lublin",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    }
+   ],
+   "legacyTotal": 40.3333
+  }
+ ]
+}

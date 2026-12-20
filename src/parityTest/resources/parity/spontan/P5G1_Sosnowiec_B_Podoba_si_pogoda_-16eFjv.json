@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "16eFjvdppDs-5k47Z6LXPZTJZ8NklQT4Z6dC97vcJq6g",
+  "title": "P5G1 - Sosnowiec - B - Podoba się pogoda?"
+ },
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 69.6667
+  }
+ ]
+}

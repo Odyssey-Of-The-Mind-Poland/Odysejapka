@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1LAlcK97BEim3kd11JZhQAuL8IEING-SLoqhnh61rtpY",
+  "title": "P5G2 - Opole - B - Moc emocji"
+ },
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 95.0
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "source": {
+  "id": "1FNSqEKgmYqTBMXqcz7tEQHte4vHWvkAp8UtYXngp5qw",
+  "title": "P5G1 - Poznań - C - Szafa pełna niespodzianek"
+ },
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 - Poznań",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 69.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 65.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Montessori ODKRYWCY ŚWIATA - Konin",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    }
+   ],
+   "legacyTotal": 36.3333
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa KUŹNIA TALENTÓW - Lusówko",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    }
+   ],
+   "legacyTotal": 39.0
+  }
+ ]
+}

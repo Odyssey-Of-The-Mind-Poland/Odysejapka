@@ -1,0 +1,169 @@
+{
+ "source": {
+  "id": "1IhyJxheDANqdVXLzEObEUkZT02JJVnngV35TrHgjUs4",
+  "title": "Wieżomost - Poznań",
+  "tab": "P3G1"
+ },
+ "name": "Wieżomost",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy podczas Części II most połączył blaty 2 stołów?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy na koniec Części II most utrzymał piłkę testową?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 52 SPECTO - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 10.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 36.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 30.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Pigłowice",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 30.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 30.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 40.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 61.3333
+  }
+ ]
+}

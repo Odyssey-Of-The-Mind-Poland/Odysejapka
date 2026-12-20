@@ -1,0 +1,118 @@
+{
+ "source": {
+  "id": "1k3ukCDiEUkIKntBE8YTSwIBN8lRjlrDfmiAyrzIqbEE",
+  "title": "Wieża do podziału - Skawina",
+  "tab": "P3G2"
+ },
+ "name": "Wieża do podziału",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość maksi-wieży [w cm]",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 15.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 30.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 59.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 7.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.6667
+  }
+ ]
+}

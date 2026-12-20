@@ -1,0 +1,378 @@
+{
+ "source": {
+  "id": "1XYf2ZPVZnwRBFx2cZvFl1Lvf99eBjWjNgWklciiOOFM",
+  "title": "P2G1 - Sb - B8 - Porządki na odległość",
+  "tab": "Arkusz1"
+ },
+ "name": "Porządki na odległość",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 40.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 53.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 7 S.T.O. - Kraków",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 29.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 71.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 26.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.3333
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Białystok",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 26.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 2.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 67.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 52.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa INSPIRACJA - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 30.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 76.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Łochowo",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 27.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 2.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 17.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 2.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 2.0,
+     "teamwork": 2.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 47.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa B] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 26.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 64.0
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa A] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych we wszystkich strefach docelowych",
+     "value": 21.0
+    },
+    {
+     "field": "Liczba stref docelowych, w których spoczywają przedmioty wyłącznie jednego rodzaju",
+     "value": 2.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 45.6667
+  }
+ ]
+}

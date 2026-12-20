@@ -1,0 +1,103 @@
+{
+ "source": {
+  "id": "1NC0Tft2-dCP4eTu0E-t7pEtZH1DjkDnbUiTwrdFxMGI",
+  "title": "Wieża trzyma poziom - Opole",
+  "tab": "P3G1"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Pełne odcinki 3 cm",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [
+    {
+     "field": "Pełne odcinki 3 cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 15.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Pełne odcinki 3 cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+     "value": 5.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 45.0
+  }
+ ]
+}

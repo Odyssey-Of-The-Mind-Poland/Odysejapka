@@ -1,0 +1,70 @@
+{
+ "source": {
+  "id": "1NC0Tft2-dCP4eTu0E-t7pEtZH1DjkDnbUiTwrdFxMGI",
+  "title": "Wieża trzyma poziom - Opole",
+  "tab": "P3G3"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół Ogólnokształcących S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 66.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka? Tak - 5 / Nie - 0",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 59.3333
+  }
+ ]
+}

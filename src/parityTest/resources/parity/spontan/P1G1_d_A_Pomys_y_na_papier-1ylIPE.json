@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1ylIPEgdQiBdEtN0nbMbNY0hpCzS9t9mhBv83uJ6f3bk",
+  "title": "P1G1 - Łódź - A - Pomysły na papier"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "entries": [
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 120.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "source": {
+  "id": "1tvdOdzO0KBNZyIkxCh_dNDNetLkjnRkTU_Xaye_UN1g",
+  "title": "P4G3 - Sosnowiec - B - Co skrywa pokrywa?",
+  "tab": "Arkusz1"
+ },
+ "name": "Co skrywa pokrywa?",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  }
+ ]
+}

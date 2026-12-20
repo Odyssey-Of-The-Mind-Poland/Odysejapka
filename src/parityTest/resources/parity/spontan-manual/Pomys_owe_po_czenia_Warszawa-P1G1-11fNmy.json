@@ -1,0 +1,173 @@
+{
+ "source": {
+  "id": "11fNmyfJAh2CmgzynskaCduY_kuemL3vlbCqBdPqNykg",
+  "title": "Pomysłowe połączenia - Warszawa",
+  "tab": "P1G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa im. Jespera Juula - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 29.6667
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 50.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 11.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 75.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 143 - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 4.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 23.6667
+  },
+  {
+   "name": "Zespół Szkół S.T.O. na Bemowie - Warszawa",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 44.0
+  }
+ ]
+}

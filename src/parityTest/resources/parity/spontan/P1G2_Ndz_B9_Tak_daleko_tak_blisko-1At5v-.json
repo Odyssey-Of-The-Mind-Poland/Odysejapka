@@ -1,0 +1,263 @@
+{
+ "source": {
+  "id": "1At5v-oB04kVaH5Zix7F_lJCjN_Gn7ceCihPgtAFnvHc",
+  "title": "P1G2 - Ndz - B9 - Tak daleko - tak blisko"
+ },
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 21.0
+    },
+    {
+     "creative": 10.0,
+     "common": 20.0
+    },
+    {
+     "creative": 4.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 60.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 64.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa A] - Łochowo",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 14.0
+    },
+    {
+     "creative": 12.0,
+     "common": 20.0
+    },
+    {
+     "creative": 8.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 82.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II [Ekipa B] - Łochowo",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    }
+   ],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 59.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 52.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 5 - Gdynia",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 2 - Łódź",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 69.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 4 - Białystok",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 26.0
+    },
+    {
+     "creative": 10.0,
+     "common": 24.0
+    },
+    {
+     "creative": 8.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 68.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [EKIPA A] - Lublin",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

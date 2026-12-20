@@ -1,0 +1,209 @@
+{
+ "source": {
+  "id": "1tlVWnw7P7rxxJgToNfYqUiTAzGpgw2sFOHuytYsVBgE",
+  "title": "P1G1 - Sb - A3 - Zagadkowe zabawki"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 22.0
+    },
+    {
+     "creative": 8.0,
+     "common": 25.0
+    },
+    {
+     "creative": 13.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 75.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO [ekipa A] - Wrocław",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 17.0
+    },
+    {
+     "creative": 6.0,
+     "common": 19.0
+    },
+    {
+     "creative": 8.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 54.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Bolesława Chrobrego - Żórawina",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 84 - Wrocław",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 17.0
+    },
+    {
+     "creative": 7.0,
+     "common": 18.0
+    },
+    {
+     "creative": 10.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 58.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa AiB - Banino",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 26.0
+    },
+    {
+     "creative": 6.0,
+     "common": 25.0
+    },
+    {
+     "creative": 4.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 51.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Łochowo",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 21.0
+    },
+    {
+     "creative": 7.0,
+     "common": 23.0
+    },
+    {
+     "creative": 10.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 64.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 84.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 21.0
+    },
+    {
+     "creative": 4.0,
+     "common": 21.0
+    },
+    {
+     "creative": 10.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 49.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 21.0
+    },
+    {
+     "creative": 15.0,
+     "common": 19.0
+    },
+    {
+     "creative": 16.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 92.6667
+  }
+ ]
+}

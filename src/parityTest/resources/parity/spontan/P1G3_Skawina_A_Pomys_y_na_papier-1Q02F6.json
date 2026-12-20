@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1Q02F6vw3d5VND1OytgjVddAe5x-4S5uhzoHEiajV7ZE",
+  "title": "P1G3 - Skawina - A - Pomysły na papier"
+ },
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Fundacja WYOBRAŹ SOBIE - Skawina",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 113.6667
+  }
+ ]
+}

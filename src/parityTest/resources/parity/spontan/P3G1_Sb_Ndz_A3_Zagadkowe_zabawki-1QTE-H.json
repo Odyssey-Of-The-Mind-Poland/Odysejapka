@@ -1,0 +1,569 @@
+{
+ "source": {
+  "id": "1QTE-HX7x8BuiEpSuVLLQ0FSlVIAsgw9FaWgHrLUjTvY",
+  "title": "P3G1 - Sb-Ndz - A3 - Zagadkowe zabawki"
+ },
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 68 - Kraków",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 9.0
+    },
+    {
+     "creative": 4.0,
+     "common": 11.0
+    },
+    {
+     "creative": 4.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 33.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO [ekipa B] - Wrocław",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO [ekipa A] - Wrocław",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 96.3333
+  },
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 4.0,
+     "common": 17.0
+    },
+    {
+     "creative": 8.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 46.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 21.0
+    },
+    {
+     "creative": 11.0,
+     "common": 19.0
+    },
+    {
+     "creative": 7.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 66.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 19.0
+    },
+    {
+     "creative": 10.0,
+     "common": 23.0
+    },
+    {
+     "creative": 20.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 91.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 17.0
+    },
+    {
+     "creative": 11.0,
+     "common": 18.0
+    },
+    {
+     "creative": 13.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 77.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 49.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 13.0
+    },
+    {
+     "creative": 7.0,
+     "common": 15.0
+    },
+    {
+     "creative": 9.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 55.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 20.0
+    },
+    {
+     "creative": 7.0,
+     "common": 22.0
+    },
+    {
+     "creative": 10.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 63.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 25.0
+    },
+    {
+     "creative": 10.0,
+     "common": 23.0
+    },
+    {
+     "creative": 16.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 78.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 19.0
+    },
+    {
+     "creative": 11.0,
+     "common": 20.0
+    },
+    {
+     "creative": 17.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 84.3333
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Białystok",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 16.0
+    },
+    {
+     "creative": 13.0,
+     "common": 14.0
+    },
+    {
+     "creative": 9.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa S.T.O. - Kluczbork",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 11.0
+    },
+    {
+     "creative": 9.0,
+     "common": 10.0
+    },
+    {
+     "creative": 11.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 56.3333
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 18.0
+    },
+    {
+     "creative": 3.0,
+     "common": 16.0
+    },
+    {
+     "creative": 5.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 31.0
+  },
+  {
+   "name": "Stowarzyszenie PO PROSTU - Słubice",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 8.0
+    },
+    {
+     "creative": 5.0,
+     "common": 16.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 59.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Szkoła Podstawowa GEDANENSIS - Gdańsk",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 96.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 72.3333
+  },
+  {
+   "name": "Szkoła Podstawowa Sióstr Zmartwychwstanek - Wejherowo",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 23.0
+    },
+    {
+     "creative": 9.0,
+     "common": 20.0
+    },
+    {
+     "creative": 7.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 58.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Muzyczna LAS ACADEMY - Sopot",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  },
+  {
+   "name": "Piątkowska Szkoła Społeczna - Poznań",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 73.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 23.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 99.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 19.0
+    },
+    {
+     "creative": 12.0,
+     "common": 21.0
+    },
+    {
+     "creative": 16.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 89.0
+  },
+  {
+   "name": "Gdyńska Szkoła Społeczna - Gdynia",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 6 - Rumia",
+   "entries": [
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 60.3333
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "12_hkGxJNSGxeHmHaHHAbXsZjD1Dx85gAco732E5X724",
+  "title": "P4G4 - Gdańsk - A - Podoba się pogoda?"
+ },
+ "problem": 4,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Stowarzyszenie INSTYTUT WSPANIAŁOŚCI - Gdańsk",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 109.6667
+  }
+ ]
+}

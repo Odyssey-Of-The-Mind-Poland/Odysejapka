@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1j1dlMiR5HeMq_PJAfCUvJ4-dOg_iWL7Jyxa5jzIKzfY",
+  "title": "P1G3 - Opole - A - Lekcja wymyślania"
+ },
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Zespół Szkół Elektrycznych - Opole",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 85.6667
+  }
+ ]
+}

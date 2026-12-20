@@ -1,0 +1,317 @@
+{
+ "source": {
+  "id": "1VHLj8zk0CMvYN2SQ0dzXLTX4eOv3TXAD8peGi6YGUVA",
+  "title": "P5G3 - Ndz - A2 - Podróż w czasie"
+ },
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "III Liceum Ogólnokształcące - Olsztyn",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 21.0
+    },
+    {
+     "creative": 7.0,
+     "common": 25.0
+    },
+    {
+     "creative": 15.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 76.0
+  },
+  {
+   "name": "Zespół Szkół nr 2 - Dzierżoniów",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 11.0
+    },
+    {
+     "creative": 1.0,
+     "common": 14.0
+    },
+    {
+     "creative": 6.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 29.6667
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 17.0
+    },
+    {
+     "creative": 13.0,
+     "common": 20.0
+    },
+    {
+     "creative": 18.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 95.6667
+  },
+  {
+   "name": "X Liceum Ogólnokształcące - Wrocław",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 69.6667
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 16.0
+    },
+    {
+     "creative": 12.0,
+     "common": 18.0
+    },
+    {
+     "creative": 25.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 98.0
+  },
+  {
+   "name": "Fundacja WYOBRAŹ SOBIE - Skawina",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 83.0
+  },
+  {
+   "name": "X Liceum Ogólnokształcące - Toruń",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 8.0
+    },
+    {
+     "creative": 10.0,
+     "common": 13.0
+    },
+    {
+     "creative": 19.0,
+     "common": 4.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Ognisko Pracy Pozaszkolnej - Starogard Gdański",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 68.3333
+  },
+  {
+   "name": "Zespół Szkół Ponadpodstawowych nr 3 - Łowicz",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 18.0
+    },
+    {
+     "creative": 2.0,
+     "common": 23.0
+    },
+    {
+     "creative": 14.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 55.6667
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Rumia",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 14.0
+    },
+    {
+     "creative": 12.0,
+     "common": 13.0
+    },
+    {
+     "creative": 11.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 70.3333
+  },
+  {
+   "name": "Towarzystwo Przyjaciół Szkoły BUDOWLANKA - Kościerzyna",
+   "entries": [
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 123.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 20.0
+    },
+    {
+     "creative": 10.0,
+     "common": 24.0
+    },
+    {
+     "creative": 10.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 79.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 13.0
+    },
+    {
+     "creative": 14.0,
+     "common": 19.0
+    },
+    {
+     "creative": 20.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 105.0
+  },
+  {
+   "name": "Zespół Szkół Ogólnokształcących - Augustów",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 115.0
+  },
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 13.0
+    },
+    {
+     "creative": 17.0,
+     "common": 14.0
+    },
+    {
+     "creative": 26.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 112.3333
+  },
+  {
+   "name": "LXIV Liceum Ogólnokształcące - Warszawa",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 19.0
+    },
+    {
+     "creative": 13.0,
+     "common": 16.0
+    },
+    {
+     "creative": 15.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 79.6667
+  },
+  {
+   "name": "II Liceum Ogólnokształcące - Tomaszów Mazowiecki",
+   "entries": [
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 27.0,
+     "common": 8.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 131.0
+  }
+ ]
+}

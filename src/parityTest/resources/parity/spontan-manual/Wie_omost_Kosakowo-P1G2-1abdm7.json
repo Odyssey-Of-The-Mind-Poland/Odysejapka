@@ -1,0 +1,268 @@
+{
+ "source": {
+  "id": "1abdm7ujfMK2fvy3yMbGjm2WqVOBhxqafwob95jlrT8A",
+  "title": "Wieżomost - Kosakowo",
+  "tab": "P1G2"
+ },
+ "name": "Wieżomost",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy podczas Części II most połączył blaty 2 stołów?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy na koniec Części II most utrzymał piłkę testową?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 9.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 28.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 72.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 71.6667
+  },
+  {
+   "name": "Niepubliczna Ogólnokształcąca Szkoła Muzyczna LAS ACADEMY - Sopot",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 9.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 30.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 4 - Kościerzyna",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 67.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 5.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 68.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. płk. Stanisława Dąbka - Sychowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 9.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Kosakowie - Kosakowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 9.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 30.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 8 - Gdynia",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 64.0
+    },
+    {
+     "field": "Czy podczas Części II most połączył blaty 2 stołów?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy na koniec Części II most utrzymał piłkę testową?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 77.6667
+  }
+ ]
+}

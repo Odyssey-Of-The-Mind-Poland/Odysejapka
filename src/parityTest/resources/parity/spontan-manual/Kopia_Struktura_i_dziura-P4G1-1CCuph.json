@@ -1,0 +1,733 @@
+{
+ "source": {
+  "id": "1CCuphigjQ5hqKwFJXANgDMypLsj5uZgeMszQs5cnsQE",
+  "title": "Kopia Struktura i dziura",
+  "tab": "P4G1"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 5.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę klocek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 10.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę płytę CD?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 15.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę maskotkę?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 20.0
+  },
+  {
+   "name": "Czy ekipa przełożyła przez dziurę piłkę?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 30.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  },
+  {
+   "name": "XXX",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę klocek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę płytę CD?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę maskotkę?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy ekipa przełożyła przez dziurę piłkę?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 0.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 0.0
+  }
+ ]
+}

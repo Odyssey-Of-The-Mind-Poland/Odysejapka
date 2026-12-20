@@ -1,0 +1,98 @@
+{
+ "source": {
+  "id": "1ibI76yBY4JJHTc88lCGnALhKKNEMtfELfwVo8Kd7kG8",
+  "title": "Pomysłowe połączenia - Łódź",
+  "tab": "P2G1"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 199 - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 7.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 58.6667
+  },
+  {
+   "name": "Centrum Edukacyjno-Językowe TERAZ TY - Aleksandrów Łódzki",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 53.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 9.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 69.3333
+  }
+ ]
+}

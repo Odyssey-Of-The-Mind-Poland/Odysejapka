@@ -1,0 +1,233 @@
+{
+ "source": {
+  "id": "1h957m6p2pKdu2X9Z8hgUlQKRMRkPNzGbS-zyxN_etLo",
+  "title": "P3G1 - Trzebnica - C - Co skrywa pokrywa?",
+  "tab": "Arkusz1"
+ },
+ "name": "Co skrywa pokrywa?",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 16.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 82.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 51 - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 107.3333
+  },
+  {
+   "name": "Stowarzyszenie BIAŁORUSKI ZWIĄZEK SOLIDARNOŚCI - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 96.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szewcach - Wisznia Mała",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 104.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 19.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 96.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 98.0
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "source": {
+  "id": "1BD36xtSxniQ4tgQYkhPwgXkUuHz8GEglqK41kwzOfjs",
+  "title": "P5G1 - Trzebnica - C - Ogród pełen niespodzianek"
+ },
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 79.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 3 - Trzebnica",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 103.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 2 - Oborniki Śląskie",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

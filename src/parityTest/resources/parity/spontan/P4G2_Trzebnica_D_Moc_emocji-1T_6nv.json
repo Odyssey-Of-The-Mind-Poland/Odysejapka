@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1T_6nvayAddzsxTZPN2PlI7csiXy4zt5iJdSdOXOxiWw",
+  "title": "P4G2 - Trzebnica - D - Moc emocji"
+ },
+ "problem": 4,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 92.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 99.0
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "1q4Erbyk2QzTgzMdjVR5RSqIgH8CVVRuxi2xmMZ_VcnA",
+  "title": "P1G1 - Warszawa - A - Szafa pełna niespodzianek"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 143 - Warszawa",
+   "entries": [
+    {
+     "creative": 10.0,
+     "common": 23.0
+    },
+    {
+     "creative": 15.0,
+     "common": 18.0
+    },
+    {
+     "creative": 9.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 78.3333
+  },
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 116.3333
+  },
+  {
+   "name": "Prywatna Szkoła Podstawowa im. Hypatii z Aleksandrii - Zalesie Górne",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 28.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 124.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 187 - Warszawa",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 65.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 11.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "source": {
+  "id": "1zWzNA3YVo6QoYDrXA44hoeSJJiKKWBSHsf6rza3exmE",
+  "title": "Historia o Zuchu i Złolu",
+  "tab": "P2G3"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "VERBAL_MANUAL",
+ "problem": 2,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [],
+ "teams": [
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 24.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 25.0,
+     "common": 3.0
+    },
+    {
+     "creative": 21.0,
+     "common": 7.0
+    },
+    {
+     "creative": 20.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 138.3333
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 21.0,
+     "common": 4.0
+    },
+    {
+     "creative": 15.0,
+     "common": 10.0
+    },
+    {
+     "creative": 12.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 105.6667
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 17.0,
+     "common": 7.0
+    },
+    {
+     "creative": 16.0,
+     "common": 8.0
+    },
+    {
+     "creative": 14.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 105.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa A] - Lublin",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 9.0,
+     "common": 19.0
+    },
+    {
+     "creative": 18.0,
+     "common": 10.0
+    },
+    {
+     "creative": 7.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 93.3333
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 17.0,
+     "common": 9.0
+    },
+    {
+     "creative": 16.0,
+     "common": 10.0
+    },
+    {
+     "creative": 10.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 104.6667
+  },
+  {
+   "name": "VIII Liceum Ogólnokształcące - Łódź",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 24.0,
+     "common": 4.0
+    },
+    {
+     "creative": 17.0,
+     "common": 11.0
+    },
+    {
+     "creative": 16.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 126.6667
+  },
+  {
+   "name": "Zespół Szkół Budowlano-Geodezyjnych - Białystok",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 5.0
+    },
+    {
+     "creative": 9.0,
+     "common": 10.0
+    },
+    {
+     "creative": 5.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 78.0
+  }
+ ]
+}

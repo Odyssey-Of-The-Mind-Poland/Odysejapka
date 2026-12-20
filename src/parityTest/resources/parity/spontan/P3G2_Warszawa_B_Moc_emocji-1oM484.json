@@ -1,0 +1,83 @@
+{
+ "source": {
+  "id": "1oM484U_H9HIG_kIACWIpAo57JxWfiwA827lIvefEFw8",
+  "title": "P3G2 - Warszawa - B - Moc emocji"
+ },
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła RADOSNA - Warszawa",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 107.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa INSPIRACJA - Warszawa",
+   "entries": [
+    {
+     "creative": 6.0,
+     "common": 29.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    }
+   ],
+   "legacyTotal": 47.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Bohaterskich Lotników Polskich - Wiązowna",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 52.3333
+  }
+ ]
+}

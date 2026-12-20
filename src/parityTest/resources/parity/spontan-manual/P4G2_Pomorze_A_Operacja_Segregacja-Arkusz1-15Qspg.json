@@ -1,0 +1,59 @@
+{
+ "source": {
+  "id": "15QspgfYtZ43bDbQtwWAOL5GGnoCgmw_CmgYrMwB9CMU",
+  "title": "P4G2 - Pomorze - A - Operacja Segregacja",
+  "tab": "Arkusz1"
+ },
+ "name": "Operacja segregacja",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba śmieci spoczywających w którymkolwiek koszu",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 6.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa w Pogórzu - Kosakowo",
+   "fields": [
+    {
+     "field": "Liczba śmieci spoczywających w którymkolwiek koszu",
+     "value": 24.0
+    },
+    {
+     "field": "Liczba koszy zawierających śmieci wyłącznie jednego rodzaju",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 91.3333
+  }
+ ]
+}

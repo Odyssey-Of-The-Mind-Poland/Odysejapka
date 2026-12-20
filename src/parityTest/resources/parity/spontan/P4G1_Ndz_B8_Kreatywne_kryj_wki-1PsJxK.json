@@ -1,0 +1,227 @@
+{
+ "source": {
+  "id": "1PsJxKZIq26u-OXa3cfpbmuiArKJPiYQcs722ZVDwgS0",
+  "title": "P4G1 - Ndz - B8 - Kreatywne kryjówki"
+ },
+ "problem": 4,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Salezjańska Szkoła Podstawowa im. św. Dominika Savio - Lubin",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 75.0
+  },
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 28.0
+    },
+    {
+     "creative": 2.0,
+     "common": 28.0
+    },
+    {
+     "creative": 6.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 43.3333
+  },
+  {
+   "name": "Stowarzyszenie BIAŁORUSKI ZWIĄZEK SOLIDARNOŚCI - Wrocław",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 55.0
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Łochowo",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 57.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa STIF - Grodzisk Mazowiecki",
+   "entries": [
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 357 - Warszawa",
+   "entries": [
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 0.0,
+     "common": 35.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    }
+   ],
+   "legacyTotal": 45.6667
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 68.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 32.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 57.6667
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa B] - Białystok",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [ekipa A] - Białystok",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 2.0,
+     "common": 33.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 64.3333
+  }
+ ]
+}

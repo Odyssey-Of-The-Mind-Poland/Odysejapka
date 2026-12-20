@@ -1,0 +1,774 @@
+{
+ "source": {
+  "id": "117zWW5ETQsSvlevUPjKnTXN4UjSh0MJeAcE6JnnXNuk",
+  "title": "Na obcej planecie",
+  "tab": "P3G1"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "VERBAL_MANUAL",
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [],
+ "teams": [
+  {
+   "name": "Zespół Szkolno-Przedszkolny nr 16 - Wrocław",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 12.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 77.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa im. Rady Europy - Lubin",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 9.0,
+     "common": 12.0
+    },
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 5.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Leśna Szkoła Podstawowa - Kielce",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 7.0
+    },
+    {
+     "creative": 7.0,
+     "common": 12.0
+    },
+    {
+     "creative": 8.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 77.0
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Wasilków",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 64.6667
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 10.0,
+     "common": 11.0
+    },
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 15.0,
+     "common": 6.0
+    }
+   ],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Szkoła Podstawowa im. św. Franciszka - Legnica",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 63.0
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 10.0,
+     "common": 11.0
+    },
+    {
+     "creative": 10.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 14.0,
+     "common": 7.0
+    },
+    {
+     "creative": 15.0,
+     "common": 6.0
+    },
+    {
+     "creative": 16.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 100.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa WOLNO MI - Gliwice",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 13.0,
+     "common": 3.0
+    },
+    {
+     "creative": 11.0,
+     "common": 5.0
+    },
+    {
+     "creative": 13.0,
+     "common": 3.0
+    }
+   ],
+   "legacyTotal": 86.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 2 S.T.O. - Warszawa",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 4.0,
+     "common": 17.0
+    },
+    {
+     "creative": 2.0,
+     "common": 19.0
+    },
+    {
+     "creative": 7.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 60.0
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 26.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 9.0,
+     "common": 12.0
+    },
+    {
+     "creative": 10.0,
+     "common": 11.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [Ekipa A] - Lublin",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 58.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 S.T.O. - Kraków",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 5.0,
+     "common": 16.0
+    },
+    {
+     "creative": 10.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Szkoła Podstawowa z Oddziałami Mistrzostwa Sportowego - Opoczno",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 5.0,
+     "common": 16.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 69.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Białystok",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 11.0
+    },
+    {
+     "creative": 11.0,
+     "common": 8.0
+    },
+    {
+     "creative": 9.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 71.0
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 6.0,
+     "common": 12.0
+    },
+    {
+     "creative": 5.0,
+     "common": 13.0
+    },
+    {
+     "creative": 5.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 55.6667
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 7.0,
+     "common": 6.0
+    },
+    {
+     "creative": 5.0,
+     "common": 8.0
+    },
+    {
+     "creative": 4.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 52.0
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa 4 PORY ROKU - Ciele",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 0.0,
+     "common": 21.0
+    },
+    {
+     "creative": 1.0,
+     "common": 20.0
+    },
+    {
+     "creative": 1.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 38.6667
+  },
+  {
+   "name": "Zespół Szkół S.T.O. - Słupsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 14.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 7.0,
+     "common": 14.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    }
+   ],
+   "legacyTotal": 68.0
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 8.0,
+     "common": 13.0
+    },
+    {
+     "creative": 11.0,
+     "common": 10.0
+    },
+    {
+     "creative": 7.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 76.6667
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa TUTORI - Poznań",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 21.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 9.0
+    },
+    {
+     "creative": 9.0,
+     "common": 12.0
+    },
+    {
+     "creative": 10.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. 11 Listopada - Ruś",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 5.0,
+     "common": 16.0
+    },
+    {
+     "creative": 6.0,
+     "common": 15.0
+    },
+    {
+     "creative": 3.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 54.0
+  }
+ ]
+}

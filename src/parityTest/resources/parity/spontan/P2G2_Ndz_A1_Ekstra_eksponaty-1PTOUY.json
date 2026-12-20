@@ -1,0 +1,245 @@
+{
+ "source": {
+  "id": "1PTOUYapgBUeSCd1TmRMjGv079XrIc4HAHXbFZ2y_3u4",
+  "title": "P2G2 - Ndz - A1 - Ekstra eksponaty"
+ },
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Pierwsza Społeczna Szkoła Podstawowa - Gdynia",
+   "entries": [
+    {
+     "creative": 20.0,
+     "common": 15.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 117.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Stowarzyszenie ISKIERKI WYOBRAŹNI - Warszawa",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 11.0
+    },
+    {
+     "creative": 13.0,
+     "common": 17.0
+    },
+    {
+     "creative": 14.0,
+     "common": 16.0
+    }
+   ],
+   "legacyTotal": 91.3333
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa PIĄTKA - Olsztyn",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 11.0
+    },
+    {
+     "creative": 22.0,
+     "common": 7.0
+    },
+    {
+     "creative": 21.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 110.3333
+  },
+  {
+   "name": "Szkoła Podstawowa GEDANENSIS - Gdańsk",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 11.0
+    },
+    {
+     "creative": 20.0,
+     "common": 10.0
+    },
+    {
+     "creative": 16.0,
+     "common": 14.0
+    }
+   ],
+   "legacyTotal": 103.3333
+  },
+  {
+   "name": "Szkoła Podstawowa im. Jana Pawła II - Łochowo",
+   "entries": [
+    {
+     "creative": 16.0,
+     "common": 11.0
+    },
+    {
+     "creative": 20.0,
+     "common": 7.0
+    },
+    {
+     "creative": 18.0,
+     "common": 9.0
+    }
+   ],
+   "legacyTotal": 99.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 117.6667
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 117.6667
+  },
+  {
+   "name": "Szkoła Podstawowa nr 1 - Rumia",
+   "entries": [
+    {
+     "creative": 15.0,
+     "common": 3.0
+    },
+    {
+     "creative": 13.0,
+     "common": 5.0
+    },
+    {
+     "creative": 12.0,
+     "common": 6.0
+    }
+   ],
+   "legacyTotal": 71.3333
+  },
+  {
+   "name": "Sopockie Szkoły Autonomiczne - Sopot",
+   "entries": [
+    {
+     "creative": 3.0,
+     "common": 24.0
+    },
+    {
+     "creative": 15.0,
+     "common": 12.0
+    },
+    {
+     "creative": 4.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 56.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SKRZYDŁA [ekipa A] - Lublin",
+   "entries": [
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  }
+ ]
+}

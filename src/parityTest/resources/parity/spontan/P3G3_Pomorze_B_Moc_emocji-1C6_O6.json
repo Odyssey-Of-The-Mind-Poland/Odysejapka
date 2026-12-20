@@ -1,0 +1,83 @@
+{
+ "source": {
+  "id": "1C6_O63FBgvfOlzkNcSIe3QkdAgF2KFW9KL_3bgqj5jI",
+  "title": "P3G3 - Pomorze - B - Moc emocji"
+ },
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Kartuskie Centrum Kultury - Kartuzy",
+   "entries": [
+    {
+     "creative": 5.0,
+     "common": 30.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 6.0,
+     "common": 29.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Zespół Szkół Zawodowych i Ogólnokształcących - Kartuzy",
+   "entries": [
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    }
+   ],
+   "legacyTotal": 69.6667
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Bytów",
+   "entries": [
+    {
+     "creative": 1.0,
+     "common": 34.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 5.0,
+     "common": 30.0
+    }
+   ],
+   "legacyTotal": 61.6667
+  },
+  {
+   "name": "Towarzystwo Przyjaciół Szkoły BUDOWLANKA - Kościerzyna",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    }
+   ],
+   "legacyTotal": 77.6667
+  }
+ ]
+}

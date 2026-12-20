@@ -1,0 +1,118 @@
+{
+ "source": {
+  "id": "1jbtllIlEfWEnSqy8SMUvRSvlTjMr-rzo2RaqYIQmUq8",
+  "title": "P4G3 - Gdańsk - A - Jak brzmią kolory?",
+  "tab": "Arkusz1"
+ },
+ "name": "Jak brzmią kolory?",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 75.0
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 72.0
+  }
+ ]
+}

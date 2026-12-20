@@ -1,0 +1,235 @@
+{
+ "source": {
+  "id": "1FnCJ97qKfvb-RvvZukAuookVpkTSg2xQJrxJP15YeS0",
+  "title": "Wieża trzyma poziom - Kosakowo",
+  "tab": "P4G3"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 5.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 50.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 60.3333
+  },
+  {
+   "name": "Ośrodek Szkolno-Wychowawczy nr 2 [EKIPA A] - Wejherowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 48.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 0.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 3.0,
+     "teamwork": 3.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 40.3333
+  },
+  {
+   "name": "Ośrodek Szkolno-Wychowawczy nr 2 [EKIPA B] - Wejherowo",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 34.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 10.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 4.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 5.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 48.6667
+  },
+  {
+   "name": "Zespół Szkół Ekonomiczno-Usługowych - Bytów",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 55.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Bytów",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 55.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 69.6667
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 38.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 7.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 69.6667
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "source": {
+  "id": "1AXpZ96c1Pfhq3PGXXfBdbNYUvP3m2I2DcY381mKAJ0U",
+  "title": "P5G2 - Gdańsk - C - Żywioł w działaniu"
+ },
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 19.0,
+     "common": 16.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    }
+   ],
+   "legacyTotal": 104.3333
+  },
+  {
+   "name": "Szkoła Podstawowa nr 89 - Gdańsk",
+   "entries": [
+    {
+     "creative": 29.0,
+     "common": 6.0
+    },
+    {
+     "creative": 34.0,
+     "common": 1.0
+    },
+    {
+     "creative": 30.0,
+     "common": 5.0
+    }
+   ],
+   "legacyTotal": 159.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "entries": [
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 34.0,
+     "common": 1.0
+    },
+    {
+     "creative": 22.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 141.6667
+  },
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 8 - Starogard Gdański",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 14.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 99.0
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 112.3333
+  }
+ ]
+}

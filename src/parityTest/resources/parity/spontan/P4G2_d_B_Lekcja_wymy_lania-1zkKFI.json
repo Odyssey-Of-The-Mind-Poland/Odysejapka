@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1zkKFIQK2EGpFW_yKoJyvfeiX_CDbr8A4DYhio12hPoY",
+  "title": "P4G2 - Łódź - B - Lekcja wymyślania"
+ },
+ "problem": 4,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 1 S.T.O. - Łódź",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 23.0
+    },
+    {
+     "creative": 9.0,
+     "common": 26.0
+    },
+    {
+     "creative": 25.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 96.3333
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "source": {
+  "id": "1pcIPKhMG-VrqTnSGm1VGnmKX6WLJMHhohGbVeyxXQzU",
+  "title": "Pomysłowe połączenia - Kosakowo",
+  "tab": "P3G4"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 4,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Ognisko Pracy Pozaszkolnej - Starogard Gdański",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 5.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 49.6667
+  }
+ ]
+}

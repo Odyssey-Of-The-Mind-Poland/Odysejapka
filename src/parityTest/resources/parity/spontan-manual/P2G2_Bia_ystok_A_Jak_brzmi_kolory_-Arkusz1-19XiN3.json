@@ -1,0 +1,81 @@
+{
+ "source": {
+  "id": "19XiN3Wg4uuqHrymtpfQm5B691hon8F9uDvhuFyHPEIY",
+  "title": "P2G2 - Białystok - A - Jak brzmią kolory?",
+  "tab": "Arkusz1"
+ },
+ "name": "Jak brzmią kolory?",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Białostockie Towarzystwo Oświatowe [Ekipa A] - Białystok",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 7.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 69.0
+  }
+ ]
+}

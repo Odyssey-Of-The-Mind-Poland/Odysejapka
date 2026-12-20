@@ -1,0 +1,98 @@
+{
+ "source": {
+  "id": "139-Zg_Lvl14XZxABCGNuUQJgiLnsNtgqI-5soxM-PLw",
+  "title": "Pomysłowe połączenia - Opole",
+  "tab": "P5G2"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Publiczna Szkoła Podstawowa nr 1 - Opole",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 6.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 47.0
+  },
+  {
+   "name": "Zespół Szkół Ogólnokształcących S.T.O. - Kluczbork",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 41.0
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny TAK - Opole",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 4.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 45.0
+  }
+ ]
+}

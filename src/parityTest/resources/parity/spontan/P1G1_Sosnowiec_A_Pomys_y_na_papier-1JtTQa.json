@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1JtTQaXs58WdK_Xrw6A9aovzDWKmuivcsocKbSZthpOE",
+  "title": "P1G1 - Sosnowiec - A - Pomysły na papier"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Społeczna Szkoła Podstawowa NASZA DOBRA SZKOŁA - Katowice",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    }
+   ],
+   "legacyTotal": 81.6667
+  },
+  {
+   "name": "Zespół Szkół FILOMATA - Gliwice",
+   "entries": [
+    {
+     "creative": 13.0,
+     "common": 22.0
+    },
+    {
+     "creative": 15.0,
+     "common": 20.0
+    },
+    {
+     "creative": 12.0,
+     "common": 23.0
+    }
+   ],
+   "legacyTotal": 88.3333
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1UdB0HrGa1Unrz36sMi2ISMXdRXm2nERlLpWuYP82ZSY",
+  "title": "P5G4 - Ndz - B8 - Sztuka porównywania"
+ },
+ "problem": 5,
+ "age": 4,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Uniwersytet Śląski - Katowice",
+   "entries": [
+    {
+     "creative": 7.0,
+     "common": 28.0
+    },
+    {
+     "creative": 4.0,
+     "common": 31.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 80.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 8.0,
+     "common": 27.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  }
+ ]
+}

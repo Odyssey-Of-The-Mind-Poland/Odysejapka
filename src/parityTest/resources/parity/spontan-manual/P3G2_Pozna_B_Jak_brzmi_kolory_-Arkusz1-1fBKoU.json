@@ -1,0 +1,192 @@
+{
+ "source": {
+  "id": "1fBKoUho_p2ShKuXS7SP_295-O9FNhTBGSsmLTaZGTYE",
+  "title": "P3G2 - Poznań - B - Jak brzmią kolory?",
+  "tab": "Arkusz1"
+ },
+ "name": "Jak brzmią kolory?",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa SPOŁECZNA DWÓJKA S.T.O. - Poznań",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 6.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 65.3333
+  },
+  {
+   "name": "Zespół Szkolno-Przedszkolny w Napachaniu - Rokietnica",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 70.0
+  },
+  {
+   "name": "Stowarzyszenie EDUKATYWA - Poznań",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 5.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 70.3333
+  },
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "fields": [
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 1 punkt",
+     "value": 9.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 2 punkty",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 3 punkty",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba poprawnie pokolorowanych pól za 5 punktów",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 70.3333
+  }
+ ]
+}

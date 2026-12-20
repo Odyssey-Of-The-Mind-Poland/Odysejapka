@@ -1,0 +1,133 @@
+{
+ "source": {
+  "id": "1F5bfMgie0Jz1a-paYrYcE7QMmNJ8OOgsOp2m4NZjPLw",
+  "title": "Domino struktur",
+  "tab": "P5G4"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 4,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "IF(v=0,0,IF(v=1,5,15))",
+   "trueValue": 0.0
+  },
+  {
+   "name": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "IF(v=0,0,IF(v=1,10,30))",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #1 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*1",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #2 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Wysokość struktury #3 (w cm)",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*3",
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Akademickie Centrum Kultury UG ALTERNATOR - Gdańsk",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 1.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 11.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 20.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 75.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 19.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 18.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 123.3333
+  },
+  {
+   "name": "Uniwersytet Śląski - Katowice",
+   "fields": [
+    {
+     "field": "W wyniku uderzenia w nią struktury #1 – struktura #2",
+     "value": 0.0
+    },
+    {
+     "field": "W wyniku uderzenia w nią struktury #2 – struktura #3",
+     "value": 0.0
+    },
+    {
+     "field": "Wysokość struktury #1 (w cm)",
+     "value": 29.0
+    },
+    {
+     "field": "Wysokość struktury #2 (w cm)",
+     "value": 31.0
+    },
+    {
+     "field": "Wysokość struktury #3 (w cm)",
+     "value": 120.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 17.0
+    },
+    {
+     "creativity": 11.0,
+     "teamwork": 16.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 19.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 178.6667
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "source": {
+  "id": "1rrmbAa4NHHWY6aGoG3q43WV-dr12qoqdH7yTGsk51t4",
+  "title": "Wieża do podziału - Warszawa",
+  "tab": "P5G1"
+ },
+ "name": "Wieża do podziału",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 1,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość maksi-wieży [w cm]",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 7.0
+  },
+  {
+   "name": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 15.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczna Polsko-Brytyjska Szkoła BIG BEN - Lubiczów",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 51.5
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 7.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 77.6667
+  },
+  {
+   "name": "Szkoła Stowarzyszenia Kultury i Edukacji - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 9.5
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 42.3333
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Warszawa",
+   "fields": [
+    {
+     "field": "Wysokość maksi-wieży [w cm]",
+     "value": 49.0
+    },
+    {
+     "field": "Czy mini-wieża wyższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy mini-wieża niższa jest wyższa niż ołówek?",
+     "value": 1.0
+    },
+    {
+     "field": "Czy różnica między wysokościami mini-wież jest mniejsza niż długość ołówka pomiarowego?",
+     "value": 1.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 80.3333
+  }
+ ]
+}

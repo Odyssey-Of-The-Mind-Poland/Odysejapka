@@ -1,0 +1,70 @@
+{
+ "source": {
+  "id": "1RmxqskN2luNAX0RAUmnD-KwGQYGpZqcpJ13CaqspQZg",
+  "title": "Wieża trzyma poziom - Poznań",
+  "tab": "P5G3"
+ },
+ "name": "Wieża trzyma poziom",
+ "type": "MANUAL",
+ "problem": 5,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość wieży w cm",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*2",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy na szczycie wieży spoczywa podkładka?",
+   "fieldType": "BOOLEAN",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 5.0
+  },
+  {
+   "name": "Premia za odważnik utrzymany na podkładce",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa nr 83 ŁEJERY - Poznań",
+   "fields": [
+    {
+     "field": "Wysokość wieży w cm",
+     "value": 48.0
+    },
+    {
+     "field": "Czy na szczycie wieży spoczywa podkładka?",
+     "value": 1.0
+    },
+    {
+     "field": "Premia za odważnik utrzymany na podkładce",
+     "value": 25.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 6.0,
+     "teamwork": 8.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 4.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 77.0
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "source": {
+  "id": "1ibI76yBY4JJHTc88lCGnALhKKNEMtfELfwVo8Kd7kG8",
+  "title": "Pomysłowe połączenia - Łódź",
+  "tab": "P2G2"
+ },
+ "name": "Pomysłowe połączenia",
+ "type": "MANUAL",
+ "problem": 2,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba połączeń",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Fundacji PRZYSZŁOŚĆ DLA EDUKACJI - Łódź",
+   "fields": [
+    {
+     "field": "Liczba połączeń",
+     "value": 3.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 7.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 13.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 35.3333
+  }
+ ]
+}

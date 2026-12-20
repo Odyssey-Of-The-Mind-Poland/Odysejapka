@@ -1,0 +1,29 @@
+{
+ "source": {
+  "id": "1FwWx8rchMdcDaJLQe7mO4f8n3Peup0m7TivROTIBOxg",
+  "title": "P5G2 - Trzebnica - C - Ogród pełen niespodzianek"
+ },
+ "problem": 5,
+ "age": 2,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Wrocław",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 24.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    },
+    {
+     "creative": 7.0,
+     "common": 28.0
+    }
+   ],
+   "legacyTotal": 83.0
+  }
+ ]
+}

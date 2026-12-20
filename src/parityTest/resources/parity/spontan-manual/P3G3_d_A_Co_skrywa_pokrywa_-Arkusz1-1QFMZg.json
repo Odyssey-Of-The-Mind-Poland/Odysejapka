@@ -1,0 +1,88 @@
+{
+ "source": {
+  "id": "1QFMZg-c8n3LEfXAk4q3SngxACIxcYgqCmpVyXb-JAoE",
+  "title": "P3G3 - Łódź - A - Co skrywa pokrywa?",
+  "tab": "Arkusz1"
+ },
+ "name": "Co skrywa pokrywa?",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Niepubliczne Liceum Ogólnokształcące PRACOWNIA - Łódź",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 15.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 104.0
+  },
+  {
+   "name": "II Liceum Ogólnokształcące - Tomaszów Mazowiecki",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 11.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 8.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 102.0
+  }
+ ]
+}

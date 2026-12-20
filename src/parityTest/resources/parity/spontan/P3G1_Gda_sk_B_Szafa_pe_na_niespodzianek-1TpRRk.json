@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "1TpRRkVeitFYBpiHhwgX0jaG3ywi_0spMiMw2mOavXYk",
+  "title": "P3G1 - Gdańsk - B - Szafa pełna niespodzianek"
+ },
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa SOKRATES - Gdańsk",
+   "entries": [
+    {
+     "creative": 25.0,
+     "common": 10.0
+    },
+    {
+     "creative": 26.0,
+     "common": 9.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 125.6667
+  },
+  {
+   "name": "Szkoła Podstawowa w Pręgowie - Kolbudy",
+   "entries": [
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 18.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 121.6667
+  },
+  {
+   "name": "Podstawowa Szkoła GEDANENSIS - Gdańsk",
+   "entries": [
+    {
+     "creative": 21.0,
+     "common": 14.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    },
+    {
+     "creative": 13.0,
+     "common": 22.0
+    }
+   ],
+   "legacyTotal": 111.0
+  }
+ ]
+}

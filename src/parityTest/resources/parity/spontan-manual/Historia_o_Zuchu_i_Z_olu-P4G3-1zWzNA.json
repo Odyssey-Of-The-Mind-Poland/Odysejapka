@@ -1,0 +1,312 @@
+{
+ "source": {
+  "id": "1zWzNA3YVo6QoYDrXA44hoeSJJiKKWBSHsf6rza3exmE",
+  "title": "Historia o Zuchu i Złolu",
+  "tab": "P4G3"
+ },
+ "name": "FINAŁ OGÓLNOPOLSKI 2026",
+ "type": "VERBAL_MANUAL",
+ "problem": 4,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [],
+ "teams": [
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 19.0,
+     "common": 9.0
+    },
+    {
+     "creative": 19.0,
+     "common": 9.0
+    },
+    {
+     "creative": 11.0,
+     "common": 17.0
+    }
+   ],
+   "legacyTotal": 111.0
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 19.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 21.0,
+     "common": 6.0
+    },
+    {
+     "creative": 18.0,
+     "common": 9.0
+    },
+    {
+     "creative": 17.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 124.0
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 19.0,
+     "common": 9.0
+    },
+    {
+     "creative": 10.0,
+     "common": 18.0
+    },
+    {
+     "creative": 4.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 89.6667
+  },
+  {
+   "name": "Stowarzyszenie DASIE - Kraków",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 25.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 18.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 12.0,
+     "common": 11.0
+    },
+    {
+     "creative": 15.0,
+     "common": 8.0
+    },
+    {
+     "creative": 10.0,
+     "common": 13.0
+    }
+   ],
+   "legacyTotal": 94.3333
+  },
+  {
+   "name": "Ośrodek Szkolno-Wychowawczy nr 2 - Wejherowo",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 5.0,
+     "common": 6.0
+    },
+    {
+     "creative": 5.0,
+     "common": 6.0
+    },
+    {
+     "creative": 3.0,
+     "common": 8.0
+    }
+   ],
+   "legacyTotal": 38.6667
+  },
+  {
+   "name": "Zespół Szkół Elektrycznych - Opole",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 17.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 16.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 11.0,
+     "common": 17.0
+    },
+    {
+     "creative": 9.0,
+     "common": 19.0
+    },
+    {
+     "creative": 4.0,
+     "common": 24.0
+    }
+   ],
+   "legacyTotal": 78.3333
+  },
+  {
+   "name": "Zespół Szkół Społecznych - Kłodzko",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 26.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 24.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 16.0,
+     "common": 7.0
+    },
+    {
+     "creative": 12.0,
+     "common": 11.0
+    },
+    {
+     "creative": 16.0,
+     "common": 7.0
+    }
+   ],
+   "legacyTotal": 106.0
+  },
+  {
+   "name": "I Liceum Ogólnokształcące - Bytów",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 20.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 22.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 18.0,
+     "common": 8.0
+    },
+    {
+     "creative": 12.0,
+     "common": 14.0
+    },
+    {
+     "creative": 16.0,
+     "common": 10.0
+    }
+   ],
+   "legacyTotal": 109.0
+  },
+  {
+   "name": "V Liceum Ogólnokształcące - Gdańsk",
+   "fields": [],
+   "judges": [
+    {
+     "creativity": 28.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    },
+    {
+     "creativity": 23.0,
+     "teamwork": 0.0
+    }
+   ],
+   "verbal": [
+    {
+     "creative": 20.0,
+     "common": 8.0
+    },
+    {
+     "creative": 17.0,
+     "common": 11.0
+    },
+    {
+     "creative": 8.0,
+     "common": 20.0
+    }
+   ],
+   "legacyTotal": 112.6667
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "source": {
+  "id": "1s5kwSheKtka82Z5_zGChWFNoven_Lg5-fwoVVAm_LuM",
+  "title": "P3G2 - Łódź - A - Co skrywa pokrywa?",
+  "tab": "Arkusz1"
+ },
+ "name": "Co skrywa pokrywa?",
+ "type": "MANUAL",
+ "problem": 3,
+ "age": 2,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 4.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa Towarzystwa Oświatowego EDUKACJA - Łódź",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 12.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.0
+  },
+  {
+   "name": "Szkoła Podstawowa w Szczawinie - Smardzew",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 101.6667
+  },
+  {
+   "name": "Szkoła Podstawowa Łódzkiego Stowarzyszenia Oświatowego - Łódź",
+   "fields": [
+    {
+     "field": "Liczba przedmiotów punktowanych całkowicie skrywanych przez pokrywę",
+     "value": 20.0
+    },
+    {
+     "field": "Liczba przedmiotów punktowanych częściowo skrywanych przez pokrywę",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 9.0,
+     "teamwork": 9.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 98.3333
+  }
+ ]
+}

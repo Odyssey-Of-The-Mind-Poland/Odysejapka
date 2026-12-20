@@ -1,0 +1,47 @@
+{
+ "source": {
+  "id": "1T-hvtilMAMCMZkX2fuT2SrxNbymeo0CfteGgf5fQOuw",
+  "title": "P3G1 - Poznań - B - Ogród pełen niespodzianek"
+ },
+ "problem": 3,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Niepubliczna Szkoła Podstawowa BONUM FUTURUM - Tulce",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 23.0,
+     "common": 12.0
+    }
+   ],
+   "legacyTotal": 101.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 17.0,
+     "common": 18.0
+    },
+    {
+     "creative": 10.0,
+     "common": 25.0
+    },
+    {
+     "creative": 17.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 93.6667
+  }
+ ]
+}

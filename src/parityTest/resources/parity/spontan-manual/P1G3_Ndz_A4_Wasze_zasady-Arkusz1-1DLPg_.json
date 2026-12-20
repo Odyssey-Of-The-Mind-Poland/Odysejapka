@@ -1,0 +1,359 @@
+{
+ "source": {
+  "id": "1DLPg_0-XJMBzEGLdkCp9hf2k8esfKpHd5ORloCY9kGE",
+  "title": "P1G3 - Ndz - A4 - Wasze zasady",
+  "tab": "Arkusz1"
+ },
+ "name": "Wasze zasady",
+ "type": "MANUAL",
+ "problem": 1,
+ "age": 3,
+ "judgeCount": 3,
+ "fields": [
+  {
+   "name": "Wysokość struktury w centymetrach",
+   "fieldType": "EXPRESSION",
+   "multiplier": 1.0,
+   "expression": "FLOOR(v/3)*1",
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 2.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek golfowych utrzymywanych przez strukturę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 3.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 5.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  },
+  {
+   "name": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+   "fieldType": "MULTIPLIER",
+   "multiplier": 1.0,
+   "expression": null,
+   "trueValue": 0.0
+  }
+ ],
+ "teams": [
+  {
+   "name": "I Liceum Ogólnokształcące - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 40.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 3.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 0.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 4.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 10.0,
+     "teamwork": 11.0
+    },
+    {
+     "creativity": 6.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 105.0
+  },
+  {
+   "name": "Lubelska Szkoła Realna - Lublin",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 19.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 4.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 0.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 8.0,
+     "teamwork": 12.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 88.3333
+  },
+  {
+   "name": "Zespół Szkół Elektronicznych i Informatycznych - Sosnowiec",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 61.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 3.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 10.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 10.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 131.3333
+  },
+  {
+   "name": "Ośrodek Twórczej Psychoedukacji DAMB - Gdańsk",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 64.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 3.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 14.0
+    },
+    {
+     "creativity": 13.0,
+     "teamwork": 13.0
+    },
+    {
+     "creativity": 12.0,
+     "teamwork": 15.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 137.0
+  },
+  {
+   "name": "Stowarzyszenie PO PROSTU - Słubice",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 40.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 0.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 1.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 0.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 0.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 14.0,
+     "teamwork": 9.0
+    },
+    {
+     "creativity": 3.0,
+     "teamwork": 6.0
+    },
+    {
+     "creativity": 5.0,
+     "teamwork": 11.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 62.0
+  },
+  {
+   "name": "I Publiczne Liceum Ogólnokształcące - Opole",
+   "fields": [
+    {
+     "field": "Wysokość struktury w centymetrach",
+     "value": 43.0
+    },
+    {
+     "field": "Liczba piłek pingpongowych utrzymywanych przez strukturę",
+     "value": 7.0
+    },
+    {
+     "field": "Liczba piłek golfowych utrzymywanych przez strukturę",
+     "value": 5.0
+    },
+    {
+     "field": "Liczba piłek tenisowych utrzymywanych przez strukturę",
+     "value": 3.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 1-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 2-ej wybranej zasady?",
+     "value": 15.0
+    },
+    {
+     "field": "Czy drużyna dotrzymała 3-ej wybranej zasady?",
+     "value": 15.0
+    }
+   ],
+   "judges": [
+    {
+     "creativity": 15.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 15.0
+    },
+    {
+     "creativity": 15.0,
+     "teamwork": 14.0
+    }
+   ],
+   "verbal": [],
+   "legacyTotal": 132.6667
+  }
+ ]
+}

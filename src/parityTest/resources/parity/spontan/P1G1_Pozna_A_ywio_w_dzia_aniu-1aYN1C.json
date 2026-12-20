@@ -1,0 +1,65 @@
+{
+ "source": {
+  "id": "1aYN1Coi5N3Zfw2kXSG2nfgBwgTkTCPZFjfh2QEG-v0o",
+  "title": "P1G1 - Poznań - A - Żywioł w działaniu"
+ },
+ "problem": 1,
+ "age": 1,
+ "judgeCount": 3,
+ "teams": [
+  {
+   "name": "Szkoła Podstawowa DA VINCI - Poznań",
+   "entries": [
+    {
+     "creative": 11.0,
+     "common": 22.0
+    },
+    {
+     "creative": 21.0,
+     "common": 12.0
+    },
+    {
+     "creative": 15.0,
+     "common": 18.0
+    }
+   ],
+   "legacyTotal": 95.6667
+  },
+  {
+   "name": "Autorska Szkoła Podstawowa NAVIGO - Poznań",
+   "entries": [
+    {
+     "creative": 14.0,
+     "common": 21.0
+    },
+    {
+     "creative": 24.0,
+     "common": 11.0
+    },
+    {
+     "creative": 16.0,
+     "common": 19.0
+    }
+   ],
+   "legacyTotal": 107.0
+  },
+  {
+   "name": "Społeczna Szkoła Podstawowa nr 3 DĘBINKA - Poznań",
+   "entries": [
+    {
+     "creative": 12.0,
+     "common": 20.0
+    },
+    {
+     "creative": 19.0,
+     "common": 13.0
+    },
+    {
+     "creative": 11.0,
+     "common": 21.0
+    }
+   ],
+   "legacyTotal": 88.0
+  }
+ ]
+}
