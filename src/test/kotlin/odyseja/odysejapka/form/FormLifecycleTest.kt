@@ -231,7 +231,7 @@ class FormLifecycleTest : FormTestBase() {
             penalty("Spóźnienie", 2, comment = "Spóźnili się")
         }
 
-        val summaries = teamSheetService.summaries(listOf(first.performanceId, second.performanceId, untouched.performanceId))
+        val summaries = summaries(listOf(first.performanceId, second.performanceId, untouched.performanceId))
 
         assertThat(summaries.getValue(second.performanceId).scores!!.total)
             .isEqualTo(summaries.getValue(first.performanceId).scores!!.total - 2.0)

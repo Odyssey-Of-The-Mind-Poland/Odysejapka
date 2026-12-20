@@ -1,6 +1,7 @@
 package odyseja.odysejapka.form
 
 import odyseja.odysejapka.OdysejaDsl
+import odyseja.odysejapka.dashboard.TeamsFormController
 import odyseja.odysejapka.city.CityEntity
 import odyseja.odysejapka.city.KonkursLevel
 import odyseja.odysejapka.form.definition.JudgeCount
@@ -8,25 +9,35 @@ import odyseja.odysejapka.competitor.GroupJudgeCount
 import odyseja.odysejapka.competitor.SetJudgeCountsRequest
 import odyseja.odysejapka.spontan.GroupId
 import odyseja.odysejapka.form.definition.ProblemForm
+import odyseja.odysejapka.form.sheet.SheetScores
 import odyseja.odysejapka.form.sheet.SheetSummary
 import odyseja.odysejapka.form.sheet.TeamSheet
-import odyseja.odysejapka.form.sheet.TeamSheetService
 import odyseja.odysejapka.form.sheet.TeamSheetView
 import odyseja.odysejapka.form.submission.FormState
-import odyseja.odysejapka.form.submission.TeamResultEntity
-import odyseja.odysejapka.form.submission.TeamResultService
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.security.test.context.support.WithMockUser
+import org.junit.jupiter.api.BeforeEach
 import java.util.concurrent.atomic.AtomicInteger
 
 @WithMockUser(username = "testuser", roles = ["ADMINISTRATOR"])
 abstract class FormTestBase : OdysejaDsl() {
 
-    @Autowired
-    lateinit var teamResultService: TeamResultService
+    lateinit var teamsClient: TeamsFormController
 
-    @Autowired
-    lateinit var teamSheetService: TeamSheetService
+    @BeforeEach
+    fun setUpTeamsClient() {
+        teamsClient = controllerClientFactory.create(TeamsFormController::class.java)
+    }
+
+    /** Summaries of [performanceIds] as the dashboard teams list returns them. */
+    fun summaries(performanceIds: List<Int>): Map<Int, SheetSummary> =
+        teamsClient.getTeams(null).flatMap { it.performances }
+            .filter { it.id in performanceIds }
+            .associate { p ->
+                p.id to SheetSummary(
+                    scores = p.rawDt?.let { SheetScores(it, p.rawStyle!!, p.rawPenalty!!, p.rawWeight) },
+                    state = FormState.valueOf(p.formState),
+                )
+            }
 
     fun defineForm(problem: Int = PROBLEM_ID, block: FormDefinitionBuilder.() -> Unit): ProblemForm {
         formClient.setFormData(problem, formDefinition(block))
@@ -68,11 +79,9 @@ abstract class FormTestBase : OdysejaDsl() {
 
         fun toggleRanatra(): Boolean = formClient.toggleRanatra(performanceId, null).getValue("ranatra")
 
-        /** What is persisted for this performance. */
-        fun stored(): TeamResultEntity = teamResultService.getTeamResult(performanceId)
 
         /** Scores and state as the dashboard and the results (RAK) see them. */
-        fun summary(): SheetSummary = teamSheetService.summaries(listOf(performanceId)).getValue(performanceId)
+        fun summary(): SheetSummary = summaries(listOf(performanceId)).getValue(performanceId)
 
         val state: FormState get() = view().state
 

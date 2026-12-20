@@ -40,7 +40,7 @@ class PerformanceTimeMigrationTest : FormTestBase() {
 
         dataSource.runChangeSet("026-performance-time-columns.xml", "026-team-results-performance-time-columns")
 
-        val expected = minutes?.let { PerformanceTime(it, seconds!!) }
-        assertThat(team.stored().performanceTime).isEqualTo(expected)
+        val expected = minutes?.let { PerformanceTime(it, seconds!!) } ?: PerformanceTime.ZERO
+        assertThat(team.sheet().performanceTime).isEqualTo(expected)
     }
 }

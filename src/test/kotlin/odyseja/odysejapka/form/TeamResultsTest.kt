@@ -105,7 +105,6 @@ class TeamResultsTest : FormTestBase() {
 
         assertThat(team.sheet().performanceAt).isEqualTo("12:30")
         assertThat(team.sheet().performanceTime).isEqualTo(PerformanceTime(7, 45))
-        assertThat(team.stored().performanceTime).isEqualTo(PerformanceTime(7, 45))
     }
 
     @Test
