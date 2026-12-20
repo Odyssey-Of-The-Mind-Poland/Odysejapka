@@ -74,11 +74,5 @@
                 </span>
             </div>
         {/each}
-        <div class="flex flex-col gap-0.5">
-            <span class="text-[10px] uppercase tracking-wide text-muted-foreground">Suma</span>
-            <span class="font-mono text-sm font-semibold tabular-nums">
-                {#if team.rawTotal != null}{team.rawTotal.toFixed(2)}{:else}<span class="text-muted-foreground">—</span>{/if}
-            </span>
-        </div>
     </div>
 </a>

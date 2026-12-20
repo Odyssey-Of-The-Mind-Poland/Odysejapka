@@ -296,7 +296,6 @@
                                             {#if group.problem === 4}
                                                 <Table.Head class="font-semibold">Waga</Table.Head>
                                             {/if}
-                                            <Table.Head class="font-semibold">Suma</Table.Head>
                                         </Table.Row>
                                     </Table.Header>
                                     <Table.Body>
@@ -332,13 +331,6 @@
                                                 </Table.Cell>
                                                 <Table.Cell>
                                                     <ObsuwaBadge expectedTime={team.expectedTime} actualTime={team.actualTime} />
-                                                </Table.Cell>
-                                                <Table.Cell class="font-mono tabular-nums text-sm">
-                                                    {#if team.rawDt != null}
-                                                        {team.rawDt.toFixed(2)}
-                                                    {:else}
-                                                        <span class="text-muted-foreground">—</span>
-                                                    {/if}
                                                 </Table.Cell>
                                                 <Table.Cell class="font-mono tabular-nums text-sm">
                                                     {#if team.rawStyle != null}
