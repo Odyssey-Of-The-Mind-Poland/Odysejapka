@@ -7,6 +7,8 @@ import odyseja.odysejapka.form.definition.ScoringType
 import odyseja.odysejapka.form.sheet.DtSheetEntry
 import odyseja.odysejapka.form.sheet.PenaltySheetEntry
 import odyseja.odysejapka.form.sheet.TeamSheet
+import odyseja.odysejapka.util.PolishCase
+import odyseja.odysejapka.util.declineInPolish
 
 /** The team sheet laid out as rows of the printed form. Scores are read from the sheet, never computed here. */
 data class TeamSheetPdfRows(
@@ -106,14 +108,24 @@ data class TeamSheetPdfRows(
             val seconds = number(rule.seconds)
             val max = "$MINUS${OvertimeRule.MAX_POINTS}"
             return if (english) "$MINUS${rule.points} for every $seconds seconds or fraction thereof over 8 minutes (max $max)"
-            else "$MINUS${rule.points} za każde napoczęte $seconds sekundy powyżej 8 minut (maks. $max)"
+            else "$MINUS${rule.points} ${
+                "punkt".declineInPolish(rule.points, PolishCase.NOMINATIVE)} za ${
+                    "każdą ".declineInPolish("każde ","każde ",rule.seconds.toInt())} ${
+                        "napoczętą ".declineInPolish("napoczęte ", "napoczęte ", rule.seconds.toInt())} $seconds ${
+                            "sekunda".declineInPolish(rule.seconds.toInt(), PolishCase.ACCUSATIVE)} powyżej 8 minut (maks. $max)"
         }
 
         private fun possible(rule: ScoringRule): String = when (rule.scoringType) {
             ScoringType.OBJECTIVE -> rule.objectiveBucket?.buckets?.joinToString("; ")
-                ?.replace(Regex("; ([^;]*)$"), " albo $1 punktów").orEmpty()
+                ?.replace(Regex("; ([^;]*)$"), " albo $1 ") +
+                    "punkt".declineInPolish(rule.objectiveBucket?.buckets?.last() ?: 0, PolishCase.NOMINATIVE)
+                        .orEmpty()
             ScoringType.SUBJECTIVE -> rule.subjectiveRange?.displayName
-                ?.replace(Regex("-([0-9]+)"), " do $1 punktów").orEmpty()
+                ?.replace(Regex("-([0-9]+)"), " do $1 ") +
+                    "punkt".declineInPolish(
+                        rule.subjectiveRange?.displayName?.split("-")?.last()?.toInt(),
+                        PolishCase.NOMINATIVE
+                    ).orEmpty()
         }
 
         private fun maxPossible(rule: ScoringRule, isFo: Boolean): Int = when (rule.scoringType) {
@@ -131,9 +143,11 @@ data class TeamSheetPdfRows(
         }
 
         private fun possible(entry: PenaltyEntry, english: Boolean): String = when (entry) {
-            is PenaltyEntry.Range -> "$MINUS${number(entry.penaltyRange.min)} ${if (english) "to" else "do"} $MINUS${number(entry.penaltyRange.max)} punktów"
+            is PenaltyEntry.Range -> "$MINUS${number(entry.penaltyRange.min)} ${if (english) "to" else "do"} $MINUS${number(entry.penaltyRange.max)} " +
+                    "punkt".declineInPolish(entry.penaltyRange.max.toInt(), PolishCase.GENITIVE)
             is PenaltyEntry.Discrete -> entry.penaltyDiscrete.values.joinToString("; ") { "$MINUS${number(it)}" }
-            is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)} punktów"
+            is PenaltyEntry.Single -> "$MINUS${number(entry.penaltySingle.value)} " +
+                    "punkt".declineInPolish(entry.penaltySingle.value.toInt(), PolishCase.NOMINATIVE)
             is PenaltyEntry.ZeroBalsa -> ""
             is PenaltyEntry.Overtime -> overtimePossible(entry.penaltyOvertime, english)
         }
