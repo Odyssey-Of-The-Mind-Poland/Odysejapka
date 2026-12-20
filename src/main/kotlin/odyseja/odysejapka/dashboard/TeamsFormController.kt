@@ -38,7 +38,7 @@ class TeamsFormController(
         val spontanResults = getSpontanResults(performanceIds)
         val sheets = teamSheetService.summaries(performanceIds)
 
-        return filteredGroups.map { group ->
+        return filteredGroups.filter { !it.component1().isJunior() }.map { group ->
             TeamListGroup(
                 group = group.group,
                 performances = group.performances.map { p ->
@@ -55,7 +55,8 @@ class TeamsFormController(
     ): List<PerformanceGroup> {
         if (userAccessService.isAdmin()) return groups
 
-        val stagesByCityId = accessibleCities.associate { it.id to stageAccessService.getAccessibleStages(userId, it.id) }
+        val stagesByCityId =
+            accessibleCities.associate { it.id to stageAccessService.getAccessibleStages(userId, it.id) }
 
         return groups.filter { group ->
             if (userAccessService.hasProblemRole(group.group.problem)) return@filter true

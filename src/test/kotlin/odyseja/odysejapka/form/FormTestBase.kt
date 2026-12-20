@@ -29,9 +29,9 @@ abstract class FormTestBase : OdysejaDsl() {
     }
 
     /** Summaries of [performanceIds] as the dashboard teams list returns them. */
-    fun summaries(performanceIds: List<Int>): Map<Int, SheetSummary> =
+    fun summaries(performanceIds: List<Int>?): Map<Int, SheetSummary> =
         teamsClient.getTeams(null).flatMap { it.performances }
-            .filter { it.id in performanceIds }
+            .filter { performanceIds == null || it.id in performanceIds }
             .associate { p ->
                 p.id to SheetSummary(
                     scores = p.rawDt?.let { SheetScores(it, p.rawStyle!!, p.rawPenalty!!, p.rawWeight) },
@@ -60,8 +60,8 @@ abstract class FormTestBase : OdysejaDsl() {
         )
     }
 
-    fun team(city: CityEntity = city(), problem: Int = PROBLEM_ID, name: String = "Sample Team"): Team =
-        Team(createPerformance(city.id, team = name, problem = problem), problem)
+    fun team(city: CityEntity = city(), problem: Int = PROBLEM_ID, name: String = "Sample Team", age: Int = 1): Team =
+        Team(createPerformance(city.id, team = name, problem = problem, age = age), problem)
 
     inner class Team(val performanceId: Int, val problem: Int) {
 

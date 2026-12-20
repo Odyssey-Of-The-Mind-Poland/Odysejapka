@@ -12,5 +12,7 @@ data class PerformanceGroup(
                    val part: Int?,
                    val league: String?,
                    val guest: Boolean = false,
-                   val day: String)
+                   val day: String) {
+      fun isJunior(): Boolean = age == 0
+  }
 }
