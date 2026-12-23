@@ -333,6 +333,13 @@
                                                     <ObsuwaBadge expectedTime={team.expectedTime} actualTime={team.actualTime} />
                                                 </Table.Cell>
                                                 <Table.Cell class="font-mono tabular-nums text-sm">
+                                                    {#if team.rawDt != null}
+                                                        {team.rawDt.toFixed(2)}
+                                                    {:else}
+                                                        <span class="text-muted-foreground">—</span>
+                                                    {/if}
+                                                </Table.Cell>
+                                                <Table.Cell class="font-mono tabular-nums text-sm">
                                                     {#if team.rawStyle != null}
                                                         {team.rawStyle.toFixed(2)}
                                                     {:else}
@@ -362,13 +369,6 @@
                                                         {/if}
                                                     </Table.Cell>
                                                 {/if}
-                                                <Table.Cell class="font-mono tabular-nums text-sm font-semibold">
-                                                    {#if team.rawTotal != null}
-                                                        {team.rawTotal.toFixed(2)}
-                                                    {:else}
-                                                        <span class="text-muted-foreground">—</span>
-                                                    {/if}
-                                                </Table.Cell>
                                             </Table.Row>
                                         {/each}
                                     </Table.Body>

@@ -228,6 +228,8 @@ fun TeamSheet.scoringEntries(): List<DtSheetEntry.Scoring> = allDtEntries().filt
 /** Errors as `entry name to rule` (a penalty's type name for penalties); issues outside the entries use their field, e.g. `PERFORMANCE_AT`. */
 fun TeamSheetView.errors(): List<Pair<String, String>> = issues(Issue.Severity.ERROR)
 
+fun TeamSheetView.missing(): List<Pair<String, String>> = issues(Issue.Severity.MISSING)
+
 fun TeamSheetView.anomalies(): List<Pair<String, String>> = issues(Issue.Severity.ANOMALY)
 
 private fun TeamSheetView.issues(severity: Issue.Severity): List<Pair<String, String>> {

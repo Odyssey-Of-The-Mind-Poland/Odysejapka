@@ -15,6 +15,9 @@ interface SheetRule {
 
     fun error(field: Issue.Field, message: String) = Issue(field, null, name, message, Issue.Severity.ERROR)
     fun error(entryId: Long, message: String) = Issue(Issue.Field.ENTRY, entryId, name, message, Issue.Severity.ERROR)
+    fun missing(field: Issue.Field, message: String) = Issue(field, null, name, message, Issue.Severity.MISSING)
+    fun missing(entryId: Long, message: String) = Issue(Issue.Field.ENTRY, entryId, name, message, Issue.Severity.MISSING)
+    fun missing(penalty: PenaltySheetEntry, message: String) = penaltyIssue(penalty, message, Issue.Severity.MISSING)
     fun anomaly(entryId: Long, message: String) = Issue(Issue.Field.ENTRY, entryId, name, message, Issue.Severity.ANOMALY)
     fun error(penalty: PenaltySheetEntry, message: String) = penaltyIssue(penalty, message, Issue.Severity.ERROR)
     fun anomaly(penalty: PenaltySheetEntry, message: String) = penaltyIssue(penalty, message, Issue.Severity.ANOMALY)

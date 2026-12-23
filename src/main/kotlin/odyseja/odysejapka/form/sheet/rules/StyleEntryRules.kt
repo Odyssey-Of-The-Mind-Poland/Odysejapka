@@ -8,6 +8,6 @@ object AllStyleJudgesRequired : StyleEntryRule() {
 
     override fun check(id: Long, entry: StyleSheetEntry): Issue? {
         if (entry.scores.values.none { it == null }) return null
-        return error(id, "Wszyscy sędziowie muszą przyznać punkty")
+        return missing(id, "Wszyscy sędziowie muszą przyznać punkty")
     }
 }

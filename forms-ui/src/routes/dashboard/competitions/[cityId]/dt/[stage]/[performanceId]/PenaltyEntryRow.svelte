@@ -24,6 +24,7 @@
 
     let entryErrors = $derived(penaltyIssuesOf(issues, penaltyEntry.id, 'ERROR'));
     let hasError = $derived(entryErrors.length > 0);
+    let entryMissing = $derived(penaltyIssuesOf(issues, penaltyEntry.id, 'MISSING'));
 
     let entryAnomalies = $derived(penaltyIssuesOf(issues, penaltyEntry.id, 'ANOMALY'));
     let hasAnomaly = $derived(entryAnomalies.length > 0);
@@ -42,7 +43,7 @@
     const maxCommentLength = 100;
 </script>
 
-<div class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-center lg:gap-4 lg:px-5 {hasError ? 'border-l-3 border-l-destructive bg-destructive/5' : hasAnomaly ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
+<div id="field-penalty-{penaltyEntry.id}" data-missing={entryMissing.length > 0 ? 'blank' : undefined} class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-center lg:gap-4 lg:px-5 {hasError ? 'border-l-3 border-l-destructive bg-destructive/5' : entryMissing.length > 0 ? 'border-l-3 border-l-blue-500' : hasAnomaly ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
     <!-- Left: Index + Name -->
     <div class="min-w-0 lg:flex-1">
         <div class="flex items-start gap-2">
@@ -53,6 +54,9 @@
                 <span class="text-sm font-medium text-foreground">
                     {penaltyEntry.entry.name}
                 </span>
+                {#each entryMissing as missing (missing.rule)}
+                    <span class="text-xs text-blue-600 dark:text-blue-400">{missing.message}</span>
+                {/each}
                 {#each entryErrors as error (error.rule)}
                     <div class="flex items-center gap-1">
                         <CircleAlertIcon class="size-3 text-destructive shrink-0" />

@@ -19,7 +19,7 @@ object NoElementCommentRequired : DtEntryRule() {
     override fun check(entry: DtSheetEntry.Scoring): Issue? {
         if (!entry.noElement) return null
         if (!entry.noElementComment.isNullOrBlank()) return null
-        return error(entry.id, "Komentarz jest wymagany gdy zaznaczono brak elementu")
+        return missing(entry.id, "Komentarz jest wymagany gdy zaznaczono brak elementu")
     }
 }
 
@@ -30,7 +30,7 @@ object AllDtJudgesRequired : DtEntryRule() {
     override fun check(entry: DtSheetEntry.Scoring): Issue? {
         if (entry.noElement) return null
         if (entry.judgeScores.none { it == null }) return null
-        return error(entry.id, "Wszyscy sędziowie muszą przyznać punkty")
+        return missing(entry.id, "Wszyscy sędziowie muszą przyznać punkty")
     }
 }
 

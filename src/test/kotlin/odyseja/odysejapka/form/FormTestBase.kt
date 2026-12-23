@@ -36,6 +36,7 @@ abstract class FormTestBase : OdysejaDsl() {
                 p.id to SheetSummary(
                     scores = p.rawDt?.let { SheetScores(it, p.rawStyle!!, p.rawPenalty!!, p.rawWeight) },
                     state = FormState.valueOf(p.formState),
+                    stateLabel = p.formStateLabel,
                 )
             }
 

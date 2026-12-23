@@ -4,11 +4,13 @@
     import ClockIcon from "@lucide/svelte/icons/clock";
     import TimerIcon from "@lucide/svelte/icons/timer";
 
-    let {performanceAt = $bindable(), time = $bindable(), atError, timeError}: {
+    let {performanceAt = $bindable(), time = $bindable(), atError, timeError, atMissing = false, timeMissing = false}: {
         performanceAt: string;
         time: PerformanceTime;
         atError?: string;
         timeError?: string;
+        atMissing?: boolean;
+        timeMissing?: boolean;
     } = $props();
 
     const pad = (n: number | string) => String(n).padStart(2, '0');
@@ -42,7 +44,7 @@
 </script>
 
 <div data-time-fields class="bg-card grid grid-cols-1 gap-4 rounded-xl border p-4 shadow-sm sm:grid-cols-2 sm:gap-6 sm:p-6">
-    <div class="flex items-center gap-4">
+    <div id="field-performance-at" data-missing={atMissing ? 'all' : undefined} class="flex items-center gap-4">
         <div class="bg-primary/10 flex size-10 shrink-0 items-center justify-center rounded-lg">
             <ClockIcon class="text-primary size-5" />
         </div>
@@ -53,11 +55,12 @@
                 <span class="text-muted-foreground text-xl font-semibold">:</span>
                 <TimeDigitInput bind:text={mm} max={59} label="Minuta" placeholder="00" invalid={!!atError} />
             </div>
+            {#if atMissing}<p class="text-sm text-blue-600 dark:text-blue-400">do uzupełnienia</p>{/if}
             {#if atError}<p class="text-destructive text-sm">{atError}</p>{/if}
         </div>
     </div>
 
-    <div class="flex items-center gap-4">
+    <div id="field-performance-time" data-missing={timeMissing ? 'all' : undefined} class="flex items-center gap-4">
         <div class="bg-primary/10 flex size-10 shrink-0 items-center justify-center rounded-lg">
             <TimerIcon class="text-primary size-5" />
         </div>
@@ -69,6 +72,7 @@
                 <TimeDigitInput bind:text={sec} max={59} label="Sekundy" placeholder="00" invalid={!!timeError} id="performanceTimeSeconds" />
                 <span class="text-muted-foreground text-sm">s</span>
             </div>
+            {#if timeMissing}<p class="text-sm text-blue-600 dark:text-blue-400">do uzupełnienia</p>{/if}
             {#if timeError}<p class="text-destructive text-sm">{timeError}</p>{/if}
         </div>
     </div>

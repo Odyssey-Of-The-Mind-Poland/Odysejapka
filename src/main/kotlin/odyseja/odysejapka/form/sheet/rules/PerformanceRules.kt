@@ -9,7 +9,7 @@ object PerformanceAtRequired : SheetRule {
 
     override fun check(sheet: TeamSheet): List<Issue> {
         if (sheet.performanceAt.isNotBlank()) return emptyList()
-        return listOf(error(Issue.Field.PERFORMANCE_AT, "Godzina występu jest wymagana"))
+        return listOf(missing(Issue.Field.PERFORMANCE_AT, "Godzina występu jest wymagana"))
     }
 }
 
@@ -18,7 +18,7 @@ object PerformanceTimeRequired : SheetRule {
 
     override fun check(sheet: TeamSheet): List<Issue> {
         if (!sheet.performanceTime.isZero()) return emptyList()
-        return listOf(error(Issue.Field.PERFORMANCE_TIME, "Czas trwania występu jest wymagany"))
+        return listOf(missing(Issue.Field.PERFORMANCE_TIME, "Czas trwania występu jest wymagany"))
     }
 }
 

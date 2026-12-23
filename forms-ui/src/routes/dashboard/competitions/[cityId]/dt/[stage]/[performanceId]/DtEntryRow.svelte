@@ -41,6 +41,7 @@
 
     let entryErrors = $derived(issuesOf(issues, dtEntry.id, 'ERROR'));
     let entryAnomalies = $derived(issuesOf(issues, dtEntry.id, 'ANOMALY'));
+    let entryMissing = $derived(issuesOf(issues, dtEntry.id, 'MISSING'));
 </script>
 
 {#if dtEntry.kind === 'SECTION' || dtEntry.kind === 'GROUP'}
@@ -75,7 +76,7 @@
     <!-- Svelte does not narrow a bindable prop, so the scoring branch works on a typed alias. -->
     {@const entry = dtEntry as DtScoringEntry}
     {@const scoring = entry.scoring}
-    <div class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-start lg:gap-4 lg:px-5 {entryErrors.length > 0 ? 'border-l-3 border-l-destructive bg-destructive/5' : entryAnomalies.length > 0 ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
+    <div id="field-entry-{entry.id}" data-missing={entryMissing.length > 0 ? 'blank' : undefined} class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-start lg:gap-4 lg:px-5 {entryErrors.length > 0 ? 'border-l-3 border-l-destructive bg-destructive/5' : entryMissing.length > 0 ? 'border-l-3 border-l-blue-500' : entryAnomalies.length > 0 ? 'border-l-3 border-l-amber-500 bg-amber-500/5' : ''}">
         <div class="min-w-0 lg:flex-1 lg:pt-1.5">
             <div class="flex items-start gap-2">
                 {#if displayLabel}
@@ -90,6 +91,9 @@
                             <CircleAlertIcon class="size-3 text-destructive shrink-0" />
                             <span class="text-xs text-destructive">{error.message}</span>
                         </div>
+                    {/each}
+                    {#each entryMissing as missing}
+                        <span class="text-xs text-blue-600 dark:text-blue-400">{missing.message}</span>
                     {/each}
                     {#each entryAnomalies as anomaly}
                         <div class="flex items-center gap-1">

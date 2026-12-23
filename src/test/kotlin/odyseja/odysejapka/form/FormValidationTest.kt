@@ -2,6 +2,7 @@ package odyseja.odysejapka.form
 
 import odyseja.odysejapka.form.definition.JudgesType
 import odyseja.odysejapka.form.sheet.PerformanceTime
+import odyseja.odysejapka.form.submission.FormState
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -52,7 +53,7 @@ class FormValidationTest : FormTestBase() {
     }
 
     @Test
-    fun `performance time is required once anything is scored`() {
+    fun `performance time is missing once anything is scored`() {
         val team = team()
 
         team.submit {
@@ -62,7 +63,7 @@ class FormValidationTest : FormTestBase() {
         }
 
         val view = team.view()
-        assertThat(view.errors()).containsExactlyInAnyOrder(
+        assertThat(view.missing()).containsExactlyInAnyOrder(
             "PERFORMANCE_AT" to "performance-at-required",
             "PERFORMANCE_TIME" to "performance-time-required"
         )
@@ -95,7 +96,7 @@ class FormValidationTest : FormTestBase() {
     }
 
     @Test
-    fun `every DT judge must score`() {
+    fun `a DT judge without a score is missing`() {
         val city = city()
         judges(city, dtA = 2, dtB = 2)
         val team = team(city)
@@ -105,7 +106,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Kreatywność", 5, null)
         }
 
-        assertThat(team.view().errors()).containsExactly("Kreatywność" to "all-judges-required")
+        assertThat(team.view().missing()).containsExactly("Kreatywność" to "all-judges-required")
     }
 
     @Test
@@ -129,7 +130,7 @@ class FormValidationTest : FormTestBase() {
             dtB("Pomiar", null)
         }
 
-        assertThat(team.view().errors()).containsExactly("Pomiar" to "all-judges-required")
+        assertThat(team.view().missing()).containsExactly("Pomiar" to "all-judges-required")
     }
 
     @Test
@@ -141,7 +142,7 @@ class FormValidationTest : FormTestBase() {
             dtA("Start", null)
         }
 
-        assertThat(team.view().errors()).containsExactly("Start" to "all-judges-required")
+        assertThat(team.view().missing()).containsExactly("Start" to "all-judges-required")
     }
 
     @Test
@@ -155,7 +156,7 @@ class FormValidationTest : FormTestBase() {
             style("Kostiumy", 5, null)
         }
 
-        assertThat(team.view().errors()).containsExactly("Kostiumy" to "all-judges-required")
+        assertThat(team.view().missing()).containsExactly("Kostiumy" to "all-judges-required")
     }
 
     @Test
@@ -194,7 +195,7 @@ class FormValidationTest : FormTestBase() {
             noElement("Pomiar")
         }
 
-        assertThat(team.view().errors()).containsExactly("Pomiar" to "no-element-comment-required")
+        assertThat(team.view().missing()).containsExactly("Pomiar" to "no-element-comment-required")
     }
 
     @Test
@@ -221,7 +222,7 @@ class FormValidationTest : FormTestBase() {
             zeroBalsa("Zero balsy")
         }
 
-        assertThat(team.view().errors()).containsExactlyInAnyOrder(
+        assertThat(team.view().missing()).containsExactlyInAnyOrder(
             "Spóźnienie" to "penalty-comment-required",
             "Zero balsy" to "penalty-comment-required"
         )
@@ -279,5 +280,36 @@ class FormValidationTest : FormTestBase() {
         }
 
         assertThat(team.view().errors()).containsExactly("WEIGHT_HELD" to "weight-held-invalid-value")
+    }
+
+    @Test
+    fun `an incomplete sheet is in progress and cannot be previewed`() {
+        val team = team()
+
+        team.submit {
+            scoreEverything()
+            dtA("Kreatywność", null)
+            performanceAt = ""
+        }
+
+        assertThat(team.view().errors()).isEmpty()
+        assertThat(team.view().canPreview).isFalse()
+        assertThat(team.summary().state).isEqualTo(FormState.IN_PROGRESS)
+        assertThat(team.summary().stateLabel).isEqualTo("W trakcie 5/7")
+    }
+
+    @Test
+    fun `errors win over missing values and are counted`() {
+        val team = team()
+
+        team.submit {
+            scoreEverything()
+            dtA("Pomiar", 5)
+            dtB("Pomiar", 0)
+            performanceAt = ""
+        }
+
+        assertThat(team.summary().state).isEqualTo(FormState.ERROR)
+        assertThat(team.summary().stateLabel).isEqualTo("Błędy: 1")
     }
 }

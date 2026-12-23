@@ -16,9 +16,10 @@
     } = $props();
 
     let entryErrors = $derived(issuesOf(issues, styleEntry.entry.id, 'ERROR'));
+    let entryMissing = $derived(issuesOf(issues, styleEntry.entry.id, 'MISSING'));
 </script>
 
-<div class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-center lg:gap-4 lg:px-5 {entryErrors.length > 0 ? 'border-l-3 border-l-destructive bg-destructive/5' : ''}">
+<div id="field-entry-{styleEntry.entry.id}" data-missing={entryMissing.length > 0 ? 'blank' : undefined} class="flex flex-col gap-3 px-3 py-3 transition-colors hover:bg-muted/30 group lg:flex-row lg:items-center lg:gap-4 lg:px-5 {entryErrors.length > 0 ? 'border-l-3 border-l-destructive bg-destructive/5' : entryMissing.length > 0 ? 'border-l-3 border-l-blue-500' : ''}">
     <div class="min-w-0 lg:flex-1">
         <div class="flex items-start gap-2">
             <span class="text-xs text-muted-foreground font-mono tabular-nums shrink-0 pt-0.5">
@@ -29,6 +30,9 @@
                 {#if styleEntry.entry.styleType === 'FREE_TEAM_CHOICE'}
                     <StyleNameInput bind:value={styleEntry.styleName} />
                 {/if}
+                {#each entryMissing as missing}
+                    <span class="text-xs text-blue-600 dark:text-blue-400">{missing.message}</span>
+                {/each}
                 {#each entryErrors as error}
                     <div class="flex items-center gap-1">
                         <CircleAlertIcon class="size-3 text-destructive shrink-0" />

@@ -24,14 +24,15 @@ data class TeamSheetView(
     val approved: Boolean,
     val ranatra: Boolean,
 ) {
-    /** Approval and the PDF need a sheet without errors. */
-    val canPreview: Boolean get() = issues.none { it.severity == Issue.Severity.ERROR }
+    /** Approval and the PDF need a complete sheet without errors. */
+    val canPreview: Boolean get() = issues.none { it.severity != Issue.Severity.ANOMALY }
 }
 
 /** Current scores and state of a team sheet. [scores] is `null` while nothing has been entered. */
 data class SheetSummary(
     val scores: SheetScores?,
     val state: FormState,
+    val stateLabel: String = state.label,
 )
 
 /**
@@ -68,8 +69,9 @@ class TeamSheetService(
                 forms.getOrPut(problem) { problemFormService.getForm(problem) },
                 judges.getOrPut(performance.cityEntity.id to competitorGroupService.groupIdOf(performance)) { competitorGroupService.getJudgeCount(performance) },
             )
-            val state = SheetRules.stateOf(sheet, SheetRules.check(sheet), result.approved)
-            performance.id to SheetSummary(sheet.scores.takeUnless { sheet.isEmpty() }, state)
+            val issues = SheetRules.check(sheet)
+            val state = SheetRules.stateOf(sheet, issues, result.approved)
+            performance.id to SheetSummary(sheet.scores.takeUnless { sheet.isEmpty() }, state, SheetRules.labelOf(state, sheet, issues))
         }
     }
 

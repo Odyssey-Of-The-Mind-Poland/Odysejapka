@@ -124,10 +124,10 @@ export type Issue = {
     penaltyId?: string | null;
     rule: string;
     message: string;
-    severity: 'ERROR' | 'ANOMALY';
+    severity: 'MISSING' | 'ERROR' | 'ANOMALY';
 };
 
-export type FormState = 'NOT_SCORED' | 'ERROR' | 'ANOMALY' | 'APPROVED' | 'SCORED';
+export type FormState = 'NOT_SCORED' | 'IN_PROGRESS' | 'ERROR' | 'ANOMALY' | 'APPROVED' | 'SCORED';
 
 export type TeamSheetView = {
     sheet: TeamSheet;
@@ -163,6 +163,77 @@ export function penaltyIssuesOf(issues: Issue[], penaltyId: string, severity: Is
 
 export function fieldIssue(issues: Issue[], field: Exclude<Issue['field'], 'ENTRY' | 'PENALTY'>): Issue | undefined {
     return issues.find((i) => i.field === field);
+}
+
+const isBlank = (value: number | string | null | undefined) =>
+	value === null || value === undefined || String(value).trim() === '';
+
+/** What is still not filled in for a `MISSING` issue, or `null` once it has been typed in (saved or not). */
+function missingText(issue: Issue, sheet: TeamSheet): string | null {
+	if (issue.field === 'PERFORMANCE_AT') return sheet.performanceAt ? null : 'do uzupełnienia';
+	if (issue.field === 'PERFORMANCE_TIME') {
+		const { minutes, seconds } = sheet.performanceTime;
+		return Number(minutes) || Number(seconds) ? null : 'do uzupełnienia';
+	}
+	if (issue.field === 'PENALTY') {
+		const penalty = sheet.penaltyEntries.find((p) => p.id === issue.penaltyId);
+		return penalty && isBlank(penalty.comment) ? 'brakuje komentarza' : null;
+	}
+
+	const style = sheet.styleEntries.find((e) => e.entry.id === issue.entryId);
+	const dt = scoringEntries(sheet.dtEntries).find((e) => e.id === issue.entryId);
+	if (dt?.noElement) return isBlank(dt.noElementComment) ? 'brakuje komentarza' : null;
+
+	const slots: [string, JudgeSlots][] = style
+		? [['', style.scores]]
+		: dt
+			? [['A', dt.a], ['B', dt.b]]
+			: [];
+	const judges = slots.flatMap(([type, scores]) =>
+		Object.entries(scores)
+			.filter(([, score]) => isBlank(score))
+			.map(([judge]) => `${type}${judge}`)
+	);
+	if (judges.length === 0) return null;
+	return `brakuje: ${judges.length === 1 ? 'sędzia' : 'sędziowie'} ${judges.join(', ')}`;
+}
+
+/** Saved issues, without the missing values that have been typed in since. */
+export function liveIssues(issues: Issue[], sheet: TeamSheet): Issue[] {
+	return issues.flatMap((issue) => {
+		if (issue.severity !== 'MISSING') return [issue];
+		const message = missingText(issue, sheet);
+		return message ? [{ ...issue, message }] : [];
+	});
+}
+
+/** Id of the element of the sheet page an issue is about. */
+export function issueAnchor(issue: Issue): string {
+	if (issue.field === 'ENTRY') return `field-entry-${issue.entryId}`;
+	if (issue.field === 'PENALTY') return `field-penalty-${issue.penaltyId}`;
+	return `field-${issue.field.toLowerCase().replace('_', '-')}`;
+}
+
+/** Name of the thing an issue is about, for lists of issues. */
+export function issueLabel(issue: Issue, sheet: TeamSheet): string {
+	switch (issue.field) {
+		case 'PERFORMANCE_AT':
+			return 'Godzina występu';
+		case 'PERFORMANCE_TIME':
+			return 'Czas trwania';
+		case 'WEIGHT_HELD':
+			return 'Ciężary';
+		case 'PENALTY': {
+			const penalty = sheet.penaltyEntries.find((p) => p.id === issue.penaltyId);
+			return `Karne: ${penalty?.entry.name ?? ''}`;
+		}
+		case 'ENTRY': {
+			const style = sheet.styleEntries.find((e) => e.entry.id === issue.entryId);
+			if (style) return `Styl: ${style.entry.name}`;
+			const dt = scoringEntries(sheet.dtEntries).find((e) => e.id === issue.entryId);
+			return `DT: ${dt?.name ?? ''}`;
+		}
+	}
 }
 
 export function scoringEntries(entries: DtSheetEntry[]): DtScoringEntry[] {

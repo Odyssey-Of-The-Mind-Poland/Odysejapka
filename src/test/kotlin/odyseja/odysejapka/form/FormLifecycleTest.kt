@@ -1,6 +1,7 @@
 package odyseja.odysejapka.form
 
 import odyseja.odysejapka.form.sheet.SheetSummary
+import odyseja.odysejapka.form.sheet.PerformanceTime
 import odyseja.odysejapka.form.submission.FormState
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
@@ -43,7 +44,7 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit { performanceAt = "10:00" }
 
-        assertThat(team.state).isEqualTo(FormState.ERROR)
+        assertThat(team.state).isEqualTo(FormState.IN_PROGRESS)
     }
 
     @Test
@@ -70,7 +71,7 @@ class FormLifecycleTest : FormTestBase() {
     }
 
     @Test
-    fun `form with validation errors is in error`() {
+    fun `form with missing values is in progress`() {
         val team = team()
 
         team.submit {
@@ -78,7 +79,7 @@ class FormLifecycleTest : FormTestBase() {
             performanceAt = ""
         }
 
-        assertThat(team.state).isEqualTo(FormState.ERROR)
+        assertThat(team.state).isEqualTo(FormState.IN_PROGRESS)
     }
 
     @Test
@@ -117,10 +118,11 @@ class FormLifecycleTest : FormTestBase() {
 
         team.submit {
             scoreEverything()
-            penalty("Spóźnienie", 2)
+            performanceTime = PerformanceTime(0, 61)
+            penalty("Spóźnienie", 2, comment = "Spóźnili się")
         }
 
-        assertThat(team.view().errors()).containsExactly("Spóźnienie" to "penalty-comment-required")
+        assertThat(team.view().errors()).containsExactly("PERFORMANCE_TIME" to "performance-seconds-invalid")
         assertThat(team.view().anomalies()).containsExactly("Spóźnienie" to "penalty-points-given")
         assertThat(team.state).isEqualTo(FormState.ERROR)
     }

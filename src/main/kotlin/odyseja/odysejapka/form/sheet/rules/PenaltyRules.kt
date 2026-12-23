@@ -18,6 +18,6 @@ object PenaltyCommentRequired : PenaltyEntryRule() {
     override fun check(entry: PenaltySheetEntry): Issue? {
         if (!entry.isGiven()) return null
         if (!entry.comment.isNullOrBlank()) return null
-        return error(entry, "Komentarz jest wymagany gdy kara jest naliczona")
+        return missing(entry, "Komentarz jest wymagany gdy kara jest naliczona")
     }
 }

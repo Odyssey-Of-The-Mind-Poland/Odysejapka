@@ -46,7 +46,7 @@
     }
 </script>
 
-<div class="flex flex-col gap-3 px-5 py-4 {hasError ? 'border-l-3 border-l-destructive bg-destructive/5' : ''}">
+<div id="field-weight-held" class="flex flex-col gap-3 px-5 py-4 {hasError ? 'border-l-3 border-l-destructive bg-destructive/5' : ''}">
     {#if hasError}
         <div class="flex items-center gap-1">
             <CircleAlertIcon class="size-3 text-destructive shrink-0" />

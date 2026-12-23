@@ -49,7 +49,7 @@ data class TeamListPerformance(
                 league = performance.league,
                 actualPerformanceAt = teamResult?.performanceAt,
                 formState = state.name,
-                formStateLabel = state.label,
+                formStateLabel = sheet?.stateLabel ?: state.label,
                 rawDt = scores?.dt,
                 rawStyle = scores?.style,
                 rawPenalty = scores?.penalty,
