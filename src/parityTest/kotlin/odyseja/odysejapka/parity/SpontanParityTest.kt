@@ -30,8 +30,8 @@ class SpontanParityTest : OdysejaDsl() {
     fun `system scores the spontan like the legacy spreadsheet`(id: String, sheet: SpontanSheet) {
         val city = createCity("Spontan parity ${counter.incrementAndGet()}")
         val spontan = spontanClient.create(SpontanDefinition(name = sheet.source.title, type = SpontanType.VERBAL))
-        spontanClient.assignSpontan(city.id, sheet.problem, sheet.age, "", AssignSpontanRequest(spontan.id))
-        spontanClient.setJudgeCount(city.id, sheet.problem, sheet.age, "", SetJudgeCountRequest(sheet.judgeCount))
+        spontanClient.assignSpontan(city.id, sheet.problem, sheet.age, "", AssignSpontanRequest(spontan.id,))
+        spontanClient.setJudgeCount(city.id, sheet.problem, sheet.age, "", SetJudgeCountRequest(, sheet.judgeCount))
 
         val soft = SoftAssertions()
         sheet.teams.forEachIndexed { i, team ->

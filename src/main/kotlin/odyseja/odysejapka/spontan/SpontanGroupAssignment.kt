@@ -13,9 +13,11 @@ data class SpontanGroupAssignment(
 )
 
 data class AssignSpontanRequest(
+    val groupId: GroupId,
     val spontanDefinitionId: Long?
 )
 
 data class SetJudgeCountRequest(
+    val groupId: GroupId,
     val judgeCount: Int
 )

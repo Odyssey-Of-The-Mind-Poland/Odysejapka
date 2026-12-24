@@ -12,9 +12,10 @@
     };
 
     type GroupId = {
-        problem: number;
-        age: number;
-        league: string;
+        problem: number | null;
+        age: number | null;
+        league: string | null;
+        stage: number
     };
 
     type SpontanGroupAssignment = {

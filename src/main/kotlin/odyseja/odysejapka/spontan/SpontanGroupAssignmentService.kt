@@ -3,7 +3,6 @@ package odyseja.odysejapka.spontan
 import jakarta.persistence.EntityNotFoundException
 import odyseja.odysejapka.competitor.CompetitorGroupService
 import odyseja.odysejapka.timetable.PerformanceService
-import odyseja.odysejapka.timetable.TimeTableService
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
@@ -13,9 +12,10 @@ class SpontanGroupAssignmentService(
     private val competitorGroupService: CompetitorGroupService,
     private val performanceService: PerformanceService
 ) {
-    fun getAssignmentEntity(cityId: Int, problem: Int, age: Int, league: String): SpontanGroupAssignmentEntity {
-        return spontanGroupAssignmentRepository.findByCompetitorGroupCityIdAndCompetitorGroupProblemAndCompetitorGroupAgeAndCompetitorGroupLeague(cityId, problem, age, league)
-            ?: throw EntityNotFoundException("Problem $problem, Grupa $age, Liga $league nie ma przypisanego spontana")
+    fun getAssignmentEntity(cityId: Int, groupId: GroupId): SpontanGroupAssignmentEntity {
+        val competitorGroup = competitorGroupService.getOrCreate(cityId, groupId)
+        return spontanGroupAssignmentRepository.findByCompetitorGroup(competitorGroup)
+            ?: throw EntityNotFoundException("Problem ${competitorGroup.problem}, Grupa ${competitorGroup.age}, Liga ${competitorGroup.league} nie ma przypisanego spontana")
     }
 
     fun getAssignmentEntityById(assignmentId: Long): SpontanGroupAssignmentEntity {
@@ -27,14 +27,18 @@ class SpontanGroupAssignmentService(
         val performance = performanceService.getPerformanceEntity(performanceId)
 
         val cityId = performance.cityEntity.id
-        val groupId = GroupId(
-            problem = performance.problemEntity.id,
-            age = performance.ageEntity.id,
-            league = performance.league ?: ""
-        )
+        val groupId = competitorGroupService.groupIdOf(performance)
 
-        return getAssignmentEntity(cityId, groupId.problem, groupId.age, groupId.league)
+        return getAssignmentEntity(cityId, groupId)
 
+    }
+
+    fun getAssignmentEntityIgnoringStage(cityId: Int, groupId: GroupId): SpontanGroupAssignmentEntity {
+        val competitorGroup = competitorGroupService.getIgnoringStage(cityId, groupId) ?: throw EntityNotFoundException("Nie ma takiej grupy konkurującej")
+        return spontanGroupAssignmentRepository.findByCompetitorGroup(competitorGroup)
+            ?: SpontanGroupAssignmentEntity().apply {
+                this.competitorGroup = competitorGroup
+            }
     }
 
     fun getAssignmentEntitiesByCity(cityId: Int): List<SpontanGroupAssignmentEntity> {
@@ -60,9 +64,8 @@ class SpontanGroupAssignmentService(
     }
 
     fun getOrCreateAssignment(cityId: Int, groupId: GroupId): SpontanGroupAssignmentEntity {
-        return spontanGroupAssignmentRepository.findByCompetitorGroupCityIdAndCompetitorGroupProblemAndCompetitorGroupAgeAndCompetitorGroupLeague(
-            cityId, groupId.problem, groupId.age, groupId.league
-        )
+        val competitorGroup = competitorGroupService.getOrCreate(cityId, groupId)
+        return spontanGroupAssignmentRepository.findByCompetitorGroup(competitorGroup)
             ?: SpontanGroupAssignmentEntity().apply {
                 this.competitorGroup = competitorGroupService.getOrCreate(cityId, groupId)
             }

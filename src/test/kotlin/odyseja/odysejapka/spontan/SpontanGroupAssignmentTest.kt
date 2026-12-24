@@ -11,12 +11,12 @@ class SpontanGroupAssignmentTest : OdysejaDsl() {
     @Test
     fun `should list groups for city with no assignments`() {
         val city = createCity("SpontanCity1")
-        createPerformance(city.id, problem = 1, age = 1, league = "")
+        createPerformance(city.id, problem = 1, age = 1, league = "", stage = 1)
 
         val groups = spontanClient.getGroupAssignments(city.id)
 
         assertThat(groups).hasSize(1)
-        assertThat(groups[0].groupId).isEqualTo(GroupId(1, 1, ""))
+        assertThat(groups[0].groupId).isEqualTo(GroupId(1, 1, "", 1))
         assertThat(groups[0].spontanDefinitionId).isNull()
         assertThat(groups[0].judgeCount).isEqualTo(3)
     }
@@ -24,15 +24,15 @@ class SpontanGroupAssignmentTest : OdysejaDsl() {
     @Test
     fun `should assign spontan to group`() {
         val city = createCity("SpontanCity2")
-        createPerformance(city.id, problem = 1, age = 1, league = "")
+        createPerformance(city.id, problem = 1, age = 1, league = "", stage = 1)
 
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Test Spontan", type = SpontanType.VERBAL)
         )
 
         val result = spontanClient.assignSpontan(
-            city.id, 1, 1, "",
-            AssignSpontanRequest(spontan.id)
+            city.id,
+            AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,)
         )
 
         assertThat(result.spontanDefinitionId).isEqualTo(spontan.id)
@@ -49,8 +49,8 @@ class SpontanGroupAssignmentTest : OdysejaDsl() {
             SpontanDefinition(name = "To Unassign", type = SpontanType.VERBAL)
         )
 
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
-        val result = spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(null))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
+        val result = spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), null,))
 
         assertThat(result.spontanDefinitionId).isNull()
         assertThat(result.spontanDefinitionName).isNull()
@@ -59,9 +59,9 @@ class SpontanGroupAssignmentTest : OdysejaDsl() {
     @Test
     fun `should set judge count`() {
         val city = createCity("SpontanCity4")
-        createPerformance(city.id, problem = 1, age = 1, league = "")
+        createPerformance(city.id, problem = 1, age = 1, league = "", stage = 1)
 
-        val result = spontanClient.setJudgeCount(city.id, 1, 1, "", SetJudgeCountRequest(4))
+        val result = spontanClient.setJudgeCount(city.id, SetJudgeCountRequest(GroupId(1, 1, "", 1), 4))
 
         assertThat(result.judgeCount).isEqualTo(4)
     }
@@ -69,14 +69,14 @@ class SpontanGroupAssignmentTest : OdysejaDsl() {
     @Test
     fun `should persist assignment and show in group list`() {
         val city = createCity("SpontanCity5")
-        createPerformance(city.id, problem = 1, age = 1, league = "")
+        createPerformance(city.id, problem = 1, age = 1, league = "", stage = 1)
 
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Persistent", type = SpontanType.MANUAL, multiplier = 2.0)
         )
 
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
-        spontanClient.setJudgeCount(city.id, 1, 1, "", SetJudgeCountRequest(2))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
+        spontanClient.setJudgeCount(city.id, SetJudgeCountRequest(GroupId(1, 1, "", 1), 2))
 
         val groups = spontanClient.getGroupAssignments(city.id)
 

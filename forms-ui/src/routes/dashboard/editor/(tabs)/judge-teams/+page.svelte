@@ -9,7 +9,7 @@
     import {toast} from "svelte-sonner";
 
     type JudgeCount = { dtA: number; dtB: number; style: number };
-    type GroupId = { problem: number; age: number; league: string };
+    type GroupId = { problem: number | null; age: number | null; league: string | null; stage: number | null };
     type CompetitorGroup = {
         id: number | null;
         cityId: number;

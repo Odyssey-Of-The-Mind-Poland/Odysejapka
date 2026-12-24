@@ -85,7 +85,7 @@ class PerformanceEntity(
         )
     }
 
-    private fun isForeignTeam(): Boolean {
+    fun isForeignTeam(): Boolean {
         return isForeigner(cityEntity.name, team)
     }
 

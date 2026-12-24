@@ -13,44 +13,50 @@ import org.hibernate.annotations.OnDeleteAction
     name = "competitor_group",
     uniqueConstraints = [UniqueConstraint(columnNames = ["city_id", "problem", "age", "league"])]
 )
-class CompetitorGroupEntity {
-
+class CompetitorGroupEntity(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long = 0
+    var id: Long = 0,
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "city_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
-    var city: CityEntity? = null
+    var city: CityEntity? = null,
+
+    @Column
+    var problem: Int? = 0,
+
+    @Column
+    var age: Int? = 0,
+
+    @Column
+    var league: String? = "",
 
     @Column(nullable = false)
-    var problem: Int = 0
+    var isGuest: Boolean = false,
 
     @Column(nullable = false)
-    var age: Int = 0
-
-    @Column(nullable = false)
-    var league: String = ""
+    var stage: Int,
 
     @Column(name = "judge_count_dt_a", nullable = false)
-    var judgeCountDtA: Int = 1
+    var judgeCountDtA: Int = 1,
 
     @Column(name = "judge_count_dt_b", nullable = false)
-    var judgeCountDtB: Int = 1
+    var judgeCountDtB: Int = 1,
 
     @Column(name = "judge_count_style", nullable = false)
-    var judgeCountStyle: Int = 1
-
-    fun toGroupId() = GroupId(problem, age, league)
+    var judgeCountStyle: Int = 1,
+    ) {
+    fun toGroupId() = GroupId(problem, age, league, stage)
 
     fun judgeCount() = JudgeCount(judgeCountDtA, judgeCountDtB, judgeCountStyle)
 
-    fun toCompetitorGroup(stage: Int? = null) = CompetitorGroup(
+    fun toCompetitorGroup() = CompetitorGroup(
         id = id,
         cityId = city?.id ?: 0,
         groupId = toGroupId(),
         stage = stage,
+        guest = isGuest,
         judgeCount = judgeCount(),
     )
 }

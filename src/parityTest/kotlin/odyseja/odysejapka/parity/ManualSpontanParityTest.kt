@@ -52,8 +52,8 @@ class ManualSpontanParityTest : OdysejaDsl() {
                 }
             )
         )
-        spontanClient.assignSpontan(city.id, sheet.problem, sheet.age, "", AssignSpontanRequest(definition.id))
-        spontanClient.setJudgeCount(city.id, sheet.problem, sheet.age, "", SetJudgeCountRequest(sheet.judgeCount))
+        spontanClient.assignSpontan(city.id, sheet.problem, sheet.age, "", AssignSpontanRequest(definition.id,))
+        spontanClient.setJudgeCount(city.id, sheet.problem, sheet.age, "", SetJudgeCountRequest(, sheet.judgeCount))
 
         val soft = SoftAssertions()
         sheet.teams.forEachIndexed { i, team ->

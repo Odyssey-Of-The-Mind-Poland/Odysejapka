@@ -69,7 +69,7 @@ class SpontanService(
 
         val groupIds = performanceService.getPerformanceEntitiesByCity(cityId)
             .filter { !it.isExcludedFromScoring() }
-            .map { GroupId(it.problemEntity.id, it.ageEntity.id, it.league ?: "") }
+            .map { GroupId(it.problemEntity.id, it.ageEntity.id, it.league ?: "", it.stageEntity.number) }
             .distinct()
             .sortedWith(compareBy({ it.problem }, { it.age }, { it.league }))
 

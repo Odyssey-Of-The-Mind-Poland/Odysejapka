@@ -14,8 +14,8 @@ class CompetitorGroupTest : FormTestBase() {
 
     private fun groups(cityId: Int) = competitorGroupClient.getGroups(cityId)
 
-    private fun group(cityId: Int, problem: Int = PROBLEM_ID, age: Int = 1, league: String = "") =
-        groups(cityId).single { it.groupId == GroupId(problem, age, league) }
+    private fun group(cityId: Int, problem: Int = PROBLEM_ID, age: Int = 1, league: String = "", stage: Int = 1) =
+        groups(cityId).single { it.groupId == GroupId(problem, age, league, stage) }
 
     @Test
     fun `group from the timetable has one judge of each kind and the stage of its performances`() {
@@ -23,7 +23,7 @@ class CompetitorGroupTest : FormTestBase() {
         createPerformance(city.id, stage = 2)
 
         assertThat(groups(city.id)).singleElement().satisfies({
-            assertThat(it.groupId).isEqualTo(GroupId(PROBLEM_ID, 1, ""))
+            assertThat(it.groupId).isEqualTo(GroupId(PROBLEM_ID, 1, "", 2))
             assertThat(it.stage).isEqualTo(2)
             assertThat(it.judgeCount).isEqualTo(JudgeCount(1, 1, 1))
         })
@@ -41,7 +41,7 @@ class CompetitorGroupTest : FormTestBase() {
     @Test
     fun `sets judge counts of a group`() {
         val city = city()
-        createPerformance(city.id)
+        createPerformance(city.id, stage = 1)
 
         judges(city, dtA = 2, dtB = 1, style = 3)
 
@@ -51,7 +51,7 @@ class CompetitorGroupTest : FormTestBase() {
     @Test
     fun `updates judge counts`() {
         val city = city()
-        createPerformance(city.id)
+        createPerformance(city.id, stage = 1)
         judges(city, dtA = 2, dtB = 2, style = 2)
 
         judges(city, dtA = 1, dtB = 3, style = 1)
@@ -96,8 +96,8 @@ class CompetitorGroupTest : FormTestBase() {
         competitorGroupClient.setJudgeCounts(
             city.id, odyseja.odysejapka.competitor.SetJudgeCountsRequest(
                 listOf(
-                    odyseja.odysejapka.competitor.GroupJudgeCount(GroupId(1, 1, ""), JudgeCount(2, 2, 2)),
-                    odyseja.odysejapka.competitor.GroupJudgeCount(GroupId(2, 1, ""), JudgeCount(3, 1, 1)),
+                    odyseja.odysejapka.competitor.GroupJudgeCount(GroupId(1, 1, "", 1), JudgeCount(2, 2, 2)),
+                    odyseja.odysejapka.competitor.GroupJudgeCount(GroupId(2, 1, "", 1), JudgeCount(3, 1, 1)),
                 )
             )
         )

@@ -19,7 +19,7 @@ class SpontanResultService(
 
     fun getGroupTeams(cityId: Int, groupId: GroupId): SpontanGroupTeams {
         val assignment = spontanGroupAssignmentService
-            .getAssignmentEntity(cityId, groupId.problem, groupId.age, groupId.league)
+            .getAssignmentEntityIgnoringStage(cityId, groupId)
 
         val definition = assignment.spontanDefinition
             ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "No spontan definition assigned")

@@ -4,14 +4,16 @@ import odyseja.odysejapka.form.definition.JudgeCount
 import odyseja.odysejapka.spontan.GroupId
 
 /**
- * Drużyny konkurujące ze sobą: miasto + problem + grupa wiekowa + liga.
- * [stage] to scena, na której grupa występuje (z harmonogramu); [id] jest puste, dopóki grupa nie ma jeszcze zapisanych ustawień.
+ * Drużyny konkurujące ze sobą: miasto + problem + grupa wiekowa + liga. Dana konkurencja zawsze występuje na tej samej scenie.
+ * @property[id] Jest puste, dopóki grupa nie ma jeszcze zapisanych ustawień
+ * @property[groupId] Identyfikator grupy na podstawie problemu, grupy wiekowej, ligi i sceny
  */
 data class CompetitorGroup(
     val id: Long? = null,
     val cityId: Int,
     val groupId: GroupId,
     val stage: Int? = null,
+    val guest: Boolean = false,
     val judgeCount: JudgeCount = JudgeCount(),
 )
 
