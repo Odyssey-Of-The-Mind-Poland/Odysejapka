@@ -33,8 +33,9 @@ class CompetitorGroupService(
             .filter { it.problemEntity.id != 0 }
             .groupBy { groupIdOf(it) }
             .mapValues { (_, performances) -> performances.map { it.stageEntity.number }.groupingBy { it }.eachCount().maxBy { it.value }.key }
-
+        println(stages)
         return stages.map { (groupId) ->
+            println(groupId)
             getOrCreate(cityId, groupId, isGuest = groupId.problem == null).toCompetitorGroup()
         }.sortedWith(compareBy({ it.stage }, { it.groupId.problem }, { it.groupId.age }, { it.groupId.league }))
     }
@@ -83,11 +84,7 @@ class CompetitorGroupService(
     /**Tymczasowa funkcja na pobranie konkurencji ignorująca gości. Goście nie potrzebują przydziału spontana. */
     fun getIgnoringStage(cityId: Int, groupId: GroupId): CompetitorGroupEntity? {
         val validated = groupId.validate()
-        return repository.findFirstByCityIdAndProblemAndAgeAndLeague(cityId, validated.problem!!, validated.age!!, groupId.league)
+        return repository.findFirstByCityIdAndProblemAndAgeAndLeague(cityId, validated.problem!!, validated.age!!, groupId.league!!)
     }
 
-    @Transactional
-    fun deleteByCity(cityId: Int) {
-        repository.deleteByCityId(cityId)
-    }
 }

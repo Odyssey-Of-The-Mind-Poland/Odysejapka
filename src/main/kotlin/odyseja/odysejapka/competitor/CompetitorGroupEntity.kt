@@ -23,13 +23,13 @@ class CompetitorGroupEntity(
     @OnDelete(action = OnDeleteAction.CASCADE)
     var city: CityEntity? = null,
 
-    @Column
+    @Column(nullable = true)
     var problem: Int? = 0,
 
-    @Column
+    @Column(nullable = true)
     var age: Int? = 0,
 
-    @Column
+    @Column(nullable = true)
     var league: String? = "",
 
     @Column(nullable = false)
@@ -54,9 +54,19 @@ class CompetitorGroupEntity(
     fun toCompetitorGroup() = CompetitorGroup(
         id = id,
         cityId = city?.id ?: 0,
+        label = getLabel(),
         groupId = toGroupId(),
         stage = stage,
         guest = isGuest,
         judgeCount = judgeCount(),
     )
+
+    fun getLabel(): String {
+        GroupId(problem, age, league, stage).validate(isGuest)
+
+        if (isGuest) return "Goście · Scena $stage"
+        var label = "Problem $problem · Grupa wiekowa $age"
+        if (league!!.isNotBlank()) label += " · Liga $league"
+        return label
+    }
 }

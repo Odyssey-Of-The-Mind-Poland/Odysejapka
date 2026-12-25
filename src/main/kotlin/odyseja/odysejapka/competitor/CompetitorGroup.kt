@@ -11,6 +11,7 @@ import odyseja.odysejapka.spontan.GroupId
 data class CompetitorGroup(
     val id: Long? = null,
     val cityId: Int,
+    val label: String = "",
     val groupId: GroupId,
     val stage: Int? = null,
     val guest: Boolean = false,
