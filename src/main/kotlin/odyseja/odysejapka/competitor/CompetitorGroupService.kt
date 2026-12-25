@@ -18,37 +18,55 @@ class CompetitorGroupService(
 ) {
 
     fun groupIdOf(performance: PerformanceEntity) =
-        GroupId(performance.problemEntity.id, performance.ageEntity.id, performance.league ?: "")
+        GroupId(
+            performance.problemEntity.id,
+            performance.ageEntity.id,
+            performance.league ?: "",
+            performance.stageEntity.number
+        ).validate(performance.isForeignTeam())
 
     /** Grupy występujące w harmonogramie miasta, z zapisanymi ustawieniami (lub domyślnymi) i sceną. */
+    @Transactional
     fun getGroups(cityId: Int): List<CompetitorGroup> {
         cityService.getCity(cityId)
-        val stored = repository.findByCityId(cityId).associateBy { it.toGroupId() }
         val stages = performanceService.getPerformanceEntitiesByCity(cityId)
-            .filter { !it.isExcludedFromScoring() }
+            .filter { it.problemEntity.id != 0 }
             .groupBy { groupIdOf(it) }
             .mapValues { (_, performances) -> performances.map { it.stageEntity.number }.groupingBy { it }.eachCount().maxBy { it.value }.key }
-
-        return stages.map { (groupId, stage) ->
-            stored[groupId]?.toCompetitorGroup(stage) ?: CompetitorGroup(cityId = cityId, groupId = groupId, stage = stage)
-        }.sortedWith(compareBy({ it.stage }, { it.groupId.problem }, { it.groupId.age }, { it.groupId.league }))
+        println(stages)
+        return stages.map { (groupId) ->
+            println(groupId)
+            getOrCreate(cityId, groupId, isGuest = groupId.problem == null).toCompetitorGroup()
+        }.sortedWith(compareBy({ it.groupId.stage }, { it.groupId.problem }, { it.groupId.age }, { it.groupId.league }))
     }
 
     fun getJudgeCount(cityId: Int, groupId: GroupId): JudgeCount =
-        repository.findByCityIdAndProblemAndAgeAndLeague(cityId, groupId.problem, groupId.age, groupId.league)
+        repository.findByCityIdAndProblemAndAgeAndLeagueAndStage(cityId, groupId.problem, groupId.age, groupId.league, groupId.stage)
             ?.judgeCount() ?: JudgeCount()
 
     fun getJudgeCount(performance: PerformanceEntity): JudgeCount =
         getJudgeCount(performance.cityEntity.id, groupIdOf(performance))
 
-    fun getOrCreate(cityId: Int, groupId: GroupId): CompetitorGroupEntity =
-        repository.findByCityIdAndProblemAndAgeAndLeague(cityId, groupId.problem, groupId.age, groupId.league)
-            ?: repository.save(CompetitorGroupEntity().apply {
-                city = cityService.getCity(cityId)
-                problem = groupId.problem
-                age = groupId.age
-                league = groupId.league
-            })
+    @Transactional
+    fun getOrCreate(cityId: Int, groupId: GroupId, isGuest: Boolean = false): CompetitorGroupEntity {
+        return repository.findByCityIdAndProblemAndAgeAndLeagueAndStage(
+            cityId,
+            groupId.problem,
+            groupId.age,
+            groupId.league,
+            groupId.stage
+        )
+            ?: repository.save(
+                CompetitorGroupEntity(
+                    city = cityService.getCity(cityId),
+                    problem = groupId.problem,
+                    age = groupId.age,
+                    league = groupId.league,
+                    stage = groupId.stage,
+                    isGuest = isGuest
+                )
+            )
+    }
 
     @Transactional
     fun setJudgeCounts(cityId: Int, counts: List<GroupJudgeCount>) {
@@ -63,8 +81,10 @@ class CompetitorGroupService(
         changeService.updateVersion()
     }
 
-    @Transactional
-    fun deleteByCity(cityId: Int) {
-        repository.deleteByCityId(cityId)
+    /**Tymczasowa funkcja na pobranie konkurencji ignorująca gości. Goście nie potrzebują przydziału spontana. */
+    fun getIgnoringStage(cityId: Int, groupId: GroupId): CompetitorGroupEntity? {
+        val validated = groupId.validate()
+        return repository.findFirstByCityIdAndProblemAndAgeAndLeague(cityId, validated.problem!!, validated.age!!, groupId.league!!)
     }
+
 }

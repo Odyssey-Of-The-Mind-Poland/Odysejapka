@@ -17,7 +17,7 @@ class SpontanResultTest : OdysejaDsl() {
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Verbal Test", type = SpontanType.VERBAL)
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
 
         val result = spontanClient.getGroupTeams(city.id, 1, 1, "")
 
@@ -36,7 +36,7 @@ class SpontanResultTest : OdysejaDsl() {
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Verbal Scoring", type = SpontanType.VERBAL)
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
 
         val result = spontanClient.setResults(perfId, SpontanResultsRequest(
             verbalEntries = listOf(
@@ -70,8 +70,8 @@ class SpontanResultTest : OdysejaDsl() {
                 )
             )
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
-        spontanClient.setJudgeCount(city.id, 1, 1, "", SetJudgeCountRequest(2))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
+        spontanClient.setJudgeCount(city.id, SetJudgeCountRequest(GroupId(1, 1, "", 1), 2))
 
         val result = spontanClient.setResults(perfId, SpontanResultsRequest(
             manualJudgeEntries = listOf(
@@ -98,7 +98,7 @@ class SpontanResultTest : OdysejaDsl() {
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Persist Test", type = SpontanType.VERBAL)
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
 
         spontanClient.setResults(perfId, SpontanResultsRequest(
             verbalEntries = listOf(
@@ -122,7 +122,7 @@ class SpontanResultTest : OdysejaDsl() {
         val spontan = spontanClient.create(
             SpontanDefinition(name = "Update Test", type = SpontanType.VERBAL)
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
 
         spontanClient.setResults(perfId, SpontanResultsRequest(
             verbalEntries = listOf(
@@ -157,8 +157,8 @@ class SpontanResultTest : OdysejaDsl() {
                 )
             )
         )
-        spontanClient.assignSpontan(city.id, 1, 1, "", AssignSpontanRequest(spontan.id))
-        spontanClient.setJudgeCount(city.id, 1, 1, "", SetJudgeCountRequest(2))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(1, 1, "", 1), spontan.id,))
+        spontanClient.setJudgeCount(city.id, SetJudgeCountRequest(GroupId(1, 1, "", 1), 2))
 
         val result = spontanClient.setResults(perfId, SpontanResultsRequest(
             manualJudgeEntries = listOf(

@@ -50,19 +50,19 @@ abstract class FormTestBase : OdysejaDsl() {
     fun city(level: KonkursLevel = KonkursLevel.FINAL): CityEntity =
         createCity("Miasto ${cityCounter.incrementAndGet()}-${System.nanoTime()}", level)
 
-    /** Judge counts of the competitor group that [team] puts its performance in (age 1, no league by default). */
+    /** Judge counts of the competitor group that [team] puts its performance in (age 1, no league, stage 1 by default). */
     fun judges(
         city: CityEntity, dtA: Int = 1, dtB: Int = 1, style: Int = 1,
-        problem: Int = PROBLEM_ID, age: Int = 1, league: String = "",
+        problem: Int = PROBLEM_ID, age: Int = 1, league: String = "", stage: Int = 1
     ) {
         competitorGroupClient.setJudgeCounts(
             city.id,
-            SetJudgeCountsRequest(listOf(GroupJudgeCount(GroupId(problem, age, league), JudgeCount(dtA, dtB, style))))
+            SetJudgeCountsRequest(listOf(GroupJudgeCount(GroupId(problem, age, league, stage), JudgeCount(dtA, dtB, style))))
         )
     }
 
-    fun team(city: CityEntity = city(), problem: Int = PROBLEM_ID, name: String = "Sample Team", age: Int = 1): Team =
-        Team(createPerformance(city.id, team = name, problem = problem, age = age), problem)
+    fun team(city: CityEntity = city(), problem: Int = PROBLEM_ID, name: String = "Sample Team", age: Int = 1, stage: Int = 1): Team =
+        Team(createPerformance(city.id, team = name, problem = problem, age = age, stage = stage), problem)
 
     inner class Team(val performanceId: Int, val problem: Int) {
 

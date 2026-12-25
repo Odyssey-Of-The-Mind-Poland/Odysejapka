@@ -13,9 +13,10 @@
     };
 
     type GroupId = {
-        problem: number;
-        age: number;
-        league: string;
+        problem: number | null;
+        age: number | null;
+        league: string | null;
+        stage: number
     };
 
     type SpontanGroupAssignment = {
@@ -81,20 +82,18 @@
 
     let assignMutation = createPutMutation<SpontanGroupAssignment, {
         cityId: number;
-        groupId: GroupId;
-        body: { spontanDefinitionId: number | null };
+        body: { groupId: GroupId, spontanDefinitionId: number | null };
     }>({
-        path: (vars) => `/api/v1/spontan/group/${vars.cityId}/assign?problem=${vars.groupId.problem}&age=${vars.groupId.age}&league=${encodeURIComponent(vars.groupId.league)}`,
+        path: (vars) => `/api/v1/spontan/group/${vars.cityId}/assign`,
         queryKey: ['spontanGroups'],
         onSuccess: () => toast.success('Spontan przypisany'),
     });
 
     let judgesMutation = createPutMutation<SpontanGroupAssignment, {
         cityId: number;
-        groupId: GroupId;
-        body: { judgeCount: number };
+        body: { groupId: GroupId, judgeCount: number };
     }>({
-        path: (vars) => `/api/v1/spontan/group/${vars.cityId}/judges?problem=${vars.groupId.problem}&age=${vars.groupId.age}&league=${encodeURIComponent(vars.groupId.league)}`,
+        path: (vars) => `/api/v1/spontan/group/${vars.cityId}/judges`,
         queryKey: ['spontanGroups'],
         onSuccess: () => toast.success('Liczba sędziów zmieniona'),
     });
@@ -119,16 +118,14 @@
     function handleAssign(group: SpontanGroupAssignment, spontanId: string) {
         assignMutation.mutate({
             cityId,
-            groupId: group.groupId,
-            body: {spontanDefinitionId: spontanId === '__none__' ? null : Number(spontanId)},
+            body: {groupId : group.groupId, spontanDefinitionId: spontanId === '__none__' ? null : Number(spontanId)},
         });
     }
 
     function handleJudgeCount(group: SpontanGroupAssignment, count: string) {
         judgesMutation.mutate({
             cityId,
-            groupId: group.groupId,
-            body: {judgeCount: Number(count)},
+            body: {groupId: group.groupId, judgeCount: Number(count)},
         });
     }
 

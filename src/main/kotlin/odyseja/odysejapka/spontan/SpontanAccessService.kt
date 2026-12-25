@@ -52,7 +52,7 @@ class SpontanAccessService(
     fun verifyGroupAccess(cityId: Int, groupId: GroupId) {
         val spontanUser = currentSpontanUser() ?: return
         val assignment = spontanGroupAssignmentService
-            .getAssignmentEntity(cityId, groupId.problem, groupId.age, groupId.league)
+            .getAssignmentEntityIgnoringStage(cityId, groupId)
         if (assignment.spontanUser?.id != spontanUser.id) {
             throw ResponseStatusException(HttpStatus.FORBIDDEN, "No access to this group")
         }

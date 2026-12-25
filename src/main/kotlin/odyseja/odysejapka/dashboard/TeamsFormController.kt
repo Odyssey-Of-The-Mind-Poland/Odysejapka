@@ -6,6 +6,7 @@ import odyseja.odysejapka.form.submission.TeamResultService
 import odyseja.odysejapka.spontan.SpontanResultEntity
 import odyseja.odysejapka.spontan.SpontanResultService
 import odyseja.odysejapka.timetable.PerformanceGroup
+import odyseja.odysejapka.timetable.PerformanceGroupService
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/v1/dashboard/teams")
 class TeamsFormController(
-    private val performanceGroupService: odyseja.odysejapka.timetable.PerformanceGroupService,
+    private val performanceGroupService: PerformanceGroupService,
     private val cityAccessService: CityAccessService,
     private val stageAccessService: StageAccessService,
     private val userAccessService: UserAccessService,

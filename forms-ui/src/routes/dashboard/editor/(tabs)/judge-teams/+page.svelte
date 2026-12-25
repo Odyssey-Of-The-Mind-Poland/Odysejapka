@@ -9,12 +9,12 @@
     import {toast} from "svelte-sonner";
 
     type JudgeCount = { dtA: number; dtB: number; style: number };
-    type GroupId = { problem: number; age: number; league: string };
+    type GroupId = { problem: number | null; age: number | null; league: string | null; stage: number | null };
     type CompetitorGroup = {
         id: number | null;
         cityId: number;
+        label: string;
         groupId: GroupId;
-        stage: number | null;
         judgeCount: JudgeCount;
     };
 
@@ -42,13 +42,11 @@
 
     const keyOf = (g: CompetitorGroup) => `${g.groupId.problem}-${g.groupId.age}-${g.groupId.league}`;
     const countOf = (g: CompetitorGroup): JudgeCount => edits[keyOf(g)] ?? g.judgeCount;
-    const groupLabel = (g: CompetitorGroup) =>
-        `Problem ${g.groupId.problem} · Grupa ${g.groupId.age}${g.groupId.league ? ` · Liga ${g.groupId.league}` : ''}`;
 
     type Stage = { stage: number | null; groups: CompetitorGroup[] };
     let stages = $derived.by(() => {
         const byStage = new Map<number | null, CompetitorGroup[]>();
-        for (const g of groups) byStage.set(g.stage, [...(byStage.get(g.stage) ?? []), g]);
+        for (const g of groups) byStage.set(g.groupId.stage, [...(byStage.get(g.groupId.stage) ?? []), g]);
         return [...byStage.entries()].map(([stage, groups]): Stage => ({stage, groups}));
     });
 
@@ -179,11 +177,11 @@
                     <tbody class="divide-y">
                     {#each s.groups as g (keyOf(g))}
                         <tr class={same ? 'opacity-50' : ''}>
-                            <td class="px-4 py-2">{groupLabel(g)}</td>
+                            <td class="px-4 py-2">{g.label}</td>
                             {#each FIELDS as {key, label} (key)}
                                 <td class="px-2 py-2">
                                     <div class="flex justify-center">
-                                        {@render countInput(`${label} – ${groupLabel(g)}`, countOf(g)[key], same, (e) => setGroup(g, key, (e.target as HTMLInputElement).value))}
+                                        {@render countInput(`${label} – ${g.label}`, countOf(g)[key], same, (e) => setGroup(g, key, (e.target as HTMLInputElement).value))}
                                     </div>
                                 </td>
                             {/each}

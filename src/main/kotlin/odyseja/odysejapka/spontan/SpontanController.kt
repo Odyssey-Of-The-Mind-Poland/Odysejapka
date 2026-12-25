@@ -54,26 +54,18 @@ class SpontanController(
     @PutMapping("/group/{cityId}/assign")
     fun assignSpontan(
         @PathVariable cityId: Int,
-        @RequestParam problem: Int,
-        @RequestParam age: Int,
-        @RequestParam(required = false, defaultValue = "") league: String,
         @RequestBody request: AssignSpontanRequest
     ): SpontanGroupAssignment {
-        val groupId = GroupId(problem, age, league)
-        return spontanService.assignSpontan(cityId, groupId, request.spontanDefinitionId)
+        return spontanService.assignSpontan(cityId, request.groupId, request.spontanDefinitionId)
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMINISTRATOR')")
     @PutMapping("/group/{cityId}/judges")
     fun setJudgeCount(
         @PathVariable cityId: Int,
-        @RequestParam problem: Int,
-        @RequestParam age: Int,
-        @RequestParam(required = false, defaultValue = "") league: String,
         @RequestBody request: SetJudgeCountRequest
     ): SpontanGroupAssignment {
-        val groupId = GroupId(problem, age, league)
-        return spontanService.setJudgeCount(cityId, groupId, request.judgeCount)
+        return spontanService.setJudgeCount(cityId, request.groupId, request.judgeCount)
     }
 
     @GetMapping("/result/{cityId}/teams")
@@ -83,7 +75,7 @@ class SpontanController(
         @RequestParam age: Int,
         @RequestParam(required = false, defaultValue = "") league: String
     ): SpontanGroupTeams {
-        val groupId = GroupId(problem, age, league)
+        val groupId = GroupId(problem, age, league, 0)
         spontanAccessService.verifyGroupAccess(cityId, groupId)
         return spontanResultService.getGroupTeams(cityId, groupId)
     }
