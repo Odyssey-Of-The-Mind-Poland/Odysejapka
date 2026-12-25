@@ -15,7 +15,6 @@
         cityId: number;
         label: string;
         groupId: GroupId;
-        stage: number | null;
         judgeCount: JudgeCount;
     };
 
@@ -47,7 +46,7 @@
     type Stage = { stage: number | null; groups: CompetitorGroup[] };
     let stages = $derived.by(() => {
         const byStage = new Map<number | null, CompetitorGroup[]>();
-        for (const g of groups) byStage.set(g.stage, [...(byStage.get(g.stage) ?? []), g]);
+        for (const g of groups) byStage.set(g.groupId.stage, [...(byStage.get(g.groupId.stage) ?? []), g]);
         return [...byStage.entries()].map(([stage, groups]): Stage => ({stage, groups}));
     });
 

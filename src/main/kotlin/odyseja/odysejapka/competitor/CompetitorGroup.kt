@@ -13,7 +13,6 @@ data class CompetitorGroup(
     val cityId: Int,
     val label: String = "",
     val groupId: GroupId,
-    val stage: Int? = null,
     val guest: Boolean = false,
     val judgeCount: JudgeCount = JudgeCount(),
 )

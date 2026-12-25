@@ -37,7 +37,7 @@ class CompetitorGroupService(
         return stages.map { (groupId) ->
             println(groupId)
             getOrCreate(cityId, groupId, isGuest = groupId.problem == null).toCompetitorGroup()
-        }.sortedWith(compareBy({ it.stage }, { it.groupId.problem }, { it.groupId.age }, { it.groupId.league }))
+        }.sortedWith(compareBy({ it.groupId.stage }, { it.groupId.problem }, { it.groupId.age }, { it.groupId.league }))
     }
 
     fun getJudgeCount(cityId: Int, groupId: GroupId): JudgeCount =

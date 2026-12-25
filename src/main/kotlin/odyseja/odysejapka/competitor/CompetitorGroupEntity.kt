@@ -56,7 +56,6 @@ class CompetitorGroupEntity(
         cityId = city?.id ?: 0,
         label = getLabel(),
         groupId = toGroupId(),
-        stage = stage,
         guest = isGuest,
         judgeCount = judgeCount(),
     )

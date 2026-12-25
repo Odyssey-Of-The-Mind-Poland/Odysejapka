@@ -24,7 +24,6 @@ class CompetitorGroupTest : FormTestBase() {
 
         assertThat(groups(city.id)).singleElement().satisfies({
             assertThat(it.groupId).isEqualTo(GroupId(PROBLEM_ID, 1, "", 2))
-            assertThat(it.stage).isEqualTo(2)
             assertThat(it.judgeCount).isEqualTo(JudgeCount(1, 1, 1))
         })
     }
