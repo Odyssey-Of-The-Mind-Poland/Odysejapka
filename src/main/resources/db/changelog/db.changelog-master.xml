@@ -29,5 +29,6 @@
     <include file="db/changelog/029-overtime-penalty-entry.xml"/>
     <include file="db/changelog/030-competitor-group.xml"/>
     <include file="db/changelog/031-city-soft-delete.xml"/>
+    <include file="db/changelog/032-nullable-competitor-groups.xml"/>
 
 </databaseChangeLog>

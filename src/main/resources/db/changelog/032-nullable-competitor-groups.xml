@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="032-nullable-problem-age-league-in-competitor-groups" author="przemek54">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="competitor_group"/>
+        </preConditions>
+        <dropNotNullConstraint tableName="competitor_group" columnName="age"/>
+        <dropNotNullConstraint tableName="competitor_group" columnName="problem"/>
+        <dropNotNullConstraint tableName="competitor_group" columnName="league"/>
+    </changeSet>
+</databaseChangeLog>
