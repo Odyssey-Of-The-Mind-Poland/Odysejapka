@@ -5,6 +5,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import odyseja.odysejapka.OdysejaDsl
 import odyseja.odysejapka.spontan.AssignSpontanRequest
+import odyseja.odysejapka.spontan.GroupId
 import odyseja.odysejapka.spontan.ManualJudgeEntry
 import odyseja.odysejapka.spontan.ManualScoreEntry
 import odyseja.odysejapka.spontan.SetJudgeCountRequest
@@ -52,8 +53,8 @@ class ManualSpontanParityTest : OdysejaDsl() {
                 }
             )
         )
-        spontanClient.assignSpontan(city.id, sheet.problem, sheet.age, "", AssignSpontanRequest(definition.id,))
-        spontanClient.setJudgeCount(city.id, sheet.problem, sheet.age, "", SetJudgeCountRequest(, sheet.judgeCount))
+        spontanClient.assignSpontan(city.id, AssignSpontanRequest(GroupId(sheet.problem, sheet.age, "", 1), definition.id,))
+        spontanClient.setJudgeCount(city.id, SetJudgeCountRequest(GroupId(sheet.problem, sheet.age, "", 1), sheet.judgeCount))
 
         val soft = SoftAssertions()
         sheet.teams.forEachIndexed { i, team ->
