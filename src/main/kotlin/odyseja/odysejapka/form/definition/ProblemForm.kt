@@ -46,7 +46,7 @@ sealed interface DtEntry {
         is Group -> entries.flatMap { listOf(it) + it.descendants() }
     }
 
-    /** A single scored element. */
+    /** Kategoria – element punktacji, za który drużyna jest oceniana. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Scoring(
         override val id: Long? = null,
@@ -56,7 +56,7 @@ sealed interface DtEntry {
         val scoring: ScoringRule,
     ) : DtEntry
 
-    /** Visual grouping only: a header followed by its entries, each scored on its own. */
+    /** Sekcja – nagłówek w punktacji, który grupuje kategorie, ale sam w sobie nie przechowuje wartości punktowej. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Section(
         override val id: Long? = null,
@@ -66,7 +66,9 @@ sealed interface DtEntry {
         val entries: List<DtEntry> = emptyList(),
     ) : DtEntry
 
-    /** Entries scored separately but reported as one element worth the sum of its entries. */
+    /** Grupa punktowa – element, który w punktacji problemu widnieje jako osobna kategoria, ale w rzeczywistości składa się z kilku.
+     * Przechowuje wartości punktowe, które mogą się różnić od sumy jej elementów (np. od 2 do 15, gdy w jej skład wchodzą dwie kategorie od 1 do 7).
+     * */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Group(
         override val id: Long? = null,
@@ -74,7 +76,52 @@ sealed interface DtEntry {
         override val translation: String? = null,
         override val sortIndex: Int = 0,
         val entries: List<DtEntry> = emptyList(),
-    ) : DtEntry
+        val scoringType: ScoringType,
+        val judges: JudgesType = JudgesType.A,
+        val subjectiveRange: ProblemRange? = null,
+        val objectiveBucket: List<Int>? = null,
+    ) : DtEntry {
+        fun update(): Group {
+            return when (getScoringType()) {
+                ScoringType.SUBJECTIVE -> this.copy(
+                    scoringType = ScoringType.SUBJECTIVE,
+                    subjectiveRange = getSubjectiveRange()
+                )
+
+                ScoringType.OBJECTIVE -> this.copy(
+                    scoringType = ScoringType.OBJECTIVE,
+                    objectiveBucket = getObjectiveBucket()
+                )
+            }
+        }
+
+        private fun getScoringType(): ScoringType {
+            if (descendants().filterIsInstance<Scoring>().any{it.scoring.scoringType == ScoringType.OBJECTIVE}) return ScoringType.OBJECTIVE
+            return ScoringType.SUBJECTIVE
+        }
+
+        private fun getSubjectiveRange(): ProblemRange {
+            val min = descendants().filterIsInstance<Scoring>().sumOf { it.scoring.subjectiveRange?.problemRange?.min ?: 0 }
+            val max = descendants().filterIsInstance<Scoring>().sumOf { it.scoring.subjectiveRange?.problemRange?.max ?: 0 }
+            return ProblemRange(min, max)
+        }
+
+        private fun getObjectiveBucket(): List<Int> {
+            val buckets = descendants()
+                .filterIsInstance<Scoring>()
+                .map { it.scoring.objectiveBucket?.buckets ?: emptyList() }
+                .toTypedArray()
+
+            return possibleBucketCombinations(*buckets)
+
+        }
+
+        private fun possibleBucketCombinations(vararg lists: List<Int>): List<Int> =
+            lists
+                .fold(listOf(0)) { acc, bucket ->
+                    acc.flatMap { list -> bucket.map { element -> list + element } }
+                }.distinct().sorted()
+    }
 }
 
 data class ScoringRule(
@@ -82,7 +129,7 @@ data class ScoringRule(
     val noElementEnabled: Boolean = false,
     val judges: JudgesType = JudgesType.A,
     val subjectiveRange: SubjectiveRanges? = null,
-    val objectiveBucket: ObjectiveBuckets? = null,
+    val objectiveBucket: ObjectiveBuckets? = null
 )
 
 enum class ScoringType { SUBJECTIVE, OBJECTIVE }
@@ -223,4 +270,3 @@ data class JudgeCount(
     val dtB: Int = 1,
     val style: Int = 1,
 )
-
