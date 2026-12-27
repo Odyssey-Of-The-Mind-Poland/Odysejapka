@@ -110,9 +110,9 @@ data class TeamSheetPdfRows(
             return if (english) "$MINUS${rule.points} for every $seconds seconds or fraction thereof over 8 minutes (max $max)"
             else "$MINUS${rule.points} ${
                 "punkt".declineInPolish(rule.points, PolishCase.NOMINATIVE)} za ${
-                    "każdą ".declineInPolish("każde ","każde ",rule.seconds.toInt())} ${
-                        "napoczętą ".declineInPolish("napoczęte ", "napoczęte ", rule.seconds.toInt())} $seconds ${
-                            "sekunda".declineInPolish(rule.seconds.toInt(), PolishCase.ACCUSATIVE)} powyżej 8 minut (maks. $max)"
+                "każdą ".declineInPolish("każde ","każde ",rule.seconds.toInt())} ${
+                "napoczętą ".declineInPolish("napoczęte ", "napoczęte ", rule.seconds.toInt())} $seconds ${
+                "sekunda".declineInPolish(rule.seconds.toInt(), PolishCase.ACCUSATIVE)} powyżej 8 minut (maks. $max)"
         }
 
         private fun possible(rule: ScoringRule): String = when (rule.scoringType) {
@@ -120,12 +120,10 @@ data class TeamSheetPdfRows(
                 ?.replace(Regex("; ([^;]*)$"), " albo $1 ") +
                     "punkt".declineInPolish(rule.objectiveBucket?.buckets?.last() ?: 0, PolishCase.NOMINATIVE)
                         .orEmpty()
-            ScoringType.SUBJECTIVE -> rule.subjectiveRange?.displayName
-                ?.replace(Regex("-([0-9]+)"), " do $1 ") +
-                    "punkt".declineInPolish(
-                        rule.subjectiveRange?.displayName?.split("-")?.last()?.toInt(),
-                        PolishCase.NOMINATIVE
-                    ).orEmpty()
+            ScoringType.SUBJECTIVE -> if (rule.subjectiveRange == null) {""} else {
+                "${rule.subjectiveRange.problemRange.min} do ${rule.subjectiveRange.problemRange.max} " +
+                        "punkt".declineInPolish(rule.subjectiveRange.problemRange.max, PolishCase.GENITIVE)
+            }
         }
 
         private fun maxPossible(rule: ScoringRule, isFo: Boolean): Int = when (rule.scoringType) {
