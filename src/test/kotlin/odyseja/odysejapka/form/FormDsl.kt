@@ -7,6 +7,7 @@ import odyseja.odysejapka.form.definition.ObjectiveBuckets
 import odyseja.odysejapka.form.definition.OvertimeRule
 import odyseja.odysejapka.form.definition.PenaltyEntry
 import odyseja.odysejapka.form.definition.ProblemForm
+import odyseja.odysejapka.form.definition.ProblemRange
 import odyseja.odysejapka.form.definition.ScoringRule
 import odyseja.odysejapka.form.definition.ScoringType
 import odyseja.odysejapka.form.definition.StyleEntry
@@ -71,7 +72,7 @@ open class DtEntriesBuilder {
             translation,
             dtEntries.size,
             DtEntriesBuilder().apply(block).buildDtEntries()
-        )
+        ).update()
     }
 
     internal fun buildDtEntries(): List<DtEntry> = dtEntries.toList()
@@ -285,13 +286,35 @@ open class DtSheetEntriesBuilder(protected val ids: IdSequence) {
         )
     }
 
-    fun group(name: String, translation: String? = null, block: DtSheetEntriesBuilder.() -> Unit) {
+    fun group(name: String, translation: String? = null, subjectiveRanges: ProblemRange? = null, objectiveBuckets: List<Int>? = null,
+              block: DtSheetEntriesBuilder.() -> Unit) {
+
+        val entries = DtSheetEntriesBuilder(ids).apply(block).buildDtEntries()
+        val scoring = getSheetEntryGroupScoring(entries)
+
         dtEntries += DtSheetEntry.Group(
             ids.next(),
             name,
             translation,
             dtEntries.size,
-            DtSheetEntriesBuilder(ids).apply(block).buildDtEntries()
+            entries,
+            scoring,
+            subjectiveRanges,
+            objectiveBuckets
+        )
+    }
+
+    private fun getSheetEntryGroupScoring(entries: List<DtSheetEntry>): ScoringRule {
+        val scoringType = if (entries.filterIsInstance<DtSheetEntry.Scoring>().any{it.scoring.scoringType == ScoringType.OBJECTIVE})
+            ScoringType.OBJECTIVE
+        else ScoringType.SUBJECTIVE
+
+        return ScoringRule(
+            scoringType = scoringType,
+            noElementEnabled = entries.filterIsInstance<DtSheetEntry.Scoring>().groupingBy { it.scoring.noElementEnabled }
+                .eachCount().maxBy { it.value }.key,
+            judges = entries.filterIsInstance<DtSheetEntry.Scoring>().groupingBy { it.scoring.judges }
+                .eachCount().maxBy { it.value }.key
         )
     }
 

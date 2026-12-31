@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo
 import jakarta.persistence.Embeddable
 import odyseja.odysejapka.form.definition.JudgeCount
 import odyseja.odysejapka.form.definition.PenaltyEntry
+import odyseja.odysejapka.form.definition.ProblemRange
 import odyseja.odysejapka.form.definition.ScoringRule
 import odyseja.odysejapka.form.definition.StyleEntry
 
@@ -107,6 +108,7 @@ sealed interface DtSheetEntry {
         is Group -> entries.flatMap { listOf(it) + it.descendants() }
     }
 
+    /** Kategoria – element punktacji, za który drużyna jest oceniana. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Scoring(
         override val id: Long,
@@ -130,7 +132,7 @@ sealed interface DtSheetEntry {
         fun isTouched() = noElement || judgeScores.any { it != null }
     }
 
-    /** A header with entries scored on their own. */
+    /** Sekcja – nagłówek w punktacji, który grupuje kategorie, ale sam w sobie nie przechowuje wartości punktowej. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Section(
         override val id: Long,
@@ -142,7 +144,9 @@ sealed interface DtSheetEntry {
         override val score: Double get() = entries.sumOf { it.score }
     }
 
-    /** Entries reported as one element worth their sum. */
+    /** Grupa punktowa – element, który w punktacji problemu widnieje jako osobna kategoria, ale w rzeczywistości składa się z kilku.
+     * Przechowuje wartości punktowe, które mogą się różnić od sumy jej elementów (np. od 2 do 15, gdy w jej skład wchodzą dwie kategorie od 1 do 7).
+     * */
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Group(
         override val id: Long,
@@ -150,6 +154,9 @@ sealed interface DtSheetEntry {
         override val translation: String? = null,
         override val sortIndex: Int = 0,
         val entries: List<DtSheetEntry> = emptyList(),
+        val scoring: ScoringRule,
+        val subjectiveRange: ProblemRange? = null,
+        val objectiveBucket: List<Int>? = null,
     ) : DtSheetEntry {
         override val score: Double get() = entries.sumOf { it.score }
     }

@@ -76,37 +76,51 @@ sealed interface DtEntry {
         override val translation: String? = null,
         override val sortIndex: Int = 0,
         val entries: List<DtEntry> = emptyList(),
-        val scoringType: ScoringType,
-        val judges: JudgesType = JudgesType.A,
+        val scoring: ScoringRule? = null,
         val subjectiveRange: ProblemRange? = null,
         val objectiveBucket: List<Int>? = null,
     ) : DtEntry {
         fun update(): Group {
-            return when (getScoringType()) {
-                ScoringType.SUBJECTIVE -> this.copy(
-                    scoringType = ScoringType.SUBJECTIVE,
-                    subjectiveRange = getSubjectiveRange()
-                )
-
-                ScoringType.OBJECTIVE -> this.copy(
-                    scoringType = ScoringType.OBJECTIVE,
-                    objectiveBucket = getObjectiveBucket()
-                )
-            }
+            val scoringType = determineScoringType()
+            val scoring = scoring?.copy(scoringType = scoringType) ?: ScoringRule(scoringType)
+            return this.copy(
+                scoring = scoring,
+                subjectiveRange = if (scoringType == ScoringType.SUBJECTIVE) determineSubjectiveRange() else null,
+                objectiveBucket = if (scoringType == ScoringType.OBJECTIVE) determineObjectiveBucket() else null
+            )
         }
 
-        private fun getScoringType(): ScoringType {
+        fun updateDescendants(): Group {
+            if (scoring == null) return this
+            val newEntries = mutableListOf<DtEntry>()
+            descendants().forEach { descendant ->
+                newEntries += when (descendant) {
+                    is Section -> descendant
+                    is Group -> descendant.updateDescendants()
+                    is Scoring -> descendant.copy(scoring = ScoringRule(
+                        scoring.scoringType,
+                        scoring.noElementEnabled,
+                        scoring.judges,
+                        descendant.scoring.subjectiveRange,
+                        descendant.scoring.objectiveBucket
+                    ))
+                }
+            }
+            return this.copy(entries = newEntries)
+        }
+
+        private fun determineScoringType(): ScoringType {
             if (descendants().filterIsInstance<Scoring>().any{it.scoring.scoringType == ScoringType.OBJECTIVE}) return ScoringType.OBJECTIVE
             return ScoringType.SUBJECTIVE
         }
 
-        private fun getSubjectiveRange(): ProblemRange {
+        private fun determineSubjectiveRange(): ProblemRange {
             val min = descendants().filterIsInstance<Scoring>().sumOf { it.scoring.subjectiveRange?.problemRange?.min ?: 0 }
             val max = descendants().filterIsInstance<Scoring>().sumOf { it.scoring.subjectiveRange?.problemRange?.max ?: 0 }
             return ProblemRange(min, max)
         }
 
-        private fun getObjectiveBucket(): List<Int> {
+        private fun determineObjectiveBucket(): List<Int> {
             val buckets = descendants()
                 .filterIsInstance<Scoring>()
                 .map { it.scoring.objectiveBucket?.buckets ?: emptyList() }

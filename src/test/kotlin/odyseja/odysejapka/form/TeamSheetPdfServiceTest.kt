@@ -84,7 +84,7 @@ class TeamSheetPdfServiceTest {
                     10, "Efekty specjalne", "Special effects", 0,
                     listOf(scoring(11, "polegał na manipulacji światłem", 5, bucket = true), scoring(12, "kreatywność metod", 9)),
                 ),
-                DtSheetEntry.Group(13, "Spadająca gwiazda", null, 1, listOf(scoring(14, "materialny obiekt", 5, bucket = true), scoring(15, "kreatywność"))),
+                DtSheetEntry.Group(13, "Spadająca gwiazda", null, 1, listOf(scoring(14, "materialny obiekt", 5, bucket = true), scoring(15, "kreatywność")), ScoringRule(ScoringType.OBJECTIVE)),
                 scoring(16, "Pojazd", 8).copy(sortIndex = 2),
                 scoring(17, "Brakujący element", null).copy(sortIndex = 3, noElement = true, noElementComment = "Nie pokazano w trakcie występu"),
             ),

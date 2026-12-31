@@ -67,7 +67,8 @@ object TeamSheetAssembler {
 
             is DtEntry.Group -> DtSheetEntry.Group(
                 id, entry.name, entry.translation, entry.sortIndex,
-                entry.entries.mapNotNull { dtEntry(it, submission, judges) }
+                entry.entries.mapNotNull { dtEntry(it, submission, judges) },
+                entry.scoring ?: entry.update().scoring!!, entry.subjectiveRange, entry.objectiveBucket
             )
         }
     }
